@@ -2270,8 +2270,7 @@
 <script>
 let cart=[];
 document.querySelectorAll('.card').forEach(c=>{
- let name=(c.querySelector('h3')||c).innerText.split('
-')[0];
+ let name=(c.querySelector('h3')||c).innerText.split(/\n/)[0];
  let size='M';
  let row=document.createElement('div');row.className='size-row';
  ['S','M','L'].forEach(s=>{let sb=document.createElement('button');sb.className='size-btn'+(s=='M'?' sel':'');sb.textContent=s;sb.onclick=()=>{size=s;row.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('sel'));sb.classList.add('sel')};row.appendChild(sb)});
