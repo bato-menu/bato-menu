@@ -2256,30 +2256,5 @@
   clear.addEventListener('click',function(){input.value='';apply();input.focus();});
 })();
 </script>
-<style>
-:root{color-scheme:light only}body{background:#f7f0e1!important;color:#4b2d18!important}.card{background:#fffdf6!important;color:#4b2d18!important}.bar{background:#f7f0e1!important}
-
-.size-row{display:flex;gap:8px;margin-top:10px}
-.size-btn{flex:1;background:#fff;color:#4b2d18;border:2px solid #4b2d18;border-radius:999px;padding:9px;font-weight:800;cursor:pointer;font-family:inherit}
-.size-btn.sel{background:#4b2d18;color:#fff}
-.add-btn{width:100%;background:#4b2d18;color:#fff;border:none;border-radius:999px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer;margin-top:8px}
-.cart-bar{position:fixed;bottom:16px;left:16px;right:16px;background:#4b2d18;color:#fff;border-radius:20px;padding:16px;display:none;z-index:99;text-align:center}
-.cart-bar button{background:#25D366;color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:800;font-family:inherit;cursor:pointer}
-</style>
-<div class="cart-bar" id="cartBar"><div id="cartText"></div><div id="cartList" style="text-align:right;margin:10px 0;font-size:14px"></div><button onclick="checkout()">شراء عبر واتساب</button></div>
-<script>
-let cart=[];
-document.querySelectorAll('.card').forEach(c=>{
- let name=(c.querySelector('h3')||c).innerText.split(/\n/)[0];
- let size='M';
- let row=document.createElement('div');row.className='size-row';
- ['S','M','L'].forEach(s=>{let sb=document.createElement('button');sb.className='size-btn'+(s=='M'?' sel':'');sb.textContent=s;sb.onclick=()=>{size=s;row.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('sel'));sb.classList.add('sel')};row.appendChild(sb)});
- (c.querySelector('.card-body')||c).appendChild(row);
- let b=document.createElement('button');b.className='add-btn';b.textContent='أضف للسلة +';
- b.onclick=()=>{cart.push(name+' - '+size);updateCart();b.textContent='اتضاف ✓ أضف تاني +';setTimeout(()=>b.textContent='أضف للسلة +',1200)};
- (c.querySelector('.card-body')||c).appendChild(b);
-});
-function updateCart(){document.getElementById('cartBar').style.display='block';document.getElementById('cartText').textContent='السلة: '+cart.length+' صنف — كمل إضافة وبعدين اضغط شراء';document.getElementById('cartList').innerHTML=cart.map((x,i)=>(i+1)+'. '+x).join('<br>')}
-function checkout(){let msg='طلب من باتو:%0A'+cart.map((x,i)=>(i+1)+'. '+encodeURIComponent(x)).join('%0A');window.open('https://wa.me/?text='+msg);}
-</script></body>
+</body>
 </html>
