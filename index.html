@@ -2256,5 +2256,16 @@
   clear.addEventListener('click',function(){input.value='';apply();input.focus();});
 })();
 </script>
-</body>
+<style>.add-btn{background:#4b2d18;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}.cart-bar{position:fixed;bottom:16px;left:16px;right:16px;background:#4b2d18;color:#fff;border-radius:20px;padding:16px;display:none;z-index:99;text-align:center}.cart-bar button{background:#25D366;color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:800;font-family:inherit;cursor:pointer}</style>
+<div class="cart-bar" id="cartBar"><div id="cartText"></div><button onclick="checkout()">شراء عبر واتساب</button></div>
+<script>
+let cart=[];
+document.querySelectorAll('.card').forEach(c=>{
+ let name=(c.querySelector('h3')||c).innerText.split('\n')[0];
+ let b=document.createElement('button');b.className='add-btn';b.textContent='أضف للسلة +';
+ b.onclick=()=>{cart.push(name);document.getElementById('cartBar').style.display='block';document.getElementById('cartText').textContent='السلة: '+cart.length+' صنف';};
+ c.appendChild(b);
+});
+function checkout(){let msg='طلب من باتو:%0A'+cart.map((x,i)=>(i+1)+'. '+encodeURIComponent(x)).join('%0A');window.open('https://wa.me/?text='+msg);}
+</script></body>
 </html>
