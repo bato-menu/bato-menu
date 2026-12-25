@@ -177,7 +177,12 @@
     <span class="s-ar">كل حاجة بطاطس</span>
     <span class="s-en" dir="ltr">Everything potato</span>
   </div>
-  <p class="hero-count">175 صنف في 12 قسم · <span dir="ltr">175 items · 12 sections</span></p>
+  <div class="top-social">
+<a href="https://www.instagram.com/bato.eg/" target="_blank" rel="noopener">انستجرام<small dir="ltr">@bato.eg</small></a>
+<a href="https://www.facebook.com/profile.php?id=61592264327024" target="_blank" rel="noopener">فيسبوك<small>باتو BATO</small></a>
+<a href="https://www.tiktok.com/@bato.eg" target="_blank" rel="noopener">تيك توك<small dir="ltr">@bato.eg</small></a>
+</div>
+  <p class="hero-count">174 صنف في 12 قسم · <span dir="ltr">174 items · 12 sections</span></p>
 </header>
 
 <main class="wrap">
@@ -2248,31 +2253,132 @@
 })();
 </script>
 <style>
-:root{color-scheme:light only}body{background:#f7f0e1!important;color:#4b2d18!important}.card{background:#fffdf6!important;color:#4b2d18!important}.bar{background:#f7f0e1!important}
-
+:root{color-scheme:light only}body{background:#f7f0e1!important;color:#4b2d18!important;padding-bottom:96px}.card{background:#fffdf6!important;color:#4b2d18!important}.bar{background:#f7f0e1!important}
+.top-social{max-width:560px;margin:16px auto 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 4px}
+.top-social a{background:#fffdf6;border:1.5px solid #b08a4f;border-radius:18px;padding:11px 4px;font-weight:900;color:#4b2d18;text-align:center}
+.top-social small{display:block;color:#b08a4f;font-size:12px;margin-top:2px}
 .size-row{display:flex;gap:8px;margin-top:10px}
 .size-btn{flex:1;background:#fff;color:#4b2d18;border:2px solid #4b2d18;border-radius:999px;padding:9px;font-weight:800;cursor:pointer;font-family:inherit}
 .size-btn.sel{background:#4b2d18;color:#fff}
 .add-btn{width:100%;background:#4b2d18;color:#fff;border:none;border-radius:999px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer;margin-top:8px}
-.cart-bar{position:fixed;bottom:16px;left:16px;right:16px;background:#4b2d18;color:#fff;border-radius:20px;padding:16px;display:none;z-index:99;text-align:center}
-.cart-bar button{background:#25D366;color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:800;font-family:inherit;cursor:pointer}
+.cart-bar{position:fixed;bottom:14px;left:14px;right:14px;max-width:640px;margin:auto;background:#4b2d18;color:#fff;border:none;border-radius:20px;padding:16px;display:none;z-index:99;text-align:center;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 14px 34px rgba(75,45,24,.35)}
+.sheet-wrap{position:fixed;inset:0;background:rgba(43,26,16,.55);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.sheet-wrap.open{display:flex}
+.sheet{background:#fffdf6;color:#4b2d18;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));font-family:inherit}
+.sheet h2{margin:0 0 6px;font-size:24px}
+.sheet .close{float:left;background:#f7f0e1;border:1px solid #e2d2b2;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;color:#4b2d18}
+.cart-line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed #e2d2b2}
+.cart-line .nm{flex:1;font-weight:800;line-height:1.4}
+.qty{display:flex;align-items:center;gap:8px;background:#f7f0e1;border-radius:14px;padding:4px}
+.qty button{background:#4b2d18;color:#fff;border:none;border-radius:10px;width:34px;height:34px;font-size:19px;font-weight:900;cursor:pointer}
+.line-total{font-weight:900;white-space:nowrap}
+.order-type{display:grid;grid-template-columns:1fr 1fr;background:#f7f0e1;border-radius:18px;padding:5px;margin:16px 0 12px;text-align:center;font-weight:900}
+.order-type button{border:none;background:transparent;font-family:inherit;font-weight:900;font-size:16px;padding:11px;border-radius:14px;cursor:pointer;color:#4b2d18}
+.order-type button.sel{background:#4b2d18;color:#fff}
+.sheet input,.sheet textarea{width:100%;box-sizing:border-box;border:1.5px solid #e2d2b2;background:#fff;border-radius:16px;padding:13px;font-family:inherit;font-size:16px;margin-bottom:10px;color:#4b2d18}
+.grand{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:8px 0 14px}
+.wa-btn{width:100%;background:#25D366;color:#fff;border:none;border-radius:18px;padding:15px;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer}
+.share-btn{width:100%;background:#fffdf6;color:#4b2d18;border:1.5px solid #b08a4f;border-radius:18px;padding:14px;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.clear-order{display:block;margin:14px auto 0;background:none;border:none;color:#b03a2e;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer}
+.empty-cart{text-align:center;padding:22px 0;font-weight:800}
 </style>
-<div class="cart-bar" id="cartBar"><div id="cartText"></div><div id="cartList" style="text-align:right;margin:10px 0;font-size:14px"></div><button onclick="checkout()">شراء عبر واتساب</button></div>
+<button class="cart-bar" id="cartBar" onclick="openSheet()"></button>
+<div class="sheet-wrap" id="sheetWrap" onclick="if(event.target===this)closeSheet()">
+<div class="sheet">
+<button class="close" onclick="closeSheet()" aria-label="إغلاق">✕</button>
+<h2>طلبك</h2>
+<div id="cartLines"></div>
+<div class="order-type">
+<button id="typeTake" class="sel" onclick="setType('سفري')">🛍️ طلب سفري</button>
+<button id="typeTable" onclick="setType('على الطاولة')">🍽️ على الطاولة</button>
+</div>
+<input id="tableNo" type="text" inputmode="numeric" placeholder="رقم الطاولة" style="display:none">
+<input id="custName" type="text" placeholder="اسمك (اختياري)">
+<textarea id="custNote" rows="2" placeholder="ملاحظة للمطبخ (اختياري)"></textarea>
+<div class="grand"><span>الإجمالي</span><span id="grandTotal">0 ج.م</span></div>
+<button class="wa-btn" onclick="checkout()">💬 إرسال الطلب عبر واتساب</button>
+<button class="share-btn" onclick="shareOrder()">📤 مشاركة الطلب</button>
+<button class="clear-order" onclick="clearCart()">مسح الطلب</button>
+</div>
+</div>
 <script>
-let cart=[];
+let cart=[]; let orderType='سفري';
 document.querySelectorAll('.card').forEach(c=>{
- let name=(c.querySelector('h3')||c).innerText.split(/\n/)[0];
- let size='M';
- let row=document.createElement('div');row.className='size-row';
- ['S','M','L'].forEach(s=>{let sb=document.createElement('button');sb.className='size-btn'+(s=='M'?' sel':'');sb.textContent=s;sb.onclick=()=>{size=s;row.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('sel'));sb.classList.add('sel')};row.appendChild(sb)});
- (c.querySelector('.card-body')||c).appendChild(row);
+ let name=(c.querySelector('h3')||c).innerText.split(/\n/)[0].trim();
+ let prices={};
+ c.querySelectorAll('.price').forEach(pr=>{
+   let b=pr.querySelector('b'); let n=pr.querySelector('.num');
+   if(!n)return;
+   let size=b?b.innerText.trim():'';
+   prices[size]=parseFloat(n.innerText.replace(/[^0-9.]/g,''))||0;
+ });
+ let sizes=Object.keys(prices).filter(x=>x);
+ let size=sizes.includes('M')?'M':(sizes[0]||'');
+ if(sizes.length){
+   let row=document.createElement('div');row.className='size-row';
+   sizes.forEach(s=>{let sb=document.createElement('button');sb.className='size-btn'+(s==size?' sel':'');sb.textContent=s;sb.onclick=()=>{size=s;row.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('sel'));sb.classList.add('sel')};row.appendChild(sb)});
+   (c.querySelector('.card-body')||c).appendChild(row);
+ }
  let b=document.createElement('button');b.className='add-btn';b.textContent='أضف للسلة +';
- b.onclick=()=>{cart.push(name+' - '+size);updateCart();b.textContent='اتضاف ✓ أضف تاني +';setTimeout(()=>b.textContent='أضف للسلة +',1200)};
+ b.onclick=()=>{
+   let price=prices[size]!==undefined?prices[size]:(Object.values(prices)[0]||0);
+   let key=name+'|'+size;
+   let found=cart.find(x=>x.key===key);
+   if(found)found.qty++; else cart.push({key:key,name:name,size:size,price:price,qty:1});
+   updateCart();b.textContent='اتضاف ✓ أضف تاني +';setTimeout(()=>b.textContent='أضف للسلة +',1200);
+ };
  (c.querySelector('.card-body')||c).appendChild(b);
 });
-function updateCart(){document.getElementById('cartBar').style.display='block';document.getElementById('cartText').textContent='السلة: '+cart.length+' صنف — كمل إضافة وبعدين اضغط شراء';document.getElementById('cartList').innerHTML=cart.map((x,i)=>(i+1)+'. '+x).join('<br>')}
-function checkout(){let msg='طلب من باتو:%0A'+cart.map((x,i)=>(i+1)+'. '+encodeURIComponent(x)).join('%0A');window.open('https://wa.me/?text='+msg);}
-</script><div style="text-align:center;padding:24px 16px 40px;font-family:inherit">
+function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
+function cartTotal(){return cart.reduce((a,x)=>a+x.qty*x.price,0)}
+function updateCart(){
+ let bar=document.getElementById('cartBar');
+ if(!cart.length){bar.style.display='none';}
+ else{bar.style.display='block';bar.textContent='طلبك ('+cartCount()+') · الإجمالي '+cartTotal()+' ج.م — اضغط للتعديل والطلب';}
+ renderLines();
+}
+function renderLines(){
+ let box=document.getElementById('cartLines');
+ if(!cart.length){box.innerHTML='<div class="empty-cart">السلة فاضية</div>';}
+ else box.innerHTML=cart.map((x,i)=>
+  '<div class="cart-line"><div class="nm">'+x.name+(x.size?' - '+x.size:'')+'</div>'+
+  '<div class="qty"><button onclick="changeQty('+i+',-1)">−</button><b>'+x.qty+'</b><button onclick="changeQty('+i+',1)">+</button></div>'+
+  '<div class="line-total">'+(x.qty*x.price)+' ج.م</div></div>').join('');
+ document.getElementById('grandTotal').textContent=cartTotal()+' ج.م';
+}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();if(!cart.length)closeSheet();}
+function clearCart(){cart=[];updateCart();closeSheet();}
+function openSheet(){renderLines();document.getElementById('sheetWrap').classList.add('open');}
+function closeSheet(){document.getElementById('sheetWrap').classList.remove('open');}
+function setType(t){
+ orderType=t;
+ document.getElementById('typeTake').classList.toggle('sel',t==='سفري');
+ document.getElementById('typeTable').classList.toggle('sel',t==='على الطاولة');
+ document.getElementById('tableNo').style.display=(t==='على الطاولة')?'block':'none';
+}
+function orderText(){
+ let lines=['طلب من باتو BATO','النوع: '+orderType];
+ let table=document.getElementById('tableNo').value.trim();
+ let nm=document.getElementById('custName').value.trim();
+ let note=document.getElementById('custNote').value.trim();
+ if(orderType==='على الطاولة'&&table)lines.push('رقم الطاولة: '+table);
+ if(nm)lines.push('الاسم: '+nm);
+ lines.push('');
+ cart.forEach((x,i)=>lines.push((i+1)+'. '+x.name+(x.size?' - '+x.size:'')+' × '+x.qty+' = '+(x.qty*x.price)+' ج.م'));
+ lines.push('','الإجمالي: '+cartTotal()+' ج.م');
+ if(note)lines.push('ملاحظة: '+note);
+ return lines.join('\n');
+}
+function checkout(){if(!cart.length)return;window.open('https://wa.me/?text='+encodeURIComponent(orderText()));}
+function shareOrder(){
+ if(!cart.length)return;
+ let text=orderText();
+ if(navigator.share){navigator.share({title:'طلب من باتو BATO',text:text});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('اتنسخ الطلب، الصقه في أي مكان');}
+}
+updateCart();
+</script>
+<div style="text-align:center;padding:24px 16px 40px;font-family:inherit">
 <div style="font-weight:800;font-size:20px;margin-bottom:12px">تابع باتو BATO</div>
 <a href="https://www.instagram.com/bato.eg/" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Instagram @bato.eg</a>
 <a href="https://www.facebook.com/profile.php?id=61592264327024" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Facebook باتو BATO</a>
