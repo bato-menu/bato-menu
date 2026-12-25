@@ -2281,5 +2281,11 @@ document.querySelectorAll('.card').forEach(c=>{
 });
 function updateCart(){document.getElementById('cartBar').style.display='block';document.getElementById('cartText').textContent='السلة: '+cart.length+' صنف — كمل إضافة وبعدين اضغط شراء';document.getElementById('cartList').innerHTML=cart.map((x,i)=>(i+1)+'. '+x).join('<br>')}
 function checkout(){let msg='طلب من باتو:%0A'+cart.map((x,i)=>(i+1)+'. '+encodeURIComponent(x)).join('%0A');window.open('https://wa.me/?text='+msg);}
-</script></body>
+</script><div style="text-align:center;padding:24px 16px 40px;font-family:inherit">
+<div style="font-weight:800;font-size:20px;margin-bottom:12px">تابع باتو BATO</div>
+<a href="https://www.instagram.com/bato.eg/" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Instagram @bato.eg</a>
+<a href="https://www.facebook.com/profile.php?id=61592264327024" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Facebook باتو BATO</a>
+<a href="https://www.tiktok.com/@bato.eg" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">TikTok @bato.eg</a>
+</div>
+</body>
 </html>
