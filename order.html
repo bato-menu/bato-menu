@@ -2460,7 +2460,7 @@ document.querySelectorAll('.card').forEach(c=>{
 });
 function priceText(it){let p=Object.entries(it.prices);return p.map(x=>(x[0]?x[0]+' ':'')+x[1]+' ج.م').join(' · ');}
 function defaultSize(it){let s=Object.keys(it.prices).filter(x=>x);return s.includes('M')?'M':(s[0]||'');}
-function speak(text){if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text.replace(/[🥔🎤🎉🤖🛒]/g,''));u.lang='ar-EG';u.rate=.95;speechSynthesis.speak(u);}
+function speak(text){if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();speechSynthesis.resume();let u=new SpeechSynthesisUtterance(text.replace(/[🥔🎤🎉🤖🛒]/g,''));u.lang='ar-EG';u.rate=.95;let voices=speechSynthesis.getVoices();let ar=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));if(ar)u.voice=ar;let btn=document.getElementById('assistantVoiceToggle');u.onstart=()=>{if(btn)btn.textContent='🔊…';};u.onend=u.onerror=()=>{if(btn)btn.textContent=voiceOn?'🔊':'🔇';};speechSynthesis.speak(u);}
 function addMsg(text,user){let d=document.createElement('div');d.className='a-msg'+(user?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(!user)speak(text);return d;}
 function addResults(list){
  list.slice(0,4).forEach(it=>{
