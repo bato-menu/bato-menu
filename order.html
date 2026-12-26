@@ -162,6 +162,26 @@
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 <style>html,body{background:#f7f0e1!important;color:#4b2d18!important;color-scheme:only light;forced-color-adjust:none}</style>
+
+<style>
+body.dark{background:#17100b!important;color:#f3e7d3!important}
+body.dark #batoToolbar{background:#24170f;border-color:#4b2d18}
+body.dark #batoToolbar input,body.dark #batoToolbar button{background:#2e1d12;color:#f3e7d3;border-color:#8a6a45}
+body.dark .card,body.dark #batoInfo{background:#2a1b10!important;color:#f3e7d3!important;border-color:#4b2d18!important}
+body.dark .assistant-panel{background:#24170f;color:#f3e7d3}
+body.dark .assistant-tabs{background:#24170f}
+body.dark .assistant-tabs button{background:#2e1d12;color:#f3e7d3}
+body.dark .feedback-form input,body.dark .feedback-form textarea,body.dark .feedback-form select{background:#2e1d12;color:#f3e7d3;border-color:#8a6a45}
+body.dark .a-msg{background:#2e1d12;color:#f3e7d3}
+body.dark h1,body.dark h2,body.dark h3{color:#f7ead2!important}
+</style>
+
+<style>
+body.en .card h3,body.en .card .desc:not(.en-desc),body.en .tile-ar{display:none!important}
+body.en .en-name{font-size:20px;font-weight:900;color:#4b2d18}
+body.dark.en .en-name{color:#f7ead2}
+body.en .tile-en{font-size:17px;font-weight:900}
+</style>
 </head>
 <body>
 
@@ -206,7 +226,7 @@
 <input id="batoSearch" type="search" placeholder="🔍 دور على صنف بالاسم…">
 <button id="favFilter" onclick="toggleFavFilter()">❤️ المفضلة</button>
 <button onclick="repeatLastOrder()">🔁 اطلب تاني</button>
-<button id="langToggle" onclick="toggleLang()">English</button>
+<button id="themeToggle" onclick="toggleTheme()">🌙 ليلي</button>
 </div>
 
   <nav class="index" id="menuSections" aria-label="أقسام المنيو">
@@ -2737,12 +2757,31 @@ window.assistantVoice=async function(){
    if(!last.length){alert('لسه مفيش طلب سابق محفوظ. اطلب مرة وبعدين هتلاقي طلبك هنا.');return;}
    try{cart.length=0;last.forEach(x=>cart.push(x));updateCart();alert('رجعنا آخر طلب للسلة ✅');}catch(e){alert('حصلت مشكلة، جرب تاني.');}
  };
+ const UI_EN={'❤️ المفضلة':'❤️ Favorites','🔁 اطلب تاني':'🔁 Reorder','🌙 ليلي':'🌙 Night','☀️ نهاري':'☀️ Day','الرئيسية':'Home','المنيو':'Menu','السلة':'Cart','العروض':'Offers','تواصل':'Contact','الطلبات واقتراحات الأكل':'Orders & Food Ideas','الشكاوى':'Complaints','الاقتراحات':'Suggestions','🥩 لحمة':'🥩 Meat','🍗 دجاج':'🍗 Chicken','🧀 جبنة':'🧀 Cheese','✨ اقترح حاجة جديدة غير الكومبير':'✨ Suggest something new, not kumpir','🥔 عن باتو والجودة':'🥔 About BATO & Quality','ابعت':'Send','أقسام المنيو':'Menu Sections','أضف للسلة +':'Add to cart +','ابعت الشكوى للإدارة':'Send complaint','ابعت الاقتراح للإدارة':'Send suggestion'};
+ const UI_AR={};Object.entries(UI_EN).forEach(([a,e])=>UI_AR[e]=a);
  window.toggleLang=function(){
    let html=document.documentElement,en=html.lang!=='en';
    html.lang=en?'en':'ar';html.dir=en?'ltr':'rtl';
+   document.body.classList.toggle('en',en);
    document.getElementById('langToggle').textContent=en?'العربية':'English';
    document.getElementById('batoSearch').placeholder=en?'🔍 Search by item name…':'🔍 دور على صنف بالاسم…';
+   let map=en?UI_EN:UI_AR;
+   document.querySelectorAll('button,a,h2,label,span').forEach(el=>{
+     if(el.children.length===0&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];
+   });
  };
+})();
+</script>
+
+<script>
+(function(){
+ function applyTheme(dark){
+   document.body.classList.toggle('dark',dark);
+   document.getElementById('themeToggle').textContent=dark?'☀️ نهاري':'🌙 ليلي';
+   localStorage.setItem('batoTheme',dark?'dark':'light');
+ }
+ window.toggleTheme=function(){applyTheme(!document.body.classList.contains('dark'));};
+ if(localStorage.getItem('batoTheme')==='dark')applyTheme(true);
 })();
 </script>
 </body>
