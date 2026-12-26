@@ -194,6 +194,15 @@ body.dark .a-chips button{background:#2e1d12;color:#f3e7d3;border-color:#8a6a45}
 body.dark input,body.dark textarea,body.dark select{background:#2e1d12!important;color:#f3e7d3!important}
 body.dark a{color:#ffd98a}
 </style>
+
+<style>
+body.view-home main section[id^="sec-"]{display:none!important}
+body.view-home #menuSections{display:none!important}
+.tiles{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:14px!important}
+.tile{border-radius:22px!important;overflow:hidden;box-shadow:0 10px 26px rgba(75,45,24,.16)}
+.tile img{width:100%!important;height:130px!important;object-fit:cover!important}
+.tile-ar{font-size:18px!important;font-weight:900!important}
+</style>
 </head>
 <body>
 
@@ -2512,8 +2521,8 @@ updateCart();
 </div>
 <div class="offers-note" id="offersNote">العروض هتتعلن عند الافتتاح إن شاء الله 🎉</div>
 <nav class="bottom-nav" aria-label="خيارات التطبيق"><div class="bottom-nav-in">
-<a href="#top" class="active" data-nav><span class="nav-icon">⌂</span>الرئيسية</a>
-<a href="#menuSections" data-nav><span class="nav-icon">☰</span>المنيو</a>
+<a href="#top" class="active" data-nav onclick="showView('home')"><span class="nav-icon">⌂</span>الرئيسية</a>
+<a href="#menuSections" data-nav onclick="showView('menu')"><span class="nav-icon">☰</span>المنيو</a>
 <button type="button" class="cart-tab" onclick="openSheet()"><span class="nav-icon">🛒</span>السلة<span class="cart-badge" id="cartBadge">0</span></button>
 <button type="button" data-nav onclick="showOffers()"><span class="nav-icon">٪</span>العروض</button>
 <a href="#contactSection" data-nav><span class="nav-icon">✉</span>تواصل</a>
@@ -2864,6 +2873,22 @@ window.assistantVoice=async function(){
  window.toggleTheme=function(){applyTheme(!document.body.classList.contains('dark'));};
  localStorage.removeItem('batoTheme');document.body.classList.remove('dark');
 })();
+</script>
+
+<script>
+window.showView=function(v){
+ document.body.classList.toggle('view-home',v==='home');
+ document.body.classList.toggle('view-menu',v==='menu');
+ if(v==='home'){
+   let favs=JSON.parse(localStorage.getItem('batoFavs')||'[]');
+   if(favs.length&&!document.getElementById('favTop').offsetParent)toggleFavFilter();
+   window.scrollTo({top:0,behavior:'smooth'});
+ }else{
+   setTimeout(()=>document.getElementById('menuSections').scrollIntoView({behavior:'smooth'}),50);
+ }
+};
+document.addEventListener('DOMContentLoaded',()=>showView('home'));
+document.getElementById('batoSearch').addEventListener('input',e=>{if(e.target.value.trim())showView('menu');});
 </script>
 </body>
 </html>
