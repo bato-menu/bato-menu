@@ -2449,7 +2449,7 @@ updateCart();
 </style>
 <button class="assistant-fab" id="assistantFab" aria-label="مساعد باتو الذكي" onclick="toggleAssistant()">🤖</button>
 <section class="assistant-panel" id="assistantPanel" aria-label="مساعد باتو الذكي">
-<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اكتب طلبك أو شكواك أو اقتراحك وأنا أرد عليك</small></div><button class="assistant-close" id="assistantVoiceToggle" onclick="toggleAssistantVoice()" aria-label="الصوت">🔊</button><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
+<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اختار القسم اللي تحبه وأنا أرد عليك</small></div><button class="assistant-close" id="assistantVoiceToggle" onclick="toggleAssistantVoice()" aria-label="الصوت">🔊</button><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
 <div class="assistant-tabs">
 <button id="tabOrders" class="sel" onclick="showAssistantSection('orders')">الطلبات واقتراحات الأكل</button>
 <button id="tabComplaints" onclick="showAssistantSection('complaints')">الشكاوى</button>
@@ -2458,15 +2458,15 @@ updateCart();
 <div class="assistant-section open" id="sectionOrders">
 <div class="assistant-msgs" id="assistantMsgs"></div>
 <div class="a-chips">
-<button onclick="assistantAsk('اقترح لي طلب')">اقترح لي طلب</button>
-<button onclick="assistantAsk('عايز حاجة بالفراخ')">حاجة بالفراخ</button>
-<button onclick="assistantAsk('أسعار الكومبير')">أسعار الكومبير</button>
-<button onclick="showAssistantSection('complaints')">عندي شكوى</button>
-<button onclick="showAssistantSection('suggestions')">عندي اقتراح</button>
+<button onclick="assistantAsk('عايز حاجة باللحمة')">🥩 لحمة</button>
+<button onclick="assistantAsk('عايز حاجة بالدجاج')">🍗 دجاج</button>
+<button onclick="assistantAsk('عايز حاجة بالجبنة')">🧀 جبنة</button>
+<button onclick="assistantAsk('اقترح حاجة جديدة غير الكومبير')">✨ اقترح حاجة جديدة غير الكومبير</button>
+<button onclick="assistantAsk('كلمني عن باتو والجودة')">🥔 عن باتو والجودة</button>
 </div>
 <div class="assistant-input">
 
-<input id="assistantText" type="text" placeholder="اكتب طلبك أو شكواك أو اقتراحك…" onkeydown="if(event.key==='Enter')assistantSend()">
+<input id="assistantText" type="text" placeholder="اكتب طلبك هنا…" onkeydown="if(event.key==='Enter')assistantSend()">
 <button class="a-send" onclick="assistantSend()">ابعت</button>
 </div>
 </div>
@@ -2506,7 +2506,7 @@ document.querySelectorAll('.card').forEach(c=>{
  let desc=(c.querySelector('.desc')||{}).innerText||'';
  let prices={};
  c.querySelectorAll('.price').forEach(pr=>{let b=pr.querySelector('b'),n=pr.querySelector('.num');if(n)prices[b?b.innerText.trim():'']=parseFloat(n.innerText.replace(/[^0-9.]/g,''))||0;});
- if(name)items.push({name:name,desc:desc,prices:prices,search:norm(name+' '+desc)});
+ let sec=c.closest('section');let secName=sec?((sec.querySelector('h2')||{}).innerText||'').split(/\n/)[0].trim():'';if(name)items.push({name:name,desc:desc,prices:prices,section:secName,search:norm(name+' '+desc)});
 });
 function priceText(it){let p=Object.entries(it.prices);return p.map(x=>(x[0]?x[0]+' ':'')+x[1]+' ج.م').join(' · ');}
 function defaultSize(it){let s=Object.keys(it.prices).filter(x=>x);return s.includes('M')?'M':(s[0]||'');}
@@ -2534,9 +2534,9 @@ function speak(text){
 }
 function addMsg(text,user){let d=document.createElement('div');d.className='a-msg'+(user?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(!user)speak(text);return d;}
 function addResults(list){
- list.slice(0,4).forEach(it=>{
+ list.slice(0,12).forEach(it=>{
   let d=document.createElement('div');d.className='a-result';
-  d.innerHTML='<b>'+esc(it.name)+'</b><div class="a-price">'+esc(priceText(it))+'</div>';
+  d.innerHTML='<b>'+esc(it.name)+'</b>'+(it.section?'<div class="a-price">'+esc(it.section)+'</div>':'')+'<div class="a-price">'+esc(priceText(it))+'</div>';
   let b=document.createElement('button');b.className='a-add';b.textContent='أضف للسلة +';
   b.onclick=()=>{let size=defaultSize(it);let price=it.prices[size]!==undefined?it.prices[size]:Object.values(it.prices)[0];let key=it.name+'|'+size;let found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key:key,name:it.name,size:size,price:price,qty:1});updateCart();b.textContent='اتضاف ✓';addMsg('تمام، ضفت '+it.name+(size?' مقاس '+size:'')+' للسلة. تحب حاجة تانية؟');};
   d.appendChild(b);msgs.appendChild(d);
@@ -2560,6 +2560,17 @@ function sendToBatoEmail(type,body,contact){
  .then(r=>r.json()).then(()=>addMsg('وصلت للإدارة على إيميل باتو ✅ شكرًا إنك قلت لنا، وهنراجعها ونرد عليك لو سبت بيانات تواصل.'))
  .catch(()=>addMsg('حصلت مشكلة في الإرسال التلقائي. جرب تاني بعد شوية، أو ابعتلنا على صفحات باتو.'));
 }
+function brandTalk(q){
+ if(/جوده|جودة|طازج|طازه|مكونات|خامات|نضيف|نظيف|صحي/.test(q))return 'في باتو الجودة عندنا مش كلمة، دي طريقة شغل: بطاطس مختارة حبة حبة، حشوات تتحضر كل يوم، جبن تسيح على البطاطس وهي سخنة، وصوصات من عندنا بطعم ثابت. كل صنف يطلع بنفس الطعم والشكل كل مرة، وده سر البراند الحقيقي 🥔';
+ if(/براند|باتو|قصه|قصة|مين انتم|عنكم|فكره المحل|فكرة المحل/.test(q))return 'باتو BATO براند مصري فكرته بسيطة وعبقرية: كل حاجة بطاطس. خدنا البطاطس من أكلة جانبية وخليناها نجمة المنيو، بأصناف من بلاد كتير حوالين العالم، وكل بلد ليها طعمها وسرها. شعارنا: كل حاجة بطاطس، وكل حاجة معمولة بحب 🥔';
+ if(/بلاد|دول|عالم|تركيا|بلجيكا|اسبانيا|امريكا|مصر|سوريا|انجلترا|فرنسا/.test(q))return 'منيو باتو رحلة حوالين العالم: كومبير من تركيا، مقلي من بلجيكا، إسباني من إسبانيا، محملة من أمريكا، خبز بطاطس وحواوشي من مصر، سندويتش من سوريا، مخبوزة ومهروسة من إنجلترا، وشوربة من فرنسا. كل قسم بلد، وكل بلد طعم جديد.';
+ if(/اسرار|أسرار|سري|جديد كل شهر/.test(q))return 'أسرار باتو دي اختراعاتنا إحنا، أصناف غريبة ومش هتلاقيها عند حد تاني، وكل شهر أسرار جديدة. اللي بيجرب سر من أسرارنا بيرجع يجرب اللي بعده.';
+ if(/سعر|غالي|رخيص|قيمه|قيمة|يستاهل/.test(q))return 'أسعار باتو معمولة عشان تجرب براحتك: تبدأ من أصناف خفيفة على قد الجيب، لحد وجبات تشبع العيلة كلها. إحنا بنبيع جودة وطعم وحجم يشبع، بسعر عادل من غير مبالغة.';
+ if(/افتتاح|فتحتم|مكانكم|عنوان|فين/.test(q))return 'باتو بيجهز للافتتاح قريب إن شاء الله، وهنعلن المكان والمعاد على صفحاتنا أول ما يبقى كل حاجة جاهزة. تابعنا على إنستجرام وفيسبوك وتيك توك @bato.eg عشان تعرف أول بأول.';
+ if(/توصيل|دليفري|سفري|طاوله|طاولة/.test(q))return 'تقدر تطلب سفري أو على الطاولة من صفحة الطلب، تختار الحجم والأصناف والسلة تحسب لك الإجمالي، وبعدين تبعت الطلب واتساب. سهلة وسريعة من موبايلك.';
+ if(/بطاطس.*فايده|فوايد|فوائد|طاقه|طاقة/.test(q))return 'البطاطس كنز: طاقة تشبعك، بوتاسيوم وفيتامينات، وطعم يقبل ألف فكرة. عشان كده في باتو خليناها أساس كل حاجة، من الكومبير للشوربة للحلو.';
+ return null;
+}
 function reply(raw){
  let q=norm(raw);
  if(mode==='complaint'){
@@ -2580,17 +2591,23 @@ function reply(raw){
    sendToBatoEmail('شكوى',complaintText,contact);
    return;
  }
- if(/اقتراح|اقترح عليكم|فكره|فكرة/.test(q)&&!/اقترح لي|اقترحلي/.test(q)){mode='suggestion';addMsg('أكيد، أنا سامعك. اكتب اقتراحك بالتفصيل وأنا أوصله للإدارة.');return;}
- if(/شكوي|شكوى|مشكله|زعلان|وحش|تاخير|غلط/.test(q)){mode='complaint';addMsg('حقك عليا، أنا سامعك. احكي لي الشكوى بالتفصيل: طلبت إيه وحصل إيه؟');return;}
- if(/سلام|اهلا|هاي|صباح|مساء/.test(q)){addMsg('أهلًا بيك في باتو 🥔 تحب تطلب إيه النهاردة؟ قولي بتحب فراخ ولا لحم ولا جبن، وأنا أقترح عليك.');return;}
- if(/اقترح|مش عارف|اختارلي|ايه الحلو/.test(q)){
-   let picks=items.filter(it=>/كومبير كلاسيك|كومبير دجاج|بطاطس محمله/.test(norm(it.name)));
+ if(/عندي اقتراح|اقترح عليكم|فكره جديده/.test(q)){showAssistantSection('suggestions');return;}
+ if(/شكوي|شكوى|مشكله|زعلان/.test(q)){showAssistantSection('complaints');return;}
+ let bt=brandTalk(q);if(bt){addMsg(bt);return;}
+ if(/سلام|اهلا|هاي|صباح|مساء/.test(q)){addMsg('أهلًا بيك في باتو 🥔 براند كل حاجة فيه بطاطس، وبجودة تليق بيك. تحب لحمة ولا دجاج ولا جبنة، ولا أقترح لك حاجة جديدة غير الكومبير؟');return;}
+ if(/اقترح|مش عارف|اختارلي|ايه الحلو|جديد/.test(q)){
+   let seen={},picks=[];
+   items.forEach(it=>{
+     if(/كومبير/.test(norm(it.name))||/كومبير/.test(norm(it.section||'')))return;
+     let key=it.section||it.name;
+     if(!seen[key]){seen[key]=1;picks.push(it);}
+   });
    if(!picks.length)picks=items.slice(0,3);
-   addMsg('أنصحك تبدأ بدول، من أشهر حاجات عندنا:');addResults(picks);return;
+   addMsg('لقيت لك حاجة من كل قسم، غير الكومبير، اختار اللي يعجبك:');addResults(picks);return;
  }
  let found=findItems(q);
  if(found.length){addMsg('لقيت لك دول:');addResults(found);return;}
- addMsg('مش لاقي حاجة مطابقة لكلامك في المنيو. جرب تقولي: فراخ، لحم، جبن، حار، حلو، مشروب، أو اسم صنف معين. ولو عندك شكوى اكتب «عندي شكوى».');
+ addMsg('مش لاقي حاجة مطابقة لكلامك في المنيو. جرب تقولي: فراخ، لحم، جبن، حار، حلو، مشروب، أو اسم صنف معين. ');
 }
 window.showAssistantSection=function(name){
  ['orders','complaints','suggestions'].forEach(x=>{
