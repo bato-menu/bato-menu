@@ -2426,21 +2426,60 @@ updateCart();
 .assistant-input button{border:none;border-radius:999px;padding:0 15px;font-family:inherit;font-weight:900;cursor:pointer}
 .a-send{background:#b08a4f;color:#fff}.a-mic{background:#4b2d18;color:#fff;width:46px;font-size:19px}
 </style>
+<style>
+.assistant-tabs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;padding:10px 12px 0}
+.assistant-tabs button{border:1.5px solid #b08a4f;background:#fffdf6;color:#4b2d18;border-radius:999px;padding:9px 4px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer}
+.assistant-tabs button.sel{background:#4b2d18;color:#fff7e8}
+.assistant-section{display:none}.assistant-section.open{display:block}
+.feedback-form{padding:14px;display:flex;flex-direction:column;gap:10px}
+.feedback-form label{font-weight:900}
+.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;box-sizing:border-box;border:1.5px solid #e2d2b2;background:#fff;border-radius:16px;padding:12px;font-family:inherit;font-size:16px;color:#4b2d18}
+.feedback-send{background:#4b2d18;color:#fff;border:none;border-radius:999px;padding:14px;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer}
+.feedback-note{font-weight:700;color:#8a6a45;line-height:1.6}
+</style>
 <button class="assistant-fab" id="assistantFab" aria-label="مساعد باتو الذكي" onclick="toggleAssistant()">🤖</button>
 <section class="assistant-panel" id="assistantPanel" aria-label="مساعد باتو الذكي">
 <div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اكتب طلبك أو شكواك أو اقتراحك وأنا أرد عليك</small></div><button class="assistant-close" id="assistantVoiceToggle" onclick="toggleAssistantVoice()" aria-label="الصوت">🔊</button><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
+<div class="assistant-tabs">
+<button id="tabOrders" class="sel" onclick="showAssistantSection('orders')">الطلبات واقتراحات الأكل</button>
+<button id="tabComplaints" onclick="showAssistantSection('complaints')">الشكاوى</button>
+<button id="tabSuggestions" onclick="showAssistantSection('suggestions')">الاقتراحات</button>
+</div>
+<div class="assistant-section open" id="sectionOrders">
 <div class="assistant-msgs" id="assistantMsgs"></div>
 <div class="a-chips">
 <button onclick="assistantAsk('اقترح لي طلب')">اقترح لي طلب</button>
 <button onclick="assistantAsk('عايز حاجة بالفراخ')">حاجة بالفراخ</button>
 <button onclick="assistantAsk('أسعار الكومبير')">أسعار الكومبير</button>
-<button onclick="assistantAsk('عندي شكوى')">عندي شكوى</button>
-<button onclick="assistantAsk('عندي اقتراح')">عندي اقتراح</button>
+<button onclick="showAssistantSection('complaints')">عندي شكوى</button>
+<button onclick="showAssistantSection('suggestions')">عندي اقتراح</button>
 </div>
 <div class="assistant-input">
 
 <input id="assistantText" type="text" placeholder="اكتب طلبك أو شكواك أو اقتراحك…" onkeydown="if(event.key==='Enter')assistantSend()">
 <button class="a-send" onclick="assistantSend()">ابعت</button>
+</div>
+</div>
+<div class="assistant-section" id="sectionComplaints">
+<div class="feedback-form">
+<div class="feedback-note">اكتب شكواك وهتتبعت للإدارة على طول على إيميل باتو.</div>
+<label>اسمك<input id="complaintName" type="text" placeholder="الاسم"></label>
+<label>رقم موبايلك<input id="complaintPhone" type="tel" inputmode="tel" placeholder="رقم الموبايل"></label>
+<label>طلبت إيه؟<input id="complaintOrder" type="text" placeholder="الصنف أو رقم الطلب لو موجود"></label>
+<label>الشكوى<textarea id="complaintBody" rows="4" placeholder="احكي اللي حصل بالتفصيل"></textarea></label>
+<button class="feedback-send" onclick="sendComplaintForm()">ابعت الشكوى للإدارة</button>
+<div class="feedback-note" id="complaintStatus"></div><div id="complaintConfirm"></div>
+</div>
+</div>
+<div class="assistant-section" id="sectionSuggestions">
+<div class="feedback-form">
+<div class="feedback-note">اكتب اقتراحك وهتتبعت للإدارة على طول على إيميل باتو.</div>
+<label>نوع الاقتراح<select id="suggestionType"><option>اقتراح عام</option><option>اقتراح أكل جديد</option><option>تطوير الخدمة</option></select></label>
+<label>الاقتراح<textarea id="suggestionBody" rows="4" placeholder="اكتب اقتراحك بالتفصيل"></textarea></label>
+<label>اسمك أو رقمك لو تحب نتواصل معاك<input id="suggestionContact" type="text" placeholder="اختياري"></label>
+<button class="feedback-send" onclick="sendSuggestionForm()">ابعت الاقتراح للإدارة</button>
+<div class="feedback-note" id="suggestionStatus"></div><div id="suggestionConfirm"></div>
+</div>
 </div>
 </section>
 <script>
@@ -2543,6 +2582,46 @@ function reply(raw){
  if(found.length){addMsg('لقيت لك دول:');addResults(found);return;}
  addMsg('مش لاقي حاجة مطابقة لكلامك في المنيو. جرب تقولي: فراخ، لحم، جبن، حار، حلو، مشروب، أو اسم صنف معين. ولو عندك شكوى اكتب «عندي شكوى».');
 }
+window.showAssistantSection=function(name){
+ ['orders','complaints','suggestions'].forEach(x=>{
+   document.getElementById('section'+x[0].toUpperCase()+x.slice(1)).classList.toggle('open',x===name);
+   document.getElementById('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('sel',x===name);
+ });
+};
+function sendFeedbackEmail(type,body,contact,statusId){
+ let status=document.getElementById(statusId);status.textContent='ثانية واحدة، ببعتها للإدارة دلوقتي…';
+ fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:type+' جديدة من مساعد باتو BATO',النوع:type,الرسالة:body,بيانات_التواصل:contact||'غير مكتوبة',الوقت:new Date().toLocaleString('ar-EG')})})
+ .then(r=>r.json()).then(()=>{status.textContent='وصلت للإدارة على إيميل باتو ✅ شكرًا ليك.';speak(type==='شكوى'?'حقك عليا، احكي لي الشكوى.':'أكيد، اكتب اقتراحك وأنا أوصله للإدارة.');})
+ .catch(()=>{status.textContent='حصلت مشكلة في الإرسال، جرب تاني بعد شوية.';});
+}
+window.sendComplaintForm=function(){
+ let name=document.getElementById('complaintName').value.trim();
+ let phone=document.getElementById('complaintPhone').value.trim();
+ let order=document.getElementById('complaintOrder').value.trim();
+ let body=document.getElementById('complaintBody').value.trim();
+ let status=document.getElementById('complaintStatus');
+ let confirmBox=document.getElementById('complaintConfirm');confirmBox.innerHTML='';
+ if(!name){status.textContent='اكتب اسمك الأول.';return;}
+ if(phone.replace(/\D/g,'').length<9){status.textContent='اكتب رقم موبايل صحيح عشان الإدارة تقدر تتواصل معاك.';return;}
+ if(!order){status.textContent='اكتب طلبت إيه عشان نراجع الشكوى صح.';return;}
+ if(body.length<10){status.textContent='اكتب الشكوى بالتفصيل شوية عشان نقدر نساعدك.';return;}
+ status.textContent='راجع شكواك قبل الإرسال: '+body;
+ let btn=document.createElement('button');btn.className='feedback-send';btn.textContent='تأكيد إرسال الشكوى للإدارة';
+ btn.onclick=()=>{confirmBox.innerHTML='';sendFeedbackEmail('شكوى','الاسم: '+name+'\nطلبت: '+order+'\nالشكوى: '+body,phone,'complaintStatus');};
+ confirmBox.appendChild(btn);
+};
+window.sendSuggestionForm=function(){
+ let type=document.getElementById('suggestionType').value;
+ let body=document.getElementById('suggestionBody').value.trim();
+ let contact=document.getElementById('suggestionContact').value.trim();
+ let status=document.getElementById('suggestionStatus');
+ let confirmBox=document.getElementById('suggestionConfirm');confirmBox.innerHTML='';
+ if(body.length<5){status.textContent='اكتب الاقتراح بالتفصيل شوية عشان أقدر أبعته.';return;}
+ status.textContent='راجع اقتراحك قبل الإرسال: '+body;
+ let btn=document.createElement('button');btn.className='feedback-send';btn.textContent='تأكيد إرسال الاقتراح للإدارة';
+ btn.onclick=()=>{confirmBox.innerHTML='';sendFeedbackEmail(type,body,contact,'suggestionStatus');};
+ confirmBox.appendChild(btn);
+};
 window.toggleAssistantVoice=function(){voiceOn=!voiceOn;document.getElementById('assistantVoiceToggle').textContent=voiceOn?'🔊':'🔇';if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();};
 window.toggleAssistant=function(){
  let p=document.getElementById('assistantPanel');p.classList.toggle('open');
