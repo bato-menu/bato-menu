@@ -239,6 +239,7 @@ body.dark a{color:#ffd98a}
 <input id="batoSearch" type="search" placeholder="🔍 دور على صنف بالاسم…">
 <button id="favFilter" onclick="toggleFavFilter()">❤️ المفضلة</button>
 <button onclick="repeatLastOrder()">🔁 اطلب تاني</button>
+<button onclick="enableNotifications()">🔔 الإشعارات</button>
 </div>
 
   <nav class="index" id="menuSections" aria-label="أقسام المنيو">
@@ -2356,9 +2357,13 @@ body.dark a{color:#ffd98a}
 <div class="order-type">
 <button id="typeTake" class="sel" onclick="setType('سفري')">🛍️ طلب سفري</button>
 <button id="typeTable" onclick="setType('على الطاولة')">🍽️ على الطاولة</button>
+<button id="typeDelivery" onclick="setType('توصيل')">🛵 توصيل</button>
 </div>
 <input id="tableNo" type="text" inputmode="numeric" placeholder="رقم الطاولة" style="display:none">
+<input id="deliveryAddress" type="text" placeholder="عنوان التوصيل" style="display:none">
 <input id="custName" type="text" placeholder="اسمك (اختياري)">
+<input id="couponCode" type="text" placeholder="كود الخصم لو عندك">
+<select id="payMethod"><option>الدفع كاش عند الاستلام</option><option>الدفع بالبطاقة عند الاستلام</option></select>
 <textarea id="custNote" rows="2" placeholder="ملاحظة للمطبخ (اختياري)"></textarea>
 <div class="grand"><span>الإجمالي</span><span id="grandTotal">0 ج.م</span></div>
 <button class="wa-btn" onclick="checkout()">💬 إرسال الطلب عبر واتساب</button>
@@ -2395,7 +2400,7 @@ document.querySelectorAll('.card').forEach(c=>{
  (c.querySelector('.card-body')||c).appendChild(b);
 });
 function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
-function cartTotal(){return cart.reduce((a,x)=>a+x.qty*x.price,0)}
+function cartTotal(){let t=cart.reduce((a,x)=>a+x.qty*x.price,0);let c=(document.getElementById('couponCode')||{}).value||'';if(c.trim().toUpperCase()==='BATO10')t=Math.round(t*0.9);return t;}
 function updateCart(){
  let bar=document.getElementById('cartBar');
  if(!cart.length){bar.style.display='none';}
@@ -2420,7 +2425,7 @@ function setType(t){
  orderType=t;
  document.getElementById('typeTake').classList.toggle('sel',t==='سفري');
  document.getElementById('typeTable').classList.toggle('sel',t==='على الطاولة');
- document.getElementById('tableNo').style.display=(t==='على الطاولة')?'block':'none';
+ document.getElementById('tableNo').style.display=(t==='على الطاولة')?'block':'none';let td=document.getElementById('typeDelivery');if(td)td.classList.toggle('sel',t==='توصيل');let da=document.getElementById('deliveryAddress');if(da)da.style.display=(t==='توصيل')?'block':'none';
 }
 function orderText(){
  let lines=['طلب من باتو BATO','النوع: '+orderType];
@@ -2428,7 +2433,7 @@ function orderText(){
  let nm=document.getElementById('custName').value.trim();
  let note=document.getElementById('custNote').value.trim();
  if(orderType==='على الطاولة'&&table)lines.push('رقم الطاولة: '+table);
- if(nm)lines.push('الاسم: '+nm);
+ if(nm)lines.push('الاسم: '+nm);let da=document.getElementById('deliveryAddress').value.trim();if(orderType==='توصيل'&&da)lines.push('عنوان التوصيل: '+da);lines.push('الدفع: '+document.getElementById('payMethod').value);let cc=document.getElementById('couponCode').value.trim();if(cc)lines.push('كود الخصم: '+cc);
  lines.push('');
  cart.forEach((x,i)=>lines.push((i+1)+'. '+x.name+(x.size?' - '+x.size:'')+' × '+x.qty+' = '+(x.qty*x.price)+' ج.م'));
  lines.push('','الإجمالي: '+cartTotal()+' ج.م');
@@ -2453,6 +2458,52 @@ updateCart();
 <p>📍 العنوان وساعات العمل هيتعلنوا عند الافتتاح إن شاء الله</p>
 <p>🛵 التوصيل ورسومه والحد الأدنى للطلب هيتعلنوا عند الافتتاح</p>
 </div>
+
+<div id="orderStatus" style="display:none;position:fixed;left:16px;right:16px;bottom:150px;z-index:140;max-width:520px;margin:auto;background:#4b2d18;color:#fff7e8;border-radius:20px;padding:16px;text-align:center;font-weight:900;box-shadow:0 14px 34px rgba(75,45,24,.35)"></div>
+<div id="ratingBox" style="text-align:center;padding:18px">
+<h2>⭐ قيّم تجربتك مع باتو</h2>
+<div id="stars" style="font-size:34px;cursor:pointer">☆☆☆☆☆</div>
+<div id="ratingMsg"></div>
+</div>
+<script>
+(function(){
+ const SOLD_OUT=[];
+ document.querySelectorAll('.card').forEach(c=>{
+   let name=((c.querySelector('h3')||{}).innerText||'').split(/\n/)[0].trim();
+   if(SOLD_OUT.includes(name)){
+     let tag=document.createElement('div');tag.textContent='خلص النهاردة';tag.style.cssText='position:absolute;top:8px;inset-inline-start:8px;z-index:50;background:#8a2b1d;color:#fff;border-radius:999px;padding:6px 12px;font-weight:900';
+     c.appendChild(tag);let b=c.querySelector('.add-btn');if(b){b.disabled=true;b.textContent='خلص النهاردة';}
+   }
+ });
+ window.enableNotifications=function(){
+   if(!('Notification' in window)){alert('الإشعارات مش مدعومة في المتصفح ده.');return;}
+   Notification.requestPermission().then(p=>{
+     if(p==='granted'){new Notification('باتو BATO 🥔',{body:'هتوصلك عروض باتو وأسرار كل شهر.'});alert('اتفعّلت الإشعارات ✅');}
+     else alert('الإشعارات مقفولة من إعدادات الموبايل.');
+   });
+ };
+ let rating=0;const stars=document.getElementById('stars');
+ stars.onclick=e=>{
+   let r=stars.getBoundingClientRect();let pos=(e.clientX-r.left)/r.width;
+   rating=Math.max(1,Math.min(5,Math.ceil((1-pos)*5)));
+   stars.textContent='★★★★★'.slice(0,rating)+'☆☆☆☆☆'.slice(0,5-rating);
+   document.getElementById('ratingMsg').textContent='شكرًا! تقييمك '+rating+' من 5 ⭐';
+   fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'تقييم جديد من تطبيق باتو',التقييم:rating+' من 5',الوقت:new Date().toLocaleString('ar-EG')})}).catch(()=>{});
+ };
+ const oldCheckout=window.checkout;
+ window.checkout=function(){
+   if(!cart.length)return;
+   localStorage.setItem('batoLastOrder',JSON.stringify(cart));
+   let st=document.getElementById('orderStatus');st.style.display='block';
+   st.textContent='✅ استلمنا طلبك، بيتحضر دلوقتي…';
+   setTimeout(()=>st.textContent='👨‍🍳 طلبك في المطبخ…',4000);
+   setTimeout(()=>{st.textContent='🎉 طلبك جاهز! بالهنا والشفا 🥔';},9000);
+   setTimeout(()=>st.style.display='none',15000);
+   oldCheckout();
+ };
+ document.getElementById('couponCode').addEventListener('input',()=>updateCart());
+})();
+</script>
 <div id="contactSection" style="text-align:center;padding:24px 16px 40px;font-family:inherit">
 <div style="font-weight:800;font-size:20px;margin-bottom:12px">تابع باتو BATO</div>
 <a href="https://www.instagram.com/bato.eg/" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Instagram @bato.eg</a>
