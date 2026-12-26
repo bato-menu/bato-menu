@@ -7,6 +7,11 @@
 <link rel="icon" href="data:,">
 <title>منيو باتو BATO — كل حاجة بطاطس</title>
 <meta name="description" content="منيو باتو الكامل — كل حاجة بطاطس. BATO full menu — Everything potato.">
+<meta property="og:title" content="باتو BATO — كل حاجة بطاطس">
+<meta property="og:description" content="174 صنف في 12 قسم من بلاد العالم. اطلب من موبايلك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bato-menu.github.io/bato-menu/order.html">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -186,6 +191,22 @@
 </header>
 
 <main class="wrap">
+<style>
+#batoToolbar{position:sticky;top:0;z-index:90;background:#f7f0e1;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border-bottom:1px solid #e2d2b2}
+#batoToolbar input{flex:1 1 180px;border:1.5px solid #b08a4f;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:16px;background:#fffdf6;color:#4b2d18}
+#batoToolbar button{border:1.5px solid #b08a4f;background:#fffdf6;color:#4b2d18;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:900;cursor:pointer}
+#batoToolbar button.sel{background:#4b2d18;color:#fff7e8}
+.fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3;border:none;background:rgba(255,253,246,.92);border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(75,45,24,.25)}
+.card{position:relative}
+#batoInfo{background:#fffdf6;border:1px solid #e2d2b2;border-radius:22px;margin:18px 12px;padding:18px;text-align:center;line-height:1.9}
+</style>
+<div id="batoToolbar">
+<input id="batoSearch" type="search" placeholder="🔍 دور على صنف بالاسم…">
+<button id="favFilter" onclick="toggleFavFilter()">❤️ المفضلة</button>
+<button onclick="repeatLastOrder()">🔁 اطلب تاني</button>
+<button id="langToggle" onclick="toggleLang()">English</button>
+</div>
+
   <nav class="index" id="menuSections" aria-label="أقسام المنيو">
     <h2>أقسام المنيو</h2>
     <p class="index-en" dir="ltr">MENU SECTIONS</p>
@@ -2391,6 +2412,13 @@ function showOffers(){let n=document.getElementById('offersNote');n.style.displa
 document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));el.classList.add('active');}));
 updateCart();
 </script>
+
+<div id="batoInfo">
+<h2>🎉 عروض باتو</h2>
+<p>وجبة باتو الطالب 50 ج.م · وجبة باتو الصحاب 220 ج.م · وجبة باتو العيلة 300 ج.م</p>
+<p>📍 العنوان وساعات العمل هيتعلنوا عند الافتتاح إن شاء الله</p>
+<p>🛵 التوصيل ورسومه والحد الأدنى للطلب هيتعلنوا عند الافتتاح</p>
+</div>
 <div id="contactSection" style="text-align:center;padding:24px 16px 40px;font-family:inherit">
 <div style="font-weight:800;font-size:20px;margin-bottom:12px">تابع باتو BATO</div>
 <a href="https://www.instagram.com/bato.eg/" target="_blank" style="display:inline-block;margin:6px;padding:10px 20px;border:2px solid #4b2d18;border-radius:999px;color:#4b2d18;text-decoration:none;font-weight:800">Instagram @bato.eg</a>
@@ -2674,6 +2702,45 @@ window.assistantVoice=async function(){
  rec.onerror=e=>{addMsg(e.error==='not-allowed'?'محتاج إذن الميكروفون عشان أسمعك. اسمح بيه وجرب تاني.':'مسمعتش كويس، قرب من الموبايل وجرب تاني أو اكتب طلبك.');};
  rec.start();
 };
+})();
+</script>
+
+<script>
+(function(){
+ let favs=JSON.parse(localStorage.getItem('batoFavs')||'[]');
+ let favOnly=false;
+ document.querySelectorAll('.card').forEach(c=>{
+   let name=((c.querySelector('h3')||{}).innerText||'').split(/\n/)[0].trim();
+   if(!name)return;
+   let b=document.createElement('button');b.className='fav-btn';b.textContent=favs.includes(name)?'❤️':'🤍';b.setAttribute('aria-label','المفضلة');
+   b.onclick=e=>{e.stopPropagation();if(favs.includes(name)){favs=favs.filter(x=>x!==name);b.textContent='🤍';}else{favs.push(name);b.textContent='❤️';}localStorage.setItem('batoFavs',JSON.stringify(favs));applyFilter();};
+   c.appendChild(b);c.dataset.itemName=name;
+ });
+ function applyFilter(){
+   let q=(document.getElementById('batoSearch').value||'').trim().toLowerCase();
+   document.querySelectorAll('.card').forEach(c=>{
+     let show=(!q||c.innerText.toLowerCase().includes(q))&&(!favOnly||favs.includes(c.dataset.itemName));
+     c.style.display=show?'':'none';
+   });
+   document.querySelectorAll('main section').forEach(sec=>{
+     let cards=sec.querySelectorAll('.card');
+     if(cards.length)sec.style.display=[...cards].some(c=>c.style.display!=='none')?'':'none';
+   });
+ }
+ document.getElementById('batoSearch').addEventListener('input',applyFilter);
+ window.toggleFavFilter=function(){favOnly=!favOnly;document.getElementById('favFilter').classList.toggle('sel',favOnly);applyFilter();};
+ setInterval(()=>{try{if(typeof cart!=='undefined'&&cart.length)localStorage.setItem('batoLastOrder',JSON.stringify(cart));}catch(e){}},2000);
+ window.repeatLastOrder=function(){
+   let last=JSON.parse(localStorage.getItem('batoLastOrder')||'[]');
+   if(!last.length){alert('لسه مفيش طلب سابق محفوظ. اطلب مرة وبعدين هتلاقي طلبك هنا.');return;}
+   try{cart.length=0;last.forEach(x=>cart.push(x));updateCart();alert('رجعنا آخر طلب للسلة ✅');}catch(e){alert('حصلت مشكلة، جرب تاني.');}
+ };
+ window.toggleLang=function(){
+   let html=document.documentElement,en=html.lang!=='en';
+   html.lang=en?'en':'ar';html.dir=en?'ltr':'rtl';
+   document.getElementById('langToggle').textContent=en?'العربية':'English';
+   document.getElementById('batoSearch').placeholder=en?'🔍 Search by item name…':'🔍 دور على صنف بالاسم…';
+ };
 })();
 </script>
 </body>
