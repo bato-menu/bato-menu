@@ -234,6 +234,7 @@ body.dark a{color:#ffd98a}
 .card{position:relative}
 #batoInfo{background:#fffdf6;border:1px solid #e2d2b2;border-radius:22px;margin:18px 12px;padding:18px;text-align:center;line-height:1.9}
 </style>
+<div id="favTop" style="display:none;padding:14px 12px"><h2 style="text-align:center">❤️ المفضلة</h2><div id="favGrid" style="display:grid;gap:14px"></div></div>
 <div id="batoToolbar">
 <input id="batoSearch" type="search" placeholder="🔍 دور على صنف بالاسم…">
 <button id="favFilter" onclick="toggleFavFilter()">❤️ المفضلة</button>
@@ -2752,7 +2753,7 @@ window.assistantVoice=async function(){
  function applyFilter(){
    let q=(document.getElementById('batoSearch').value||'').trim().toLowerCase();
    document.querySelectorAll('.card').forEach(c=>{
-     let show=(!q||c.innerText.toLowerCase().includes(q))&&(!favOnly||favs.includes(c.dataset.itemName));
+     let show=(!q||c.innerText.toLowerCase().includes(q))&&(!favOnly||favs.includes(c.dataset.itemName));if(favOnly&&favs.includes(c.dataset.itemName))show=true;
      c.style.display=show?'':'none';
    });
    document.querySelectorAll('main section').forEach(sec=>{
@@ -2761,7 +2762,25 @@ window.assistantVoice=async function(){
    });
  }
  document.getElementById('batoSearch').addEventListener('input',applyFilter);
- window.toggleFavFilter=function(){favOnly=!favOnly;document.getElementById('favFilter').classList.toggle('sel',favOnly);applyFilter();};
+ let favMoved=[];
+ window.toggleFavFilter=function(){
+   favOnly=!favOnly;
+   document.getElementById('favFilter').classList.toggle('sel',favOnly);
+   let top=document.getElementById('favTop'),grid=document.getElementById('favGrid');
+   if(favOnly){
+     favMoved=[];
+     document.querySelectorAll('.card').forEach(c=>{
+       if(favs.includes(c.dataset.itemName)){favMoved.push({c:c,parent:c.parentNode,next:c.nextSibling});grid.appendChild(c);c.style.display='';}
+     });
+     top.style.display=favMoved.length?'block':'none';
+     if(!favMoved.length)alert('لسه مفيش مفضلة. دوس على قلب أي صنف وهيظهر هنا فوق.');
+     window.scrollTo({top:0,behavior:'smooth'});
+   }else{
+     favMoved.forEach(x=>{if(x.next)x.parent.insertBefore(x.c,x.next);else x.parent.appendChild(x.c);});
+     favMoved=[];top.style.display='none';
+   }
+   applyFilter();
+ };
  setInterval(()=>{try{if(typeof cart!=='undefined'&&cart.length)localStorage.setItem('batoLastOrder',JSON.stringify(cart));}catch(e){}},2000);
  window.repeatLastOrder=function(){
    let last=JSON.parse(localStorage.getItem('batoLastOrder')||'[]');
