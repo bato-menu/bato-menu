@@ -199,6 +199,14 @@ body.dark a{color:#ffd98a}
 body.view-home main section[id^="sec-"]{display:none!important}
 body.view-home #menuSections{display:none!important}
 </style>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  await OneSignal.init({appId:"f4c18a53-6974-4722-98bc-3fae807bd028"});
+});
+</script>
 </head>
 <body>
 
