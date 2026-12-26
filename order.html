@@ -2437,6 +2437,16 @@ updateCart();
 .feedback-send{background:#4b2d18;color:#fff;border:none;border-radius:999px;padding:14px;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer}
 .feedback-note{font-weight:700;color:#8a6a45;line-height:1.6}
 </style>
+<style>
+/* assistant-compact */
+.assistant-head{position:sticky;top:0;z-index:6;background:#4b2d18}
+.assistant-tabs{top:64px!important}
+.feedback-form{padding:10px 12px;gap:7px}
+.feedback-form input,.feedback-form textarea,.feedback-form select{padding:9px 11px;border-radius:13px;font-size:15px}
+.feedback-form label{font-size:14px}
+.feedback-send{padding:11px;font-size:15px}
+.assistant-msgs{max-height:38vh}
+</style>
 <button class="assistant-fab" id="assistantFab" aria-label="مساعد باتو الذكي" onclick="toggleAssistant()">🤖</button>
 <section class="assistant-panel" id="assistantPanel" aria-label="مساعد باتو الذكي">
 <div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اكتب طلبك أو شكواك أو اقتراحك وأنا أرد عليك</small></div><button class="assistant-close" id="assistantVoiceToggle" onclick="toggleAssistantVoice()" aria-label="الصوت">🔊</button><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
