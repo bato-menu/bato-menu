@@ -238,7 +238,6 @@ body.dark a{color:#ffd98a}
 <input id="batoSearch" type="search" placeholder="🔍 دور على صنف بالاسم…">
 <button id="favFilter" onclick="toggleFavFilter()">❤️ المفضلة</button>
 <button onclick="repeatLastOrder()">🔁 اطلب تاني</button>
-<button id="themeToggle" onclick="toggleTheme()">🌙 ليلي</button>
 </div>
 
   <nav class="index" id="menuSections" aria-label="أقسام المنيو">
@@ -2789,11 +2788,11 @@ window.assistantVoice=async function(){
 (function(){
  function applyTheme(dark){
    document.body.classList.toggle('dark',dark);
-   document.getElementById('themeToggle').textContent=dark?'☀️ نهاري':'🌙 ليلي';
+   let tt=document.getElementById('themeToggle');if(tt)tt.textContent=dark?'☀️ نهاري':'🌙 ليلي';
    localStorage.setItem('batoTheme',dark?'dark':'light');
  }
  window.toggleTheme=function(){applyTheme(!document.body.classList.contains('dark'));};
- if(localStorage.getItem('batoTheme')==='dark')applyTheme(true);
+ localStorage.removeItem('batoTheme');document.body.classList.remove('dark');
 })();
 </script>
 </body>
