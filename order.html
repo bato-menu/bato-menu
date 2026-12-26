@@ -2428,7 +2428,7 @@ updateCart();
 </style>
 <button class="assistant-fab" id="assistantFab" aria-label="مساعد باتو الذكي" onclick="toggleAssistant()">🤖</button>
 <section class="assistant-panel" id="assistantPanel" aria-label="مساعد باتو الذكي">
-<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اسألني عن المنيو، أو ابعت طلب أو شكوى أو اقتراح</small></div><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
+<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اسألني عن المنيو، أو ابعت طلب أو شكوى أو اقتراح</small></div><button class="assistant-close" id="assistantVoiceToggle" onclick="toggleAssistantVoice()" aria-label="الصوت">🔊</button><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
 <div class="assistant-msgs" id="assistantMsgs"></div>
 <div class="a-chips">
 <button onclick="assistantAsk('اقترح لي طلب')">اقترح لي طلب</button>
@@ -2445,7 +2445,7 @@ updateCart();
 </section>
 <script>
 (function(){
-let mode='chat', complaintText='';
+let mode='chat', complaintText='', voiceOn=true;
 const msgs=document.getElementById('assistantMsgs');
 function norm(s){return (s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ٟ]/g,'').trim();}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2460,7 +2460,8 @@ document.querySelectorAll('.card').forEach(c=>{
 });
 function priceText(it){let p=Object.entries(it.prices);return p.map(x=>(x[0]?x[0]+' ':'')+x[1]+' ج.م').join(' · ');}
 function defaultSize(it){let s=Object.keys(it.prices).filter(x=>x);return s.includes('M')?'M':(s[0]||'');}
-function addMsg(text,user){let d=document.createElement('div');d.className='a-msg'+(user?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function speak(text){if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text.replace(/[🥔🎤🎉🤖🛒]/g,''));u.lang='ar-EG';u.rate=.95;speechSynthesis.speak(u);}
+function addMsg(text,user){let d=document.createElement('div');d.className='a-msg'+(user?' user':'');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(!user)speak(text);return d;}
 function addResults(list){
  list.slice(0,4).forEach(it=>{
   let d=document.createElement('div');d.className='a-result';
@@ -2522,6 +2523,7 @@ function reply(raw){
  if(found.length){addMsg('لقيت لك دول:');addResults(found);return;}
  addMsg('مش لاقي حاجة مطابقة لكلامك في المنيو. جرب تقولي: فراخ، لحم، جبن، حار، حلو، مشروب، أو اسم صنف معين. ولو عندك شكوى اكتب «عندي شكوى».');
 }
+window.toggleAssistantVoice=function(){voiceOn=!voiceOn;document.getElementById('assistantVoiceToggle').textContent=voiceOn?'🔊':'🔇';if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();};
 window.toggleAssistant=function(){
  let p=document.getElementById('assistantPanel');p.classList.toggle('open');
  if(p.classList.contains('open')&&!msgs.children.length)addMsg('أهلًا بيك في باتو 🥔 أنا مساعد باتو. اسألني عن أي صنف أو سعر، أو قولي «عندي شكوى» أو «عندي اقتراح» وأنا أسمعك.');
