@@ -2486,6 +2486,7 @@ updateCart();
  });
  window.enableNotifications=function(){
    if(!('Notification' in window)){alert('الإشعارات مش مدعومة في المتصفح ده.');return;}
+   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
    Notification.requestPermission().then(p=>{
      if(p==='granted'){new Notification('باتو BATO 🥔',{body:'هتوصلك عروض باتو وأسرار كل شهر.'});alert('اتفعّلت الإشعارات ✅');}
      else alert('الإشعارات مقفولة من إعدادات الموبايل.');
