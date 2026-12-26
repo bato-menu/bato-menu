@@ -2428,13 +2428,14 @@ updateCart();
 </style>
 <button class="assistant-fab" id="assistantFab" aria-label="مساعد باتو الذكي" onclick="toggleAssistant()">🤖</button>
 <section class="assistant-panel" id="assistantPanel" aria-label="مساعد باتو الذكي">
-<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اسألني عن المنيو أو ابعت شكوى</small></div><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
+<div class="assistant-head"><div>🤖</div><div><b>مساعد باتو الذكي</b><small>اسألني عن المنيو، أو ابعت طلب أو شكوى أو اقتراح</small></div><button class="assistant-close" onclick="toggleAssistant()" aria-label="إغلاق">✕</button></div>
 <div class="assistant-msgs" id="assistantMsgs"></div>
 <div class="a-chips">
 <button onclick="assistantAsk('اقترح لي طلب')">اقترح لي طلب</button>
 <button onclick="assistantAsk('عايز حاجة بالفراخ')">حاجة بالفراخ</button>
 <button onclick="assistantAsk('أسعار الكومبير')">أسعار الكومبير</button>
 <button onclick="assistantAsk('عندي شكوى')">عندي شكوى</button>
+<button onclick="assistantAsk('عندي اقتراح')">عندي اقتراح</button>
 </div>
 <div class="assistant-input">
 <button class="a-mic" onclick="assistantVoice()" aria-label="اتكلم">🎤</button>
@@ -2488,6 +2489,16 @@ function reply(raw){
    addMsg('أنا آسف جدًا على اللي حصل، وحقك علينا. اكتب اسمك ورقم موبايلك عشان نقدر نتواصل معاك، أو اكتب «ابعت» على طول وأنا أوصل الشكوى زي ما هي.');
    return;
  }
+ if(mode==='suggestion'){
+   mode='chat';
+   let text='اقتراح من عميل باتو BATO\n\nالاقتراح: '+raw;
+   addMsg('شكرًا جدًا، اقتراحك وصل وسجلته. اضغط الزرار اللي تحت عشان تبعته لنا واتساب ونراجعه.');
+   let d=document.createElement('div');d.className='a-result';
+   let b=document.createElement('button');b.className='a-add';b.textContent='إرسال الاقتراح واتساب';
+   b.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text));
+   d.appendChild(b);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+   return;
+ }
  if(mode==='complaint-contact'){
    mode='chat';
    let contact=(q==='ابعت')?'':raw;
@@ -2499,6 +2510,7 @@ function reply(raw){
    d.appendChild(b);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
    return;
  }
+ if(/اقتراح|اقترح عليكم|فكره|فكرة/.test(q)&&!/اقترح لي|اقترحلي/.test(q)){mode='suggestion';addMsg('أكيد، أنا سامعك. اكتب اقتراحك بالتفصيل وأنا أوصله للإدارة.');return;}
  if(/شكوي|شكوى|مشكله|زعلان|وحش|تاخير|غلط/.test(q)){mode='complaint';addMsg('حقك عليا، أنا سامعك. احكي لي الشكوى بالتفصيل: طلبت إيه وحصل إيه؟');return;}
  if(/سلام|اهلا|هاي|صباح|مساء/.test(q)){addMsg('أهلًا بيك في باتو 🥔 تحب تطلب إيه النهاردة؟ قولي بتحب فراخ ولا لحم ولا جبن، وأنا أقترح عليك.');return;}
  if(/اقترح|مش عارف|اختارلي|ايه الحلو/.test(q)){
@@ -2512,7 +2524,7 @@ function reply(raw){
 }
 window.toggleAssistant=function(){
  let p=document.getElementById('assistantPanel');p.classList.toggle('open');
- if(p.classList.contains('open')&&!msgs.children.length)addMsg('أهلًا بيك في باتو 🥔 أنا مساعد باتو. اسألني عن أي صنف أو سعر، أو قولي «عندي شكوى» وأنا أسمعك.');
+ if(p.classList.contains('open')&&!msgs.children.length)addMsg('أهلًا بيك في باتو 🥔 أنا مساعد باتو. اسألني عن أي صنف أو سعر، أو قولي «عندي شكوى» أو «عندي اقتراح» وأنا أسمعك.');
 };
 window.assistantAsk=function(text){addMsg(text,true);reply(text);};
 window.assistantSend=function(){
