@@ -2505,6 +2505,12 @@ function findItems(q){
  if(budget&&(q.includes('اقل')||q.includes('تحت')||q.includes('حدود'))){let max=parseFloat(budget[1]);scored=scored.filter(x=>Math.min(...Object.values(x.it.prices))<=max);}
  return scored.map(x=>x.it);
 }
+function sendToBatoEmail(type,body,contact){
+ addMsg('ثانية واحدة، ببعتها للإدارة دلوقتي…');
+ fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:type+' جديدة من مساعد باتو BATO',النوع:type,الرسالة:body,بيانات_التواصل:contact||'غير مكتوبة',الوقت:new Date().toLocaleString('ar-EG')})})
+ .then(r=>r.json()).then(()=>addMsg('وصلت للإدارة على إيميل باتو ✅ شكرًا إنك قلت لنا، وهنراجعها ونرد عليك لو سبت بيانات تواصل.'))
+ .catch(()=>addMsg('حصلت مشكلة في الإرسال التلقائي. جرب تاني بعد شوية، أو ابعتلنا على صفحات باتو.'));
+}
 function reply(raw){
  let q=norm(raw);
  if(mode==='complaint'){
@@ -2515,22 +2521,14 @@ function reply(raw){
  if(mode==='suggestion'){
    mode='chat';
    let text='اقتراح من عميل باتو BATO\n\nالاقتراح: '+raw;
-   addMsg('شكرًا جدًا، اقتراحك وصل وسجلته. اضغط الزرار اللي تحت عشان تبعته لنا واتساب ونراجعه.');
-   let d=document.createElement('div');d.className='a-result';
-   let b=document.createElement('button');b.className='a-add';b.textContent='إرسال الاقتراح واتساب';
-   b.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text));
-   d.appendChild(b);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+   sendToBatoEmail('اقتراح',raw,'');
    return;
  }
  if(mode==='complaint-contact'){
    mode='chat';
    let contact=(q==='ابعت')?'':raw;
    let text='شكوى من عميل باتو BATO\n\nالشكوى: '+complaintText+(contact?'\n\nبيانات التواصل: '+contact:'');
-   addMsg('وصلت الشكوى وسجلتها. اضغط الزرار اللي تحت عشان تبعتها لنا واتساب، وهنراجعها ونرد عليك.');
-   let d=document.createElement('div');d.className='a-result';
-   let b=document.createElement('button');b.className='a-add';b.textContent='إرسال الشكوى واتساب';
-   b.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(text));
-   d.appendChild(b);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+   sendToBatoEmail('شكوى',complaintText,contact);
    return;
  }
  if(/اقتراح|اقترح عليكم|فكره|فكرة/.test(q)&&!/اقترح لي|اقترحلي/.test(q)){mode='suggestion';addMsg('أكيد، أنا سامعك. اكتب اقتراحك بالتفصيل وأنا أوصله للإدارة.');return;}
