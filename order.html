@@ -218,7 +218,7 @@ body.en .tile-en{font-size:17px;font-weight:900}
 #batoToolbar input{flex:1 1 180px;border:1.5px solid #b08a4f;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:16px;background:#fffdf6;color:#4b2d18}
 #batoToolbar button{border:1.5px solid #b08a4f;background:#fffdf6;color:#4b2d18;border-radius:999px;padding:10px 16px;font-family:inherit;font-weight:900;cursor:pointer}
 #batoToolbar button.sel{background:#4b2d18;color:#fff7e8}
-.fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3;border:none;background:rgba(255,253,246,.92);border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(75,45,24,.25)}
+.fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:50;pointer-events:auto;touch-action:manipulation;border:none;background:rgba(255,253,246,.92);border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(75,45,24,.25)}
 .card{position:relative}
 #batoInfo{background:#fffdf6;border:1px solid #e2d2b2;border-radius:22px;margin:18px 12px;padding:18px;text-align:center;line-height:1.9}
 </style>
@@ -2735,7 +2735,7 @@ window.assistantVoice=async function(){
    let name=((c.querySelector('h3')||{}).innerText||'').split(/\n/)[0].trim();
    if(!name)return;
    let b=document.createElement('button');b.className='fav-btn';b.textContent=favs.includes(name)?'❤️':'🤍';b.setAttribute('aria-label','المفضلة');
-   b.onclick=e=>{e.stopPropagation();if(favs.includes(name)){favs=favs.filter(x=>x!==name);b.textContent='🤍';}else{favs.push(name);b.textContent='❤️';}localStorage.setItem('batoFavs',JSON.stringify(favs));applyFilter();};
+   b.type='button';b.onclick=e=>{e.preventDefault();e.stopPropagation();if(favs.includes(name)){favs=favs.filter(x=>x!==name);b.textContent='🤍';}else{favs.push(name);b.textContent='❤️';}localStorage.setItem('batoFavs',JSON.stringify(favs));applyFilter();};
    c.appendChild(b);c.dataset.itemName=name;
  });
  function applyFilter(){
