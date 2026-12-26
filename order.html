@@ -2465,9 +2465,9 @@ updateCart();
 </div>
 
 <div id="orderStatus" style="display:none;position:fixed;left:16px;right:16px;bottom:150px;z-index:140;max-width:520px;margin:auto;background:#4b2d18;color:#fff7e8;border-radius:20px;padding:16px;text-align:center;font-weight:900;box-shadow:0 14px 34px rgba(75,45,24,.35)"></div>
-<div id="ratingBox" style="text-align:center;padding:18px">
+<div id="ratingBox" style="text-align:center;padding:28px 18px">
 <h2>⭐ قيّم تجربتك مع باتو</h2>
-<div id="stars" style="font-size:34px;cursor:pointer">☆☆☆☆☆</div>
+<div id="stars" style="font-size:64px;line-height:1.2"><button type="button" data-star="1" style="background:none;border:0;font-size:64px;cursor:pointer;padding:0 4px">☆</button><button type="button" data-star="2" style="background:none;border:0;font-size:64px;cursor:pointer;padding:0 4px">☆</button><button type="button" data-star="3" style="background:none;border:0;font-size:64px;cursor:pointer;padding:0 4px">☆</button><button type="button" data-star="4" style="background:none;border:0;font-size:64px;cursor:pointer;padding:0 4px">☆</button><button type="button" data-star="5" style="background:none;border:0;font-size:64px;cursor:pointer;padding:0 4px">☆</button></div>
 <div id="ratingMsg"></div>
 </div>
 <script>
@@ -2489,13 +2489,12 @@ updateCart();
    });
  };
  let rating=0;const stars=document.getElementById('stars');
- stars.onclick=e=>{
-   let r=stars.getBoundingClientRect();let pos=(e.clientX-r.left)/r.width;
-   rating=Math.max(1,Math.min(5,Math.ceil((1-pos)*5)));
-   stars.textContent='★★★★★'.slice(0,rating)+'☆☆☆☆☆'.slice(0,5-rating);
+ stars.querySelectorAll('[data-star]').forEach(btn=>btn.onclick=()=>{
+   rating=parseInt(btn.dataset.star);
+   stars.querySelectorAll('[data-star]').forEach(b=>b.textContent=parseInt(b.dataset.star)<=rating?'★':'☆');
    document.getElementById('ratingMsg').textContent='شكرًا! تقييمك '+rating+' من 5 ⭐';
    fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'تقييم جديد من تطبيق باتو',التقييم:rating+' من 5',الوقت:new Date().toLocaleString('ar-EG')})}).catch(()=>{});
- };
+ });
  const oldCheckout=window.checkout;
  window.checkout=function(){
    if(!cart.length)return;
