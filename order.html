@@ -1448,5 +1448,5 @@ $('#sSend').addEventListener('click',async()=>{
   catch(e){msg.textContent='معلش، الإرسال مكملش، جرّب تاني.'}
   sStep=0;$('#sSend').textContent='راجع وابعت الاقتراح'});
 </script>
-<style>html,body{background:#f3eadb!important}#splash,[id*=splash i]{background:#f3eadb!important}video{object-fit:cover!important;width:100%!important;height:100%!important}</style></body>
+<style>html,body{background:#f3eadb!important}#splash,[id*=splash i]{background:#f3eadb!important}video{object-fit:contain!important;width:100%!important;height:100%!important}</style><button id="themeBtn" style="position:fixed;top:70px;left:12px;z-index:9999;background:#4b2d18;color:#fff;border:0;border-radius:20px;padding:8px 12px">🌙 ليلي</button><script>themeBtn.onclick=()=>{document.body.classList.toggle('dark');themeBtn.textContent=document.body.classList.contains('dark')?'☀️ نهاري':'🌙 ليلي'}</script><style>body.dark{background:#1d130b!important;color:#f7f0e1!important}body.dark *{background-color:transparent}</style></body>
 </html>
