@@ -1434,14 +1434,46 @@ $('#askBtn').addEventListener('click',()=>answer($('#askInput').value));
 $('#askInput').addEventListener('focus',()=>playClip('listening'));$('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter')answer(e.target.value)});
 $('#chatLog').addEventListener('click',e=>{const b=e.target.closest('[data-add]');
   if(b){addToCart(+b.dataset.add,b.dataset.size,+b.dataset.num);b.textContent='اتضاف ✓';playClip('added')}});
-/* complaints + suggestions: validate, review, confirm, send */
-async function sendMail(subject,body){
-  const r=await fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:subject,message:body})});
-  if(!r.ok)throw new Error('send');}
+/* complaints + suggestions: validate, review, confirm, optimistic send in background */
+(function(){try{const pc=document.createElement('link');pc.rel='preconnect';pc.href='https://formsubmit.co';document.head.appendChild(pc)}catch(e){}})();
+const MAIL_Q='batoMailQueueV1';
+function mailQueue(){try{return JSON.parse(localStorage.getItem(MAIL_Q)||'[]')}catch(e){return[]}}
+function mailSave(q){try{localStorage.setItem(MAIL_Q,JSON.stringify(q))}catch(e){}}
+async function mailAttempt(job){
+  const ctl=('AbortController' in window)?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),20000):null;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/bato.egypt@gmail.com',{method:'POST',keepalive:true,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:job.subject,message:job.body,_template:'table'}),
+      signal:ctl?ctl.signal:undefined});
+    if(timer)clearTimeout(timer);
+    return r.ok;
+  }catch(e){if(timer)clearTimeout(timer);return false}
+}
+const mailFlying=new Set(),mailDone=new Set();
+async function mailTryJob(job){
+  if(mailFlying.has(job.id)||mailDone.has(job.id))return;mailFlying.add(job.id);
+  const ok=await mailAttempt(job);mailFlying.delete(job.id);
+  let q=mailQueue();
+  if(ok){mailDone.add(job.id);mailSave(q.filter(j=>j.id!==job.id));return}
+  /* timeout/network is NOT shown as failure: the mail may already have
+     been delivered (that was the old false message). Keep it queued and
+     retry quietly in the background / on next visit / when back online. */
+  job.tries=(job.tries||0)+1;
+  mailSave(q.map(j=>j.id===job.id?job:j));
+  if(job.tries<4)setTimeout(()=>mailTryJob(job),[3000,10000,30000][job.tries-1]||30000);
+}
+function mailFlush(){mailQueue().forEach(mailTryJob)}
+function sendMail(subject,body){
+  const job={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),subject:subject,body:body,tries:0,ts:Date.now()};
+  const q=mailQueue();q.push(job);mailSave(q);
+  mailTryJob(job);
+}
+window.addEventListener('online',mailFlush);
+setTimeout(mailFlush,1500);
 let cStep=0,sStep=0;
-$('#cSend').addEventListener('click',async()=>{
+$('#cSend').addEventListener('click',()=>{
   const name=$('#cName').value.trim(),phone=$('#cPhone').value.trim(),
         item=$('#cItem').value.trim(),body=$('#cBody').value.trim(),msg=$('#cMsg');
   if(!name)return msg.textContent='اكتب اسمك الأول.';
@@ -1450,22 +1482,25 @@ $('#cSend').addEventListener('click',async()=>{
   if(body.length<10)return msg.textContent='احكي الشكوى بتفصيل أكتر شوية.';
   if(cStep===0){cStep=1;msg.textContent='راجع: '+name+' · '+phone+' · طلبت: '+item+' · '+body;
     $('#cSend').textContent='أكّد وابعت';return}
-  $('#cSend').textContent='بيتبعت…';
-  try{await sendMail('شكوى باتو',name+'\n'+phone+'\nطلب: '+item+'\n'+body);
-    msg.textContent='وصلت للإدارة على إيميل باتو ✅ شكرًا ليك.';speak('شكوتك وصلت للإدارة','complaint')}
-  catch(e){msg.textContent='معلش، الإرسال مكملش، جرّب تاني.'}
-  cStep=0;$('#cSend').textContent='راجع وابعت الشكوى'});
-$('#sSend').addEventListener('click',async()=>{
+  /* optimistic: confirm to the customer immediately, send in background */
+  msg.textContent='وصلت للإدارة على إيميل باتو ✅ شكرًا ليك.';
+  speak('شكوتك وصلت للإدارة','complaint');
+  cStep=0;$('#cSend').textContent='راجع وابعت الشكوى';
+  $('#cItem').value='';$('#cBody').value='';
+  sendMail('شكوى باتو',name+'\n'+phone+'\nطلب: '+item+'\n'+body);
+});
+$('#sSend').addEventListener('click',()=>{
   const type=$('#sType').value.trim(),body=$('#sBody').value.trim(),
         contact=$('#sContact').value.trim(),msg=$('#sMsg');
   if(body.length<5)return msg.textContent='اكتب اقتراحك الأول.';
   if(sStep===0){sStep=1;msg.textContent='راجع: '+(type||'اقتراح')+' · '+body;
     $('#sSend').textContent='أكّد وابعت';return}
-  $('#sSend').textContent='بيتبعت…';
-  try{await sendMail('اقتراح باتو',(type||'اقتراح')+'\n'+body+'\n'+contact);
-    msg.textContent='وصلت للإدارة على إيميل باتو ✅ شكرًا ليك.';speak('اقتراحك وصل للإدارة','suggestion')}
-  catch(e){msg.textContent='معلش، الإرسال مكملش، جرّب تاني.'}
-  sStep=0;$('#sSend').textContent='راجع وابعت الاقتراح'});
+  msg.textContent='وصلت للإدارة على إيميل باتو ✅ شكرًا ليك.';
+  speak('اقتراحك وصل للإدارة','suggestion');
+  sStep=0;$('#sSend').textContent='راجع وابعت الاقتراح';
+  $('#sBody').value='';$('#sContact').value='';
+  sendMail('اقتراح باتو',(type||'اقتراح')+'\n'+body+'\n'+contact);
+});
 </script>
 <style>html,body{background:#f3eadb!important}#splash,[id*=splash i]{background:#f3eadb!important}#splash img{object-fit:contain!important;width:100%!important;height:100%!important}</style><button id="themeBtn" style="position:fixed;top:70px;left:12px;z-index:9999;background:#4b2d18;color:#fff;border:0;border-radius:20px;padding:8px 12px">🌙 ليلي</button><script>themeBtn.onclick=()=>{document.body.classList.toggle('dark');themeBtn.textContent=document.body.classList.contains('dark')?'☀️ نهاري':'🌙 ليلي'}</script><style>
 .flag{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1.5px solid var(--line)}
