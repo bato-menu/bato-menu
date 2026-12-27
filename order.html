@@ -2974,5 +2974,15 @@ document.getElementById('batoSearch').addEventListener('input',e=>{if(e.target.v
  });
 })();
 </script>
+
+<script>
+(function(){ /* nav-favorites */
+ let btns=[...document.querySelectorAll('.bottom-nav button')];
+ btns.forEach(b=>{
+   if(b.textContent.includes('العروض')){b.innerHTML='🥔<br>المفضلة';b.onclick=()=>{showView('menu');toggleFavFilter();};}
+   if(b.textContent.includes('تواصل')){b.innerHTML='🥔<br>العروض';b.onclick=()=>showView('offers');}
+ });
+})();
+</script>
 </body>
 </html>
