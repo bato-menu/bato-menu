@@ -207,7 +207,7 @@ OneSignalDeferred.push(async function(OneSignal){
   await OneSignal.init({appId:"f4c18a53-6974-4722-98bc-3fae807bd028"});
 });
 </script>
-</head>
+<style>/* nav-active-strong */.bottom-nav .active{color:#b08a4f!important;background:#f3e7d3;border-radius:16px;font-weight:900}.bottom-nav .active .nav-icon{color:#b08a4f!important}</style></head>
 <body>
 
 <div class="bar">
@@ -2883,6 +2883,10 @@ window.assistantVoice=async function(){
 window.showView=function(v){
  document.body.classList.toggle('view-home',v==='home');
  document.body.classList.toggle('view-menu',v==='menu');
+ document.querySelectorAll('.bottom-nav [data-nav]').forEach(el=>el.classList.remove('active'));
+ let links=document.querySelectorAll('.bottom-nav a[data-nav]');
+ if(v==='home'&&links[0])links[0].classList.add('active');
+ if(v==='menu'&&links[1])links[1].classList.add('active');
  if(v==='home'){
    let favs=JSON.parse(localStorage.getItem('batoFavs')||'[]');
    if(favs.length&&!document.getElementById('favTop').offsetParent)toggleFavFilter();
@@ -2891,7 +2895,7 @@ window.showView=function(v){
    setTimeout(()=>document.getElementById('menuSections').scrollIntoView({behavior:'smooth'}),50);
  }
 };
-document.addEventListener('DOMContentLoaded',()=>showView('home'));
+document.addEventListener('DOMContentLoaded',()=>showView('menu'));
 document.getElementById('batoSearch').addEventListener('input',e=>{if(e.target.value.trim())showView('menu');});
 </script>
 </body>
