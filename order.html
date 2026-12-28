@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261229-v15-pull-instant">
+<meta name="bato-build" content="20261229-v16-webaudio-pull">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -268,8 +268,64 @@ body.dark #panel .p-logo-night{display:block!important}
       document.removeEventListener(ev,fallback,true);
     });
   }
-  function play(source){
-    if(played)return;
+  var actx=null;
+  function synthPull(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    try{
+      if(!actx)actx=new AC();
+      var ctx=actx;
+      function schedule(){
+        if(played||ctx.state!=='running')return false;
+        played=true; state.played=true; state.source='webaudio'; disarm();
+        var t=ctx.currentTime+0.01, dur=1.7;
+        var master=ctx.createGain(); master.gain.value=0.9; master.connect(ctx.destination);
+        /* Stretching noise: filtered noise sweeping upward */
+        var len=Math.floor(ctx.sampleRate*dur), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0), last=0;
+        for(var i=0;i<len;i++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2;}
+        var noise=ctx.createBufferSource(); noise.buffer=buf;
+        var bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=2.2;
+        bp.frequency.setValueAtTime(320,t);
+        bp.frequency.exponentialRampToValueAtTime(1900,t+dur*0.82);
+        var ng=ctx.createGain();
+        ng.gain.setValueAtTime(0.0001,t);
+        ng.gain.exponentialRampToValueAtTime(0.85,t+0.18);
+        ng.gain.setValueAtTime(0.85,t+dur*0.72);
+        ng.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        noise.connect(bp); bp.connect(ng); ng.connect(master); noise.start(t); noise.stop(t+dur+0.05);
+        /* Creak: two detuned saws gliding up with wobble */
+        [0,7].forEach(function(det){
+          var o=ctx.createOscillator(); o.type='sawtooth'; o.detune.value=det;
+          o.frequency.setValueAtTime(95,t);
+          o.frequency.exponentialRampToValueAtTime(310,t+dur*0.85);
+          var lfo=ctx.createOscillator(); lfo.frequency.value=13;
+          var lg=ctx.createGain(); lg.gain.value=18; lfo.connect(lg); lg.connect(o.frequency);
+          var og=ctx.createGain();
+          og.gain.setValueAtTime(0.0001,t);
+          og.gain.exponentialRampToValueAtTime(0.16,t+0.25);
+          og.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.9);
+          var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900;
+          o.connect(lp); lp.connect(og); og.connect(master);
+          o.start(t); o.stop(t+dur); lfo.start(t); lfo.stop(t+dur);
+        });
+        /* Final pop when the kumpir comes free */
+        var pt=t+dur*0.86, pop=ctx.createOscillator(); pop.type='sine';
+        pop.frequency.setValueAtTime(520,pt);
+        pop.frequency.exponentialRampToValueAtTime(90,pt+0.16);
+        var pg=ctx.createGain();
+        pg.gain.setValueAtTime(0.0001,pt);
+        pg.gain.exponentialRampToValueAtTime(0.9,pt+0.015);
+        pg.gain.exponentialRampToValueAtTime(0.0001,pt+0.22);
+        pop.connect(pg); pg.connect(master); pop.start(pt); pop.stop(pt+0.25);
+        return true;
+      }
+      if(ctx.state==='running')return schedule();
+      var rp=ctx.resume();
+      if(rp&&rp.then)rp.then(function(){schedule();}).catch(function(){});
+      return false;
+    }catch(e){return false;}
+  }
+  function playEmbedded(source){
     try{audio.muted=false;audio.volume=1;}catch(e){}
     var p;
     try{ p=audio.play(); }catch(e){ if(source==='autoplay')state.autoplay='blocked'; return; }
@@ -277,6 +333,12 @@ body.dark #panel .p-logo-night{display:block!important}
       p.then(function(){ state.source=source; if(source==='autoplay')state.autoplay='played'; })
        .catch(function(){ if(source==='autoplay')state.autoplay='blocked'; });
     }
+  }
+  function play(source){
+    if(played)return;
+    if(synthPull()){ if(source==='autoplay')state.autoplay='played'; return; }
+    /* Embedded MP3 fallback if WebAudio is unavailable or still locked */
+    playEmbedded(source);
   }
   function fallback(e){
     if(played)return;
