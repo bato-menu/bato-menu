@@ -249,7 +249,7 @@ img[data-asset].asset-loaded{animation:none!important}
     if(e&&e.target&&e.target.closest&&e.target.closest('#mascotBtn')){ audio.pause(); disarm(); return; }
     var splash=document.getElementById('splash');
     if(!splash||splash.classList.contains('hide')){ disarm(); return; }
-    play('splash-tap'); startAnim();
+    startAnim();
   }
   ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
     document.addEventListener(ev,fallback,{capture:true,passive:true});
@@ -257,7 +257,7 @@ img[data-asset].asset-loaded{animation:none!important}
   setTimeout(function(){ if(!played)disarm(); },6000);
   /* Animation is in the markup above and starts as soon as it decodes;
      play the pull SFX right away so sound and movement start together. */
-  play('autoplay');
+  /* Pull SFX muted so the adhan is not overlapped. */
   setTimeout(function(){
     var splash=document.getElementById('splash');
     if(splash&&!splash.classList.contains('hide')){
@@ -2059,6 +2059,46 @@ OneSignalDeferred.push(async function(OneSignal){
     }catch(e){}
   });
   var h=document.querySelector('header.top');if(h)h.appendChild(b);
+})();
+</script>
+
+<script id="bato-adhan-opening">
+/* Adhan on app opening: respectful, once, moderate volume, stoppable.
+   Browsers may block autoplay sound; then the first tap starts it. */
+(function(){
+  if(window.__batoAdhanOpening)return;
+  var audio=new Audio('bato-adhan.mp3?v=1');
+  audio.preload='auto';audio.volume=0.55;audio.playsInline=true;audio.loop=false;
+  var state={played:false,autoplay:'pending',stopped:false};
+  window.__batoAdhanOpening=state;
+  var btn=document.createElement('button');
+  btn.type='button';btn.id='batoAdhanBtn';btn.textContent='🔊 الأذان';
+  btn.setAttribute('aria-label','تشغيل أو إيقاف الأذان');
+  btn.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:320;display:none;border:1px solid #c9a227;background:#fff8ec;color:#4a2c14;border-radius:999px;padding:8px 16px;font:700 15px system-ui;box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer';
+  document.body.appendChild(btn);
+  function show(label){btn.textContent=label;btn.style.display='block';}
+  function hide(){btn.style.display='none';}
+  function disarm(){['pointerdown','touchstart','keydown'].forEach(function(ev){document.removeEventListener(ev,firstTap,true);});}
+  function play(source){
+    if(state.played||state.stopped)return;
+    var p;try{p=audio.play();}catch(e){state.autoplay='blocked';show('🔊 تشغيل الأذان');return;}
+    if(p&&p.then){p.then(function(){state.played=true;state.source=source;if(source==='autoplay')state.autoplay='played';disarm();show('⏸ إيقاف الأذان');}).catch(function(){state.autoplay='blocked';show('🔊 تشغيل الأذان');});}
+  }
+  function firstTap(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest('#batoAdhanBtn'))return;
+    play('first-tap');
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,firstTap,{capture:true,passive:true});});
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!audio.paused){audio.pause();state.stopped=true;disarm();hide();}
+    else{state.stopped=false;play('button');}
+  });
+  audio.addEventListener('ended',function(){hide();disarm();});
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#mascotBtn')&&!audio.paused){audio.pause();state.stopped=true;hide();}
+  },true);
+  play('autoplay');
 })();
 </script>
 </body>
