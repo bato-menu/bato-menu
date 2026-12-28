@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261228-v11-audit-fix">
+<meta name="bato-build" content="20261229-v12-pull-sound-only">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -20,7 +20,6 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 </style>
 
 <meta name="theme-color" content="#faecdf">
-<link rel="preload" as="audio" href="bato-adhan.mp3?v=3">
 <meta name="color-scheme" content="only light">
 <link rel="manifest" href="manifest-cream.webmanifest?v=5">
 <link rel="icon" href="icon-192.png?v=5">
@@ -203,35 +202,6 @@ img[data-asset].asset-loaded{animation:none!important}
 #batoAssetStatus{display:none!important;position:fixed;bottom:104px;inset-inline:0;margin:auto;width:max-content;max-width:88vw;z-index:190;background:#4b2d18;color:#fff7e8;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(75,45,24,.28);display:none}
 </style><link rel="preload" href="assets-first.zip?v=20261228j-final-audit" as="fetch" crossorigin="anonymous"><style id="bato-splash-v5">
 </style>
-<script id="bato-adhan-opening">
-/* Adhan opening sound: autoplay attempt immediately on open, no button, no UI.
-   If the browser blocks autoplay, the first touch anywhere starts it. */
-(function(){
-  if(window.__batoAdhanOpening)return;
-  var audio=new Audio('bato-adhan.mp3?v=3');
-  audio.preload='auto';audio.volume=0.85;audio.muted=false;audio.playsInline=true;audio.setAttribute('playsinline','');audio.loop=false;try{audio.load();}catch(e){}
-  var state={played:false,autoplay:'pending',stopped:false};
-  window.__batoAdhanOpening=state;
-  function disarm(){['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.removeEventListener(ev,firstTouch,true);});}
-  function play(source){
-    if(state.played||state.stopped)return;
-    try{
-      var p=audio.play();
-      if(p&&p.then){p.then(function(){state.played=true;state.autoplay=source;disarm();}).catch(function(){state.autoplay='blocked';});}
-      else{state.played=true;state.autoplay=source;disarm();}
-    }catch(e){state.autoplay='blocked';}
-  }
-  function firstTouch(){play('first-touch');}
-  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,firstTouch,{capture:true,passive:true});});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)play('autoplay');});
-  window.addEventListener('pageshow',function(){play('autoplay');});
-  document.addEventListener('click',function(e){
-    if(e.target&&e.target.closest&&e.target.closest('#mascotBtn')&&!audio.paused){audio.pause();state.stopped=true;disarm();}
-  },true);
-  play('autoplay');
-  setTimeout(disarm,12000);
-})();
-</script>
 <style id="bato-splash-clean">
 /* BATO splash: ONE layer. Fixed to the viewport, cream one colour full
    screen, logo centred by grid (no absolute/transform sizing that
