@@ -10,14 +10,24 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('bato-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('bato-') && k !== CACHE && k !== 'bato-assets-v1').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || url.pathname.endsWith('.zip')) return;
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.zip')) {
+    event.respondWith(caches.open('bato-assets-v1').then(async cache => {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req, {cache: 'force-cache'});
+      if (res.ok) cache.put(req, res.clone()).catch(() => {});
+      return res;
+    }));
+    return;
+  }
   const fresh = req.mode === 'navigate' || /\.(html|webmanifest)$/.test(url.pathname);
   event.respondWith(
     fetch(req, fresh ? {cache: 'no-store'} : undefined).then(res => {
