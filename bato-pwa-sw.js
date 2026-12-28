@@ -1,7 +1,7 @@
-// BATO PWA service worker v3 — cream fix. Purges every old BATO cache so a
+// BATO PWA service worker v4 — cream fix. Purges every old BATO cache so a
 // stale dark shell can never be served again; HTML/manifest always network
 // no-store (GitHub Pages sends max-age=600, which kept the old dark page).
-const CACHE = 'bato-pwa-v3-cream';
+const CACHE = 'bato-pwa-v4-cream';
 const SHELL = ['./download.html', './manifest-cream.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
