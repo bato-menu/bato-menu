@@ -28,6 +28,8 @@ p{line-height:1.9;color:#66513c;font-size:17px}.actions{display:grid;gap:12px;ma
 button,a.btn{appearance:none;border:0;border-radius:18px;padding:17px 20px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;display:block}
 #install{background:#5b341d;color:#fffaf0}.open{background:#ead9bd;color:#3b2416}
 .note{margin-top:18px;background:#f3eadb;border-radius:18px;padding:16px;text-align:right;line-height:1.9}
+.iphone{margin-top:18px;background:#f3eadb;border-radius:18px;padding:16px;text-align:right;line-height:1.9}
+.iphone b{font-size:18px}.iphone .en2{direction:ltr;text-align:left;color:#66513c;margin-top:8px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -37,7 +39,12 @@ button,a.btn{appearance:none;border:0;border-radius:18px;padding:17px 20px;font:
 <div class="en">Download BATO App</div>
 <p>ثبّت باتو على موبايلك مجانًا، وافتحه من الشاشة الرئيسية زي أي تطبيق.</p>
 <div class="actions">
-<button id="install" type="button">حمّل التطبيق · Install App</button>
+<button id="install" type="button">اطلب من التطبيق · Order from the App</button>
+</div>
+<div class="iphone" id="iphone">
+<b>📱 آيفون · iPhone</b><br>
+افتح الرابط في <b>Safari</b>، ودوس <b>مشاركة ⬆️</b>، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>، ودوس <b>«إضافة»</b>.
+<div class="en2">Open this link in <b>Safari</b>, tap <b>Share ⬆️</b>, choose <b>“Add to Home Screen”</b>, then tap <b>“Add”</b>.</div>
 </div>
 <div class="note" id="note" hidden></div>
 </main>
@@ -62,9 +69,10 @@ button,a.btn{appearance:none;border:0;border-radius:18px;padding:17px 20px;font:
     }
     var ua=navigator.userAgent||'';
     if(/FBAN|FBAV|Instagram|TikTok|Line\/|MicroMessenger/i.test(ua)){
-      note.hidden=false;note.innerHTML='<b>افتح الصفحة دي في Chrome أو Safari الأول</b> (دوس ⋮ واختار «فتح في المتصفح»)، وبعدين دوس «حمّل التطبيق».';
+      note.hidden=false;note.innerHTML='<b>افتح الصفحة دي في Chrome أو Safari الأول</b> (دوس ⋮ واختار «فتح في المتصفح»)، وبعدين دوس «اطلب من التطبيق».';
     }else if(/iPhone|iPad|iPod/i.test(ua)){
-      note.hidden=false;note.innerHTML='<b>على آيفون:</b><br>1. افتح الصفحة في Safari.<br>2. دوس زر المشاركة ⬆️ تحت.<br>3. اختار «إضافة إلى الشاشة الرئيسية».<br>4. دوس «إضافة».';
+      document.getElementById('iphone').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
     }else{
       note.hidden=false;note.innerHTML='<b>على أندرويد:</b><br>1. دوس ⋮ فوق في Chrome.<br>2. اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>3. دوس «تثبيت».<br>لو الاختيار مش ظاهر، استنى ثواني وحدّث الصفحة.';
     }
