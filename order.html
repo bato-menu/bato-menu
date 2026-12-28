@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3eadb">
 <meta name="color-scheme" content="only light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="باتو BATO">
 <title>باتو BATO — كل حاجة بطاطس</title>
 <meta name="description" content="باتو BATO — كل حاجة بطاطس. المنيو والطلب.">
 <style>
@@ -1879,7 +1886,33 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ma
 window.__batoAssetsReady=run();
 })();
 </script>
-<script>themeBtn.onclick=()=>{document.body.classList.toggle('dark');themeBtn.textContent=document.body.classList.contains('dark')?'☀️ نهاري':'🌙 ليلي'}</script><style>
+<script>
+(function(){
+  // Always open in day/cream; night is manual only and never stored.
+  try{localStorage.removeItem('batoTheme');localStorage.removeItem('theme');}catch(e){}
+  document.body.classList.remove('dark');
+  var btn=document.getElementById('themeBtn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function syncTheme(){
+    var dark=document.body.classList.contains('dark');
+    if(btn){btn.textContent=dark?'☀️ نهاري':'🌙 ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
+    if(meta)meta.setAttribute('content',dark?'#120b06':'#f3eadb');
+    document.documentElement.style.background=dark?'#120b06':'#faecdf';
+  }
+  if(btn)btn.onclick=function(){document.body.classList.toggle('dark');syncTheme();};
+  syncTheme();
+  // Fill splash top/bottom with the splash image itself (cream), uncropped centre.
+  var splash=document.getElementById('splash');
+  var poster=document.getElementById('splashPoster');
+  if(splash&&poster&&poster.src){splash.style.backgroundImage='url("'+poster.src+'")';}
+  if(splash){
+    document.body.classList.add('bato-splash-on');
+    var done=function(){document.body.classList.remove('bato-splash-on');};
+    splash.addEventListener('click',done);
+    setTimeout(done,3400);
+  }
+})();
+</script><style>
 .flag{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1.5px solid var(--line)}
 .tile .flag{width:40px;height:40px}
 .fav-social{margin:34px 0 10px;background:var(--card);border:1.5px solid var(--gold);border-radius:18px;padding:16px;text-align:center}
@@ -1890,7 +1923,7 @@ window.__batoAssetsReady=run();
 .fav-social .ig{background:linear-gradient(45deg,#7b2d8b,#c13584,#e1306c)}
 .fav-social .fb{background:#1877f2}.fav-social .tt{background:#111}
 body.dark{background:#120b06!important;color:#f7f0e1!important}
-body.dark headerbody.dark .top,body.dark nav.bottom{background:#120b06!important;border-color:#3a2817!important;color:#f7f0e1}
+body.dark header.top,body.dark nav.bottom{background:#120b06!important;border-color:#3a2817!important;color:#f7f0e1}
 body.dark nav.bottom button{color:#f7f0e1}body.dark nav.bottom button.on{background:#3a2817!important}
 body.dark .card,body.dark .tile,body.dark .feat,body.dark .pick button,body.dark .cart-line,body.dark #panel,body.dark .fav-social,body.dark .types label{background:#24170e!important;border-color:#3a2817!important;color:#f7f0e1}
 body.dark .search,body.dark .field,body.dark .price,body.dark .qty button,body.dark .tabs button,body.dark .chips button,body.dark #chatLog .res{background:#1d130b!important;border-color:#4a3520!important;color:#f7f0e1}
@@ -1900,5 +1933,17 @@ body.dark #splash,body.dark #loader{background:#120b06!important}
 body.dark .hero{background:#24170e!important}
 </style>
 
+<style id="bato-day-cream-fix">
+/* Day is the default: cream. Night only when Mohamed taps ليلي. */
+html{color-scheme:only light;background:#faecdf}
+body:not(.dark){background:#f3eadb!important;color:#4b2d18!important}
+body:not(.dark) header.top{background:#f3eadb!important}
+body.dark header.top{background:#120b06!important;border-color:#3a2817!important;color:#f7f0e1!important}
+/* Splash fills the whole tall phone screen: the same cream splash image is
+   painted cover behind the uncropped contain image, so no black bars. */
+#splash,body.dark #splash{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background-color:#faecdf!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#splash img{position:absolute!important;inset:0!important;margin:auto!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;background:transparent!important}
+body.bato-splash-on #themeBtn{display:none!important}
+</style>
 </body>
 </html>

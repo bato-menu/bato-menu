@@ -1,5 +1,5 @@
 {
-  "background_color": "#f7f0e1",
+  "background_color": "#faecdf",
   "description": "منيو وطلبات باتو BATO",
   "dir": "rtl",
   "display": "standalone",
@@ -30,7 +30,7 @@
   "scope": "./",
   "short_name": "باتو BATO",
   "start_url": "./order.html",
-  "theme_color": "#f7f0e1",
+  "theme_color": "#f3eadb",
   "prefer_related_applications": false,
   "display_override": [
     "standalone",
