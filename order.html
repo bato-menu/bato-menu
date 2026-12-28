@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261228-v6-splash-clean">
+<meta name="bato-build" content="20261228-v7-splash-cream-image">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -250,7 +250,7 @@ body.bato-splash-on{overflow:hidden}
   var played=false, armed=true;
   var splashEl=document.getElementById('splash');
   var posterEl=document.getElementById('splashPoster');
-  if(splashEl){splashEl.style.setProperty('background-image','none','important');splashEl.style.setProperty('background-color','#faecdf','important');}
+  if(splashEl){splashEl.style.setProperty('background-image','url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP49eY+EDFAKABOBgsVh90vbwAAAABJRU5ErkJggg==")','important');splashEl.style.setProperty('background-repeat','repeat','important');splashEl.style.setProperty('background-color','#faecdf','important');}
   var splashImgEl=document.getElementById('splashImg');
   var animSrc=splashImgEl?splashImgEl.src:'';
   function startAnim(){
@@ -2097,6 +2097,21 @@ OneSignalDeferred.push(async function(OneSignal){
    and show black beside/below the cream on load. */
 html:has(body.bato-splash-on){background:#faecdf!important;overflow:hidden!important}
 body.bato-splash-on{background:#faecdf!important;overflow:hidden!important}
+</style>
+
+<style id="bato-splash-cream-image">
+/* Samsung Internet forced-dark darkens CSS background COLOURS but not
+   background IMAGES: the cream splash image stayed cream while the CSS
+   cream beside it turned black. Paint html/body/#splash with a tiny cream
+   image repeated, so left/right/top/bottom stay cream one colour. */
+html,body,#splash{background-color:#faecdf!important;background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP49eY+EDFAKABOBgsVh90vbwAAAABJRU5ErkJggg==")!important;background-repeat:repeat!important;background-size:2px 2px!important}
+html{width:100%!important;max-width:none!important}
+body{width:100%!important;max-width:none!important;margin:0!important}
+#splash{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+body.bato-splash-on main,body.bato-splash-on header.top,body.bato-splash-on nav.bottom{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}
+body.dark{background-color:#0b0603!important;background-image:none!important}
+html:has(body.dark){background-color:#0b0603!important;background-image:none!important}
+body.bato-splash-on,html:has(body.bato-splash-on){background-color:#faecdf!important;background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP49eY+EDFAKABOBgsVh90vbwAAAABJRU5ErkJggg==")!important;background-repeat:repeat!important}
 </style>
 </body>
 </html>
