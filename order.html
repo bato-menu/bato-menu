@@ -112,7 +112,26 @@ nav.bottom button.on{background:#f0e2c8}
 textarea.field{min-height:84px;resize:vertical}
 .note{font-size:13px;color:#8a6a42;line-height:1.6}
 @media(max-width:380px){.grid{grid-template-columns:1fr 1fr;gap:8px}.hero-slide img{height:240px}}
-.logo-night{display:none}body.dark .logo-night{display:block}body.dark .logo-day{display:none}.logo{background:transparent!important;box-shadow:none!important}</style>
+.logo-night{display:none}body.dark .logo-night{display:block}body.dark .logo-day{display:none}.logo{background:transparent!important;box-shadow:none!important}
+/* bato-pages */
+.bato-pages{max-width:760px;margin:22px auto 6px;background:var(--card,#fffdf6);border:1.5px solid var(--gold,#b08a4f);border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(75,45,24,.08);text-align:center}
+.bato-pages h2{margin:0 0 4px;font-size:22px;color:var(--brown,#4b2d18)}
+.bato-pages h2 span{font-size:12px;letter-spacing:2px;color:var(--gold,#b08a4f);font-weight:700}
+.bato-pages>p{margin:0 0 12px;color:#8a6a42;font-size:14px;line-height:1.6}
+.bato-pages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bato-page{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff7e8;text-decoration:none;border-radius:16px;padding:14px 6px 12px;transition:transform .15s ease,box-shadow .15s ease}
+.bato-page:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(75,45,24,.22)}
+.bato-page:focus-visible{outline:3px solid var(--gold,#b08a4f);outline-offset:2px}
+.bato-page svg{width:30px;height:30px;flex:none}
+.bato-page b{font-size:16px;line-height:1.3}
+.bato-page span{font-size:11px;letter-spacing:1px;opacity:.92}
+.bato-page small{font-size:12.5px;font-weight:800;opacity:.97}
+.bato-page em{font-style:normal;background:rgba(255,255,255,.24);border-radius:999px;padding:3px 14px 4px;font-weight:800;font-size:13px;margin-top:6px}
+.bato-page.ig{background:linear-gradient(45deg,#7b2d8b,#c13584,#e1306c,#f77737)}
+.bato-page.fb{background:#1877f2}
+.bato-page.tt{background:#111}
+@media(max-width:380px){.bato-pages{padding:13px 10px}.bato-pages-grid{gap:7px}.bato-page b{font-size:14.5px}.bato-page small{font-size:11.5px}}
+</style>
 <style id="fix-exact-flags">header.top img.logo-night{display:none!important}body.dark header.top img.logo-night{display:block!important}body.dark header.top img.logo-day{display:none!important}img.flag.exact-flag{width:58px;height:auto;max-height:66px;border-radius:0!important;object-fit:contain!important;border:0!important;background:transparent!important}.sec-head img.flag.exact-flag{width:64px}#splash{background:#f3eadb!important}#splash img{position:absolute;inset:0;margin:auto}#splashPoster{width:100%;height:100%;max-width:640px;object-fit:contain;display:block}#splashImg{opacity:0;transition:opacity .25s}#splashImg.ready{opacity:1}</style><style id="bato-asset-fix">
 img[data-asset].asset-wait{color:transparent!important;font-size:0!important;background:linear-gradient(100deg,#ecdfc6 40%,#f8f0de 50%,#ecdfc6 60%)!important;background-size:200% 100%!important;animation:batoShimmer 1.15s linear infinite}
 img[data-asset].asset-loaded{animation:none!important}
@@ -197,11 +216,15 @@ img[data-asset].asset-loaded{animation:none!important}
 <h2 class="home-h">من المنيو</h2>
 <div class="feats"><button type="button" class="feat" data-item="0"><img class="asset-wait" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" data-asset="img/i001.jpg" alt="كومبير كلاسيك"><b>كومبير كلاسيك</b><span dir="ltr">Classic Kumpir</span><small>50 ج.م</small></button><button type="button" class="feat" data-item="40"><img class="asset-wait" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" data-asset="img/i002.jpg" alt="محملة فراخ مشوية"><b>محملة فراخ مشوية</b><span dir="ltr">Grilled Chicken Loaded</span><small>80 ج.م</small></button><button type="button" class="feat" data-item="19"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="asset-wait" loading="lazy" data-asset="img/i004.jpg" alt="مقلية باتو الذهبية"><b>مقلية باتو الذهبية</b><span dir="ltr">BATO Golden Fries</span><small>40 ج.م</small></button><button type="button" class="feat" data-item="48"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="asset-wait" loading="lazy" data-asset="img/i005.jpg" alt="حواوشي لحمة"><b>حواوشي لحمة</b><span dir="ltr">Beef Hawawshi</span><small>55 ج.م</small></button><button type="button" class="feat" data-item="92"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="asset-wait" loading="lazy" data-asset="img/i006.jpg" alt="وجبة باتو الطالب"><b>وجبة باتو الطالب</b><span dir="ltr">BATO Student Meal</span><small>50 ج.م</small></button><button type="button" class="feat" data-item="104"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="asset-wait" loading="lazy" data-asset="img/i007.jpg" alt="وجبة باتو السرية"><b>وجبة باتو السرية</b><span dir="ltr">BATO Secret Meal</span><small>120 ج.م</small></button><button type="button" class="feat" data-item="162"><img class="asset-wait" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" data-asset="img/i003.jpg" alt="آيس كريم فانيليا"><b>آيس كريم فانيليا</b><span dir="ltr">Vanilla Ice Cream</span><small>35 ج.م</small></button><button type="button" class="feat" data-item="32"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" class="asset-wait" loading="lazy" data-asset="img/i008.jpg" alt="بطاطس برافاس"><b>بطاطس برافاس</b><span dir="ltr">Patatas Bravas</span><small>50 ج.م</small></button></div>
 <div class="offer"><b>وجبة العيلة — 300 ج.م</b><p>وأسرار جديدة كل شهر 🥔</p></div>
-<div class="social">
-<a href="https://www.instagram.com/bato.eg/" target="_blank" rel="noopener">انستجرام</a>
-<a href="https://www.facebook.com/profile.php?id=61592264327024" target="_blank" rel="noopener">فيسبوك</a>
-<a href="https://www.tiktok.com/@bato.eg" target="_blank" rel="noopener">تيك توك</a>
+<section class="bato-pages" aria-label="صفحات باتو">
+<h2>صفحاتنا <span dir="ltr">FOLLOW BATO</span></h2>
+<p>تابع باتو عشان يوصلك كل جديد</p>
+<div class="bato-pages-grid">
+<a class="bato-page ig" href="https://www.instagram.com/bato.eg/" target="_blank" rel="noopener noreferrer" aria-label="انستجرام باتو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg><b>انستجرام</b><span dir="ltr">Instagram</span><small dir="ltr">@bato.eg</small><em>تابعنا</em></a>
+<a class="bato-page fb" href="https://www.facebook.com/profile.php?id=61592264327024" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك باتو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 8.2h2.6V4.6h-2.6A4.6 4.6 0 0 0 9.6 9.2v2H7v3.6h2.6V21h3.6v-6.2h2.6l.5-3.6h-3.1V9.2c0-.6.4-1 1-1z"/></svg><b>فيسبوك</b><span dir="ltr">Facebook</span><small>باتو BATO</small><em>تابعنا</em></a>
+<a class="bato-page tt" href="https://www.tiktok.com/@bato.eg" target="_blank" rel="noopener noreferrer" aria-label="تيك توك باتو"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 3c.4 2.2 1.8 3.7 4 4v3c-1.5 0-2.9-.5-4-1.3v6.5a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg><b>تيك توك</b><span dir="ltr">TikTok</span><small dir="ltr">@bato.eg</small><em>تابعنا</em></a>
 </div>
+</section>
 </section>
 
 <section class="view" id="view-menu">
