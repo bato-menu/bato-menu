@@ -1,3 +1,4 @@
+try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}catch(e){}
 // BATO PWA service worker v3 — cream fix. Purges every old BATO cache so a
 // stale dark shell can never be served again; HTML/manifest always network
 // no-store (GitHub Pages sends max-age=600, which kept the old dark page).

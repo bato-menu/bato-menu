@@ -1545,6 +1545,7 @@ let audioUnlocked=false,pendingVoicePlay=null;
 const SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlockVoice(){
   try{
+    if(curAudio&&!voiceAudio.paused&&!pendingVoicePlay)return;
     if(pendingVoicePlay){const f=pendingVoicePlay;pendingVoicePlay=null;f();return}
     if(audioUnlocked)return;
     voiceAudio.muted=false;voiceAudio.volume=1;voiceAudio.src=SILENT_WAV;
@@ -1557,7 +1558,7 @@ function unlockVoice(){
 }
 document.addEventListener('pointerdown',function(){unlockVoice();},true);
 document.addEventListener('touchstart',function(){unlockVoice();},{capture:true,passive:true});
-function stopVoice(){voiceSeq++;voiceQueue=[];pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;try{voiceAudio.pause()}catch(e){}curAudio=null}
+function stopVoice(){voiceSeq++;voiceQueue=[];pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;try{voiceAudio.onended=null;voiceAudio.onerror=null;voiceAudio.onloadedmetadata=null;voiceAudio.pause()}catch(e){}curAudio=null}
 function voiceFallback(item){
   if(item.fallbackUsed)return null;
   const fb=item.clip==='items'?'found':(item.clip==='greeting'?'hello':'foundIntro');
@@ -1580,27 +1581,27 @@ function playVoiceQueue(seq){
     if(item.waited>40){
       const fb=voiceFallback(item);
       if(fb){voiceQueue.unshift(fb);playVoiceQueue(seq);return}
-      if(item.waited>240){playVoiceQueue(seq);return}
+      if(item.waited>48){playVoiceQueue(seq);return}
     }
     voiceQueue.unshift(item);voiceTimer=setTimeout(()=>playVoiceQueue(seq),250);return;
   }
   let done=false;
-  const next=()=>{if(done||seq!==voiceSeq)return;done=true;pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);playVoiceQueue(seq)};
+  const next=()=>{if(done||seq!==voiceSeq)return;done=true;pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);try{voiceAudio.pause()}catch(e){}playVoiceQueue(seq)};
   const fail=()=>{if(done||seq!==voiceSeq)return;
     const fb=voiceFallback(item);
     if(fb){done=true;if(voiceTimer)clearTimeout(voiceTimer);voiceQueue.unshift(fb);playVoiceQueue(seq)}
     else next()};
   try{
     const audio=voiceAudio;curAudio=audio;audio.muted=false;audio.preload='auto';
-    audio.onended=next;audio.onerror=fail;
+    audio.onended=next;audio.onerror=fail;audio.onstalled=()=>{if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=setTimeout(fail,6000)};
     const attempt=()=>{
       if(done||seq!==voiceSeq)return;
       if(item.start!=null){try{audio.currentTime=item.start}catch(e){}}
       const pr=audio.play();
       if(pr&&pr.then)pr.then(()=>{
         audioUnlocked=true;
-        if(item.start!=null){if(voiceTimer)clearTimeout(voiceTimer);
-          voiceTimer=setTimeout(next,Math.max(250,item.duration*1000+90))}
+        if(voiceTimer)clearTimeout(voiceTimer);
+        voiceTimer=setTimeout(next,item.start!=null?Math.max(250,item.duration*1000+90):20000)
       }).catch(err=>{
         if(err&&err.name==='NotAllowedError'){
           /* Keep this exact clip queued; the next tap on the assistant
@@ -1608,13 +1609,13 @@ function playVoiceQueue(seq){
           pendingVoicePlay=attempt;
         }else fail();
       });
-      else if(item.start!=null){voiceTimer=setTimeout(next,Math.max(250,item.duration*1000+90))}
+      else{voiceTimer=setTimeout(next,item.start!=null?Math.max(250,item.duration*1000+90):20000)}
     };
     if(audio.src!==src)audio.src=src;
     if(item.start!=null&&audio.readyState<1){
       audio.onloadedmetadata=attempt;
       /* Safety: if metadata never arrives, still try (and fall back). */
-      voiceTimer=setTimeout(()=>{if(!done&&seq===voiceSeq)attempt()},4000);
+      voiceTimer=setTimeout(()=>{if(!done&&seq===voiceSeq)attempt()},1500);
     }else attempt();
   }catch(e){fail()}
 }
@@ -1637,8 +1638,8 @@ function resRow(it){const p=it.prices.length>1?it.prices[1]:it.prices[0];
 function answer(q){
   const log=$('#chatLog');
   const say=(html,voice,clip,ids)=>{log.innerHTML=html;speak(voice,clip,ids)};
-  const brand='<p>باتو براند كل حاجة بطاطس 🥔 شغلنا جميل جدًا ومتعوب عليه: الأكل بيتحضّر طازة كل يوم، الجبنة والصوصات من عندنا، البطاطس بتتخبز وتتقلّى بعناية، والطعم ثابت في كل مرة تيجي فيها. عندنا 12 قسم من بلاد مختلفة: تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا، غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر. الجودة عندنا مش كلام، دي أساس الشغل كله: بطاطس طازة، جبنة وصوصات من عندنا، تحضير نضيف كل يوم، وطعم ثابت ما بيقلش. إحنا بنعمل شغل جميل جدًا ومتعوب عليه، عشان كل مرة تيجي تلاقي نفس الجودة.</p>';
-  if(q==='__brand'){say(brand,'باتو كل حاجة بطاطس. شغلنا جميل جدا ومتعوب عليه، والأكل بيتحضر طازة كل يوم، والجبنة والصوصات من عندنا، والجودة ثابتة في كل مرة','brand');return}
+  const brand='<p><b>الجودة والنضافة أهم حاجة عند باتو 🥔</b></p><p>قبل أي حاجة عندنا: أكل نضيف وطازة، وتحضير نضيف كل يوم. البطاطس طازة، والجبنة والصوصات من عندنا، وكل صنف بيتحضّر بعناية واهتمام عشان الطعم يفضل ثابت وحلو في كل مرة تيجي فيها.</p><p>باتو يعني كل حاجة بطاطس: 12 قسم من بلاد مختلفة — تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا — غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر.</p><p>عندنا الجودة والنضافة مش كلام، دول أساس الشغل كله ووعدنا ليك في كل طلب.</p>';
+  if(q==='__brand'){say(brand,'الجودة والنضافة أهم حاجة عند باتو. أكل نضيف وطازة، وتحضير نضيف كل يوم، والجبنة والصوصات من عندنا، والطعم ثابت في كل مرة','brand');return}
   if(q==='__diverse'){const seen=new Set();const found=[];
     INDEX.forEach(it=>{if(it.sec!==1&&!seen.has(it.sec)){seen.add(it.sec);found.push(it)}});
     say('<p>جرّب دول، حاجة من كل قسم غير الكومبير، وكلهم بجودة باتو وشغلنا الجميل:</p>'+found.map(resRow).join(''),'اقترحت لك: '+found.map(it=>it.name).join('، '),'diverseIntro',found.map(it=>it.id));return}
@@ -1690,9 +1691,9 @@ function answer(q){
   }
   if(has('شكوى','شكاوي','مشكله','زعلان','غلط')){say('<p>حقك عليا، دوس على قسم <b>الشكاوى</b> فوق واكتب التفاصيل كاملة، وهنراجعها معاك قبل ما تتبعت للإدارة على إيميل باتو.</p>','دوس على قسم الشكاوى واكتب التفاصيل','complaintGuide');return}
   if(has('اقتراح','اقترح تحسين','فكره')){say('<p>بنحب نسمعك، دوس على قسم <b>الاقتراحات</b> فوق واكتب فكرتك، وهنراجعها معاك قبل ما تتبعت للإدارة.</p>','دوس على قسم الاقتراحات واكتب فكرتك','suggestionGuide');return}
-  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'جودة باتو أساس شغلنا. بطاطس طازة، وجبنة وصوصات من عندنا، وتحضير نضيف كل يوم، وطعم ثابت ما بيقلش','quality');return}
+  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'الجودة والنضافة أهم حاجة عندنا. بطاطس طازة، وجبنة وصوصات من عندنا، وتحضير نضيف كل يوم، وطعم ثابت ما بيقلش','quality');return}
   if(has('اسرار','سر','جديد كل شهر')){say('<p>أسرار باتو أصناف من اختراعنا إحنا، مش هتلاقيها عند حد، وفي أسرار جديدة كل شهر 🥔 جرّب تدوّر في قسم أسرار باتو في المنيو.</p>','أسرار باتو من اختراعنا، وفي جديد كل شهر','secrets');return}
-  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 174 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو في اتناشر قسم','brand');return}
+  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 175 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو في اتناشر قسم','brand');return}
   if(has('سعر','اسعار','بكام','غالي','رخيص','عرض','عروض')){say('<p>أسعارنا معمولة تبقى حلوة على قد ما نقدر، وكل صنف سعره مكتوب تحته في المنيو. دوّر على أي صنف وأقولك سعره على طول.</p>','كل صنف سعره مكتوب تحته','prices');return}
   if(has('توصيل','دليفري','يوصل','استلام','سفري','طاوله')){say('<p>تقدر تطلب سفري وتستلم من المحل، أو على الطاولة، أو توصيل لحد البيت وتكتب عنوانك في السلة. اختار اللي يناسبك وانت بتكمّل الطلب.</p>','تقدر تطلب سفري أو على الطاولة أو توصيل','delivery');return}
   if(has('تابع','انستجرام','فيسبوك','تيك توك','صفحات','حسابات')){say('<p>تابعنا على انستجرام وتيك توك <b dir="ltr">@bato.eg</b> وفيسبوك <b>باتو BATO</b>، هتلاقي الروابط تحت في صفحة المفضلة، وهناك الجديد والعروض وأسرار كل شهر.</p>','تابعنا على انستجرام وفيسبوك وتيك توك','social');return}
@@ -1913,7 +1914,7 @@ window.__batoAssetsReady=run();
     var dark=document.body.classList.contains('dark');
     if(btn){btn.textContent=dark?'☀️ نهاري':'🌙 ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
     if(meta)meta.setAttribute('content',dark?'#120b06':'#f3eadb');
-    document.documentElement.style.setProperty('background',dark?'#0b0603':'#faecdf','important');document.documentElement.style.setProperty('color-scheme',dark?'dark':'only light','important');
+    document.documentElement.style.background=dark?'#120b06':'#faecdf';
   }
   if(btn)btn.onclick=function(){document.body.classList.toggle('dark');syncTheme();};
   syncTheme();
@@ -1982,5 +1983,41 @@ body:not(.dark) main,body:not(.dark) .view{background:#f3eadb!important}
 #splash,body.dark #splash{position:fixed!important;top:-12vh!important;bottom:-12vh!important;left:-12vw!important;right:-12vw!important;width:124vw!important;height:124vh!important;height:124lvh!important;height:124dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background-color:#faecdf!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 #splash img,#splashPoster{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;background:#faecdf!important}
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+/* BATO notifications (OneSignal). Uses the existing PWA service worker
+   (bato-pwa-sw-v4.js imports the OneSignal worker) so the two never fight. */
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  try{
+    await OneSignal.init({appId:"f4c18a53-6974-4722-98bc-3fae807bd028",
+      serviceWorkerPath:"bato-pwa-sw-v4.js",
+      serviceWorkerParam:{scope:location.pathname.replace(/[^/]*$/,"")},
+      notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true});
+    window.__batoOneSignal=OneSignal;
+    var b=document.getElementById('batoBell');
+    if(b&&OneSignal.Notifications&&OneSignal.Notifications.permission)b.textContent='🔔 الإشعارات شغالة ✅';
+  }catch(e){}
+});
+(function(){
+  var b=document.createElement('button');b.id='batoBell';b.type='button';
+  b.textContent='🔔 الإشعارات';
+  b.style.cssText='margin-inline-start:auto;background:#4b2d18;color:#fffdf6;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap';
+  b.addEventListener('click',async function(){
+    try{
+      var OS=window.__batoOneSignal;
+      if(OS&&OS.Notifications){
+        await OS.Notifications.requestPermission();
+        if(OS.User&&OS.User.PushSubscription)await OS.User.PushSubscription.optIn();
+        b.textContent=OS.Notifications.permission?'🔔 الإشعارات شغالة ✅':'🔔 فعّل الإشعارات من إعدادات الموبايل';
+      }else if('Notification' in window){
+        var p=await Notification.requestPermission();
+        b.textContent=p==='granted'?'🔔 الإشعارات شغالة ✅':'🔔 فعّل الإشعارات من إعدادات الموبايل';
+      }
+    }catch(e){}
+  });
+  var h=document.querySelector('header.top');if(h)h.appendChild(b);
+})();
+</script>
 </body>
 </html>
