@@ -121,12 +121,24 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 .bato-page.tt{background:#111}
 @media(max-width:380px){.bato-pages{padding:13px 10px}.bato-pages-grid{gap:7px}.bato-page b{font-size:14.5px}.bato-page small{font-size:11.5px}}
 /* inline app install (inside the menu, no separate page) */
-.download-btn{border:0;cursor:pointer;font-family:inherit}
+.app-download{max-width:560px;margin:20px auto 0;background:var(--card,#fffdf6);border:1.5px solid var(--gold);border-radius:22px;padding:18px 16px 16px;box-shadow:0 6px 20px rgba(75,45,24,.08)}
+.app-download h2{margin:0;color:var(--brown);font-size:25px;line-height:1.3}
+.app-download h2 span{display:block;font-family:"Playfair Display",serif;font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.app-download>p{margin:5px 0 14px;color:#8a6a42;font-size:15px;font-weight:700}
+.platform-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.platform-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:68px;border-radius:17px;padding:10px 8px;font-family:inherit;cursor:pointer;text-align:right}
+.platform-btn svg{width:31px;height:31px;flex:none}
+.platform-btn .platform-text{display:flex;flex-direction:column;line-height:1.3}
+.platform-btn b{font-size:17px}
+.platform-btn small{font-size:13px;font-weight:700;opacity:.9}
+.platform-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.download-btn{border:0;background:var(--brown);color:#fff7e8;box-shadow:0 8px 20px rgba(75,45,24,.22)}
 .download-btn:disabled{opacity:.65;cursor:wait}
-.iphone-btn{display:inline-block;margin-top:14px;background:var(--cream-2,#f7f0e1);color:var(--brown);border:1.5px solid var(--gold);font-family:inherit;font-weight:800;font-size:17px;padding:11px 26px;border-radius:999px;cursor:pointer}
-.install-note,.iphone-box{max-width:560px;margin:16px auto 0;background:var(--card,#fffdf6);border:1.5px solid var(--gold);border-radius:18px;padding:16px;text-align:right;line-height:1.9;font-size:16px;color:var(--brown)}
+.iphone-btn{background:#111;color:#fff;border:0;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.install-note,.iphone-box{margin:14px auto 0;background:var(--cream-2,#fbf6ea);border:1.5px solid var(--gold);border-radius:18px;padding:16px;text-align:right;line-height:1.9;font-size:16px;color:var(--brown)}
 .iphone-box .en2{direction:ltr;text-align:left;color:#66513c;margin-top:8px;line-height:1.7}
 .install-open{display:block;margin-top:12px;background:var(--brown);color:#fff7e8;font-weight:800;font-size:17px;padding:14px 18px;border-radius:14px;text-align:center;text-decoration:none}
+@media(max-width:380px){.platform-actions{gap:7px}.platform-btn{gap:7px;padding:9px 5px}.platform-btn svg{width:27px;height:27px}.platform-btn b{font-size:15px}.platform-btn small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -141,13 +153,20 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 <h1 dir="ltr">MENU</h1><p class="menu-ar">المنيو</p>
 <div class="slogan">كل حاجة بطاطس<small dir="ltr">Everything Potato</small></div>
 <p class="hero-count">174 صنف · 12 قسم</p>
-<div class="hero-actions"><button class="download-btn" id="batoInstallBtn" type="button">حمّل التطبيق · Download App</button><button class="iphone-btn" id="batoIphoneBtn" type="button">لو آيفون اضغط هنا · iPhone? Tap Here</button></div>
+<section class="app-download" aria-labelledby="appDownloadTitle">
+<h2 id="appDownloadTitle">اطلب من التطبيق <span dir="ltr">Order from the App</span></h2>
+<p>نزّل تطبيق باتو على موبايلك واطلب منه على طول</p>
+<div class="platform-actions">
+<button class="platform-btn download-btn" id="batoInstallBtn" type="button" aria-label="حمّل تطبيق باتو على أندرويد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 5.2 5.6 2.8M16.8 5.2l1.6-2.4"/><path d="M5 10.2a7 7 0 0 1 14 0v.8H5z" fill="currentColor" stroke="none"/><circle cx="9" cy="8.2" r="1" fill="#fff7e8" stroke="none"/><circle cx="15" cy="8.2" r="1" fill="#fff7e8" stroke="none"/><rect x="5" y="12.2" width="14" height="7.3" rx="2" fill="currentColor" stroke="none"/><path d="M2.8 12.5v4.2M21.2 12.5v4.2"/></svg><span class="platform-text"><b>أندرويد · Android</b><small id="batoInstallLabel">حمّل التطبيق</small></span></button>
+<button class="platform-btn iphone-btn" id="batoIphoneBtn" type="button" aria-label="حط تطبيق باتو على الشاشة الرئيسية في آيفون"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="platform-text"><b>آيفون · iPhone</b><small>حطه على الشاشة الرئيسية</small></span></button>
+</div>
 <div class="install-note" id="batoInstallNote" hidden></div>
 <div class="iphone-box" id="batoIphoneBox" hidden>
-<b>📱 آيفون · iPhone</b><br>
+<b>آيفون · iPhone</b><br>
 افتح المنيو في <b>Safari</b>، ودوس <b>مشاركة ⬆️</b>، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>، ودوس <b>«إضافة»</b> — هتلاقي باتو على الشاشة الرئيسية زي أي تطبيق.
 <div class="en2">Open this menu in <b>Safari</b>, tap <b>Share ⬆️</b>, choose <b>“Add to Home Screen”</b>, then tap <b>“Add”</b>.</div>
 </div>
+</section>
 <section class="bato-pages" aria-label="تابع باتو Follow BATO">
 <h2>تابع باتو <span dir="ltr">Follow BATO</span></h2>
 <p>عشان يوصلك كل جديد</p>
@@ -256,6 +275,8 @@ window.__batoAssetsReady=run();
 <script>
 (function(){
   var installBtn=document.getElementById('batoInstallBtn');
+  var installLabel=document.getElementById('batoInstallLabel');
+  function setInstallLabel(text){if(installLabel)installLabel.textContent=text;}
   var iphoneBtn=document.getElementById('batoIphoneBtn');
   var iphoneBox=document.getElementById('batoIphoneBox');
   var note=document.getElementById('batoInstallNote');
@@ -273,7 +294,7 @@ window.__batoAssetsReady=run();
   if(iphoneBtn)iphoneBtn.addEventListener('click',showIphone);
   window.addEventListener('appinstalled',function(){
     window.__batoInstallPrompt=null;installBtn.disabled=false;
-    installBtn.textContent='اتثبت التطبيق ✅';
+    setInstallLabel('اتثبت التطبيق ✅');
     showNote('<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b><br>هتلاقيه على الشاشة الرئيسية.'+
       '<a class="install-open" href="./order.html?cream=4">اطلب من التطبيق · Order from the App</a>');
   });
@@ -293,10 +314,10 @@ window.__batoAssetsReady=run();
     showNote('<b>على أندرويد:</b><br>1. دوس ⋮ فوق في Chrome.<br>2. اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>3. دوس «تثبيت».<br>لو الاختيار مش ظاهر، يبقى التطبيق متثبت قبل كده على موبايلك — هتلاقيه على الشاشة الرئيسية أو في قائمة التطبيقات.'+openApp);
   }
   function runPrompt(promptEvent){
-    installBtn.disabled=true;installBtn.textContent='جاري التثبيت…';
+    installBtn.disabled=true;setInstallLabel('جاري التثبيت…');
     var done=function(outcome){
       window.__batoInstallPrompt=null;installBtn.disabled=false;
-      installBtn.textContent='حمّل التطبيق · Download App';
+      setInstallLabel('حمّل التطبيق');
       if(outcome==='dismissed'){showNote('<b>ما اتثبتش.</b> دوس «حمّل التطبيق» تاني، أو ثبّته يدويًا:');manualSteps();}
     };
     try{
@@ -311,11 +332,11 @@ window.__batoAssetsReady=run();
     if(isIOS){showIphone();return;}
     if(window.__batoInstallPrompt){runPrompt(window.__batoInstallPrompt);return;}
     if(isInApp||isSamsung){manualSteps();return;}
-    installBtn.disabled=true;installBtn.textContent='لحظة واحدة… بنجهّز التحميل';
+    installBtn.disabled=true;setInstallLabel('لحظة واحدة… بنجهّز التحميل');
     var settled=false;
     var timer=setTimeout(function(){
       if(settled)return;settled=true;installBtn.disabled=false;
-      installBtn.textContent='حمّل التطبيق · Download App';manualSteps();
+      setInstallLabel('حمّل التطبيق');manualSteps();
     },3000);
     window.__batoPromptWaiters.push(function(e){
       if(settled)return;settled=true;clearTimeout(timer);runPrompt(e);
