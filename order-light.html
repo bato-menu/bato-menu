@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261228-v10-animated-fullscreen">
+<meta name="bato-build" content="20261228-v11-audit-fix">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -201,7 +201,7 @@ img[data-asset].asset-wait{color:transparent!important;font-size:0!important;bac
 img[data-asset].asset-loaded{animation:none!important}
 @keyframes batoShimmer{from{background-position:180% 0}to{background-position:-20% 0}}
 #batoAssetStatus{display:none!important;position:fixed;bottom:104px;inset-inline:0;margin:auto;width:max-content;max-width:88vw;z-index:190;background:#4b2d18;color:#fff7e8;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(75,45,24,.28);display:none}
-</style><link rel="preload" href="assets-first.zip?v=20261228-v5" as="fetch" crossorigin="anonymous"><style id="bato-splash-v5">
+</style><link rel="preload" href="assets-first.zip?v=20261228j-final-audit" as="fetch" crossorigin="anonymous"><style id="bato-splash-v5">
 </style>
 <script id="bato-adhan-opening">
 /* Adhan opening sound: autoplay attempt immediately on open, no button, no UI.
@@ -209,7 +209,7 @@ img[data-asset].asset-loaded{animation:none!important}
 (function(){
   if(window.__batoAdhanOpening)return;
   var audio=new Audio('bato-adhan.mp3?v=3');
-  audio.preload='auto';audio.volume=0.55;audio.muted=false;audio.playsInline=true;audio.setAttribute('playsinline','');audio.loop=false;try{audio.load();}catch(e){}
+  audio.preload='auto';audio.volume=0.85;audio.muted=false;audio.playsInline=true;audio.setAttribute('playsinline','');audio.loop=false;try{audio.load();}catch(e){}
   var state={played:false,autoplay:'pending',stopped:false};
   window.__batoAdhanOpening=state;
   function disarm(){['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.removeEventListener(ev,firstTouch,true);});}
@@ -221,7 +221,7 @@ img[data-asset].asset-loaded{animation:none!important}
       else{state.played=true;state.autoplay=source;disarm();}
     }catch(e){state.autoplay='blocked';}
   }
-  function firstTouch(){try{audio.load();}catch(e){} play('first-touch');}
+  function firstTouch(){play('first-touch');}
   ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,firstTouch,{capture:true,passive:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)play('autoplay');});
   window.addEventListener('pageshow',function(){play('autoplay');});
@@ -229,6 +229,7 @@ img[data-asset].asset-loaded{animation:none!important}
     if(e.target&&e.target.closest&&e.target.closest('#mascotBtn')&&!audio.paused){audio.pause();state.stopped=true;disarm();}
   },true);
   play('autoplay');
+  setTimeout(disarm,12000);
 })();
 </script>
 <style id="bato-splash-clean">
@@ -239,6 +240,21 @@ img[data-asset].asset-loaded{animation:none!important}
 #splash img{grid-area:1/1;width:min(92vw,540px);height:auto;max-width:92vw;max-height:92vh;object-fit:contain;display:block;margin:0}
 #splash.hide{opacity:0;pointer-events:none}
 body.bato-splash-on{overflow:hidden}
+</style>
+<style id="bato-audit-head">
+/* v11 audit: final splash rules in HEAD so the FIRST paint is already the
+   full-screen cream animated image (they used to sit at end of body). */
+#splash{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100dvw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;background:#faecdf!important;overflow:hidden!important;z-index:2147483647!important;color-scheme:only light!important;forced-color-adjust:none!important;filter:none!important}
+#splash #splashBg{position:absolute!important;top:0!important;left:0!important;width:100dvw!important;height:100dvh!important;min-width:100dvw!important;min-height:100dvh!important;max-width:none!important;max-height:none!important;object-fit:fill!important;display:block!important;margin:0!important;padding:0!important;z-index:0!important;pointer-events:none!important;filter:none!important}
+#splash #splashPoster,#splash #splashImg{position:absolute!important;top:0!important;left:0!important;width:100dvw!important;height:100dvh!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;display:block!important;filter:none!important}
+#splash #splashPoster{z-index:1!important}
+#splash #splashImg{z-index:2!important}
+body.bato-splash-on #themeBtn,body.bato-splash-on #batoBell{display:none!important}
+/* header: logo + slogan + icon buttons on one row, nothing overlaps hero */
+header.top .slogan{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top img.logo{flex:0 0 auto}
+#batoBell,#themeBtn{flex:0 0 auto;background:#4b2d18!important;color:#fffdf6!important;border:0!important;border-radius:999px!important;width:42px;height:42px;padding:0!important;font-size:18px!important;line-height:1;cursor:pointer}
+body.dark #batoBell,body.dark #themeBtn{background:#3a2817!important}
 </style>
 </head>
 <body class="bato-splash-on" style="background:#faecdf;color-scheme:only light">
@@ -298,6 +314,7 @@ body.bato-splash-on{overflow:hidden}
   /* Animation is in the markup above and starts as soon as it decodes;
      play the pull SFX right away so sound and movement start together. */
   play('autoplay');
+  setTimeout(disarm,12000);
   setTimeout(function(){
     var splash=document.getElementById('splash');
     if(splash&&!splash.classList.contains('hide')){
@@ -1994,7 +2011,7 @@ window.__batoAssetsReady=run();
   var meta=document.querySelector('meta[name="theme-color"]');
   function syncTheme(){
     var dark=document.body.classList.contains('dark');
-    if(btn){btn.textContent=dark?'☀️ نهاري':'🌙 ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
+    if(btn){btn.textContent=dark?'☀️':'🌙';btn.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي');btn.title=dark?'نهاري':'ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
     if(meta)meta.setAttribute('content',dark?'#120b06':'#f3eadb');
     document.documentElement.style.background=dark?'#120b06':'#faecdf';
   }
@@ -2068,27 +2085,28 @@ OneSignalDeferred.push(async function(OneSignal){
       notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true});
     window.__batoOneSignal=OneSignal;
     var b=document.getElementById('batoBell');
-    if(b&&OneSignal.Notifications&&OneSignal.Notifications.permission)b.textContent='🔔 الإشعارات شغالة ✅';
+    if(b&&OneSignal.Notifications&&OneSignal.Notifications.permission){b.textContent='🔔✅';b.title='الإشعارات شغالة';}
   }catch(e){}
 });
 (function(){
   var b=document.createElement('button');b.id='batoBell';b.type='button';
-  b.textContent='🔔 الإشعارات';
+  b.textContent='🔔';b.setAttribute('aria-label','الإشعارات');b.title='الإشعارات';
   b.style.cssText='margin-inline-start:auto;background:#4b2d18;color:#fffdf6;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap';
   b.addEventListener('click',async function(){
     try{
       var OS=window.__batoOneSignal;
+      for(var i=0;i<25&&!OS;i++){await new Promise(function(r){setTimeout(r,200)});OS=window.__batoOneSignal;}
       if(OS&&OS.Notifications){
         await OS.Notifications.requestPermission();
         if(OS.User&&OS.User.PushSubscription)await OS.User.PushSubscription.optIn();
-        b.textContent=OS.Notifications.permission?'🔔 الإشعارات شغالة ✅':'🔔 فعّل الإشعارات من إعدادات الموبايل';
+        b.textContent=OS.Notifications.permission?'🔔✅':'🔔';b.title=OS.Notifications.permission?'الإشعارات شغالة':'فعّل الإشعارات من إعدادات الموبايل';
       }else if('Notification' in window){
         var p=await Notification.requestPermission();
-        b.textContent=p==='granted'?'🔔 الإشعارات شغالة ✅':'🔔 فعّل الإشعارات من إعدادات الموبايل';
+        b.textContent=p==='granted'?'🔔✅':'🔔';b.title=p==='granted'?'الإشعارات شغالة':'فعّل الإشعارات من إعدادات الموبايل';
       }
     }catch(e){}
   });
-  var h=document.querySelector('header.top');if(h)h.appendChild(b);
+  var h=document.querySelector('header.top');if(h){var tb=document.getElementById('themeBtn');if(tb){tb.style.cssText='';h.appendChild(tb);}h.appendChild(b);}
 })();
 </script>
 

@@ -24,6 +24,7 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers.get('range') || /\.mp3$/.test(new URL(req.url).pathname)) return; // audio: straight to network
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.zip')) {
