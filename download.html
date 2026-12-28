@@ -28,7 +28,6 @@ p{line-height:1.9;color:#66513c;font-size:17px}.actions{display:grid;gap:12px;ma
 button,a.btn{appearance:none;border:0;border-radius:18px;padding:17px 20px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;display:block}
 #install{background:#5b341d;color:#fffaf0}.open{background:#ead9bd;color:#3b2416}
 .note{margin-top:18px;background:#f3eadb;border-radius:18px;padding:16px;text-align:right;line-height:1.9}
-small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
 </style>
 </head>
 <body>
@@ -39,14 +38,8 @@ small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
 <p>ثبّت باتو على موبايلك مجانًا، وافتحه من الشاشة الرئيسية زي أي تطبيق.</p>
 <div class="actions">
 <button id="install" type="button">حمّل التطبيق · Install App</button>
-<a class="btn open" href="order.html?cream=3">افتح التطبيق · Open App</a>
-<a class="btn open" href="./">افتح المنيو · Open Menu</a>
 </div>
-<div class="note" id="note">
-<b>أندرويد:</b> دوس «حمّل التطبيق»، ولو مظهرش التثبيت دوس ⋮ فوق في Chrome واختار «تثبيت التطبيق».<br>
-<b>آيفون:</b> افتح الصفحة في Safari، دوس زر المشاركة ⬆️، واختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».
-</div>
-<small>لو عندك نسخة قديمة غامقة، امسح أيقونتها الأول وثبّت من هنا من جديد عشان تفتح كريمي.<br>من غير متجر ومن غير فلوس · Free, no app store needed</small>
+<div class="note" id="note" hidden></div>
 </main>
 <script>
 (function(){
@@ -57,7 +50,7 @@ small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
     navigator.serviceWorker.register('./bato-pwa-sw-v3.js').then(function(r){if(r.update)r.update();}).catch(function(){});
   }
   window.addEventListener('appinstalled',function(){
-    note.innerHTML='<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b>';
+    note.hidden=false;note.innerHTML='<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b>';
     installBtn.textContent='اتثبت التطبيق ✅';
   });
   installBtn.addEventListener('click',function(){
@@ -69,11 +62,11 @@ small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
     }
     var ua=navigator.userAgent||'';
     if(/FBAN|FBAV|Instagram|TikTok|Line\/|MicroMessenger/i.test(ua)){
-      note.innerHTML='<b>افتح الصفحة دي في Chrome أو Safari الأول</b> (دوس ⋮ واختار «فتح في المتصفح»)، وبعدين دوس «حمّل التطبيق».';
+      note.hidden=false;note.innerHTML='<b>افتح الصفحة دي في Chrome أو Safari الأول</b> (دوس ⋮ واختار «فتح في المتصفح»)، وبعدين دوس «حمّل التطبيق».';
     }else if(/iPhone|iPad|iPod/i.test(ua)){
-      note.innerHTML='<b>على آيفون:</b><br>1. افتح الصفحة في Safari.<br>2. دوس زر المشاركة ⬆️ تحت.<br>3. اختار «إضافة إلى الشاشة الرئيسية».<br>4. دوس «إضافة».';
+      note.hidden=false;note.innerHTML='<b>على آيفون:</b><br>1. افتح الصفحة في Safari.<br>2. دوس زر المشاركة ⬆️ تحت.<br>3. اختار «إضافة إلى الشاشة الرئيسية».<br>4. دوس «إضافة».';
     }else{
-      note.innerHTML='<b>على أندرويد:</b><br>1. دوس ⋮ فوق في Chrome.<br>2. اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>3. دوس «تثبيت».<br>لو الاختيار مش ظاهر، استنى ثواني وحدّث الصفحة.';
+      note.hidden=false;note.innerHTML='<b>على أندرويد:</b><br>1. دوس ⋮ فوق في Chrome.<br>2. اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>3. دوس «تثبيت».<br>لو الاختيار مش ظاهر، استنى ثواني وحدّث الصفحة.';
     }
     note.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
