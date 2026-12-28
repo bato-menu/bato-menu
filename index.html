@@ -40,7 +40,7 @@ img{display:block}a{color:inherit;text-decoration:none}
 .search input{width:100%;min-height:44px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--brown);font-family:inherit;font-size:16px;padding:8px 18px;outline:none}
 .search input::placeholder{color:var(--brown);opacity:.55}
 .clear-btn{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;border-radius:50%;background:var(--cream);color:var(--brown);font-size:18px;cursor:pointer;display:none}
-.search.has-text .clear-btn{display:block}
+.search.has-text .clear-btn{display:block} .search-status{display:none;max-width:1080px;margin:0 auto;padding:0 16px 8px;text-align:center;font-weight:800;color:var(--brown)} body.searching .search-status{display:block} body.searching .hero,body.searching .index,body.searching .bato-pages{display:none!important} body.searching main{padding-top:10px}
 .hero{text-align:center;padding:26px 16px 4px}
 .hero-logo{width:min(430px,88vw);margin:0 auto}
 .hero h1{font-family:"Playfair Display",serif;font-size:clamp(34px,8vw,50px);letter-spacing:10px;margin:10px 0 0;font-weight:600}
@@ -115,7 +115,7 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 <body>
 <div class="bar"><div class="bar-in">
 <a class="bar-logo logo-bg" href="#top" aria-label="باتو BATO"></a>
-<div class="search" id="searchBox"><input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="دوّر على صنف… Search" aria-label="دوّر على صنف">
+<div class="search" id="searchBox"><input id="searchInput" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="window.batoApplySearch&&window.batoApplySearch()" placeholder="دوّر على صنف… Search" aria-label="دوّر على صنف">
 <button class="clear-btn" id="clearBtn" aria-label="مسح البحث">✕</button></div>
 </div></div>
 
@@ -169,8 +169,12 @@ function batoSearchHit(query,hay){const qs=batoTokens(query);if(!qs.length)retur
 
 var input=document.getElementById('searchInput'),box=document.getElementById('searchBox'),clearBtn=document.getElementById('clearBtn'),countEl=document.getElementById('count'),noRes=document.getElementById('noResults');
 var cards=[].slice.call(document.querySelectorAll('.card'));cards.forEach(function(c){c._hay=(c.getAttribute('data-search')||'')+' '+c.textContent;var h=c.querySelector('h3'),e=c.querySelector('.en');c._name=((h?h.textContent:'')+' '+(e?e.textContent:''))});
-function applySearch(){var q=input.value.trim();box.classList.toggle('has-text',!!q);var nameHits=batoTokens(q).length>=2?cards.filter(function(c){return batoSearchHit(q,c._name)}):[];var shown=0;cards.forEach(function(c){var hit=nameHits.length?nameHits.indexOf(c)>-1:batoSearchHit(q,c._hay);c.classList.toggle('hidden',!hit);if(hit)shown++});document.querySelectorAll('.menu-section').forEach(function(sec){sec.classList.toggle('hidden',!sec.querySelector('.card:not(.hidden)'))});noRes.style.display=shown?'none':'block';countEl.textContent=q?('لقينا '+shown+' صنف · '+shown):''}
-['input','search','keyup','change','compositionend'].forEach(function(ev){input.addEventListener(ev,applySearch)});
+var statusEl=document.getElementById('searchStatus'),lastQ=null,wasSearching=false;
+function applySearch(){var q=input.value.trim();box.classList.toggle('has-text',!!q);document.body.classList.toggle('searching',!!q);var nameHits=batoTokens(q).length>=2?cards.filter(function(c){return batoSearchHit(q,c._name)}):[];var shown=0;cards.forEach(function(c){var hit=nameHits.length?nameHits.indexOf(c)>-1:batoSearchHit(q,c._hay);c.classList.toggle('hidden',!hit);if(hit)shown++});document.querySelectorAll('.menu-section').forEach(function(sec){sec.classList.toggle('hidden',!sec.querySelector('.card:not(.hidden)'))});noRes.style.display=shown?'none':'block';var msg=q?(shown?('لقينا '+shown+' صنف · '+shown+' found'):'مفيش صنف بالاسم ده · No item found'):'';countEl.textContent=msg;if(statusEl)statusEl.textContent=msg;if(q&&!wasSearching){window.scrollTo(0,0)}wasSearching=!!q;lastQ=q}
+window.batoApplySearch=applySearch;
+['input','search','keyup','change','compositionend','paste','cut'].forEach(function(ev){input.addEventListener(ev,function(){setTimeout(applySearch,0)})});
+input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
+setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
 cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html#item-'+c.getAttribute('data-item-id')})});
 </script>
