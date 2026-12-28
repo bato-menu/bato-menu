@@ -1913,7 +1913,7 @@ window.__batoAssetsReady=run();
     var dark=document.body.classList.contains('dark');
     if(btn){btn.textContent=dark?'☀️ نهاري':'🌙 ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
     if(meta)meta.setAttribute('content',dark?'#120b06':'#f3eadb');
-    document.documentElement.style.background=dark?'#120b06':'#faecdf';
+    document.documentElement.style.setProperty('background',dark?'#0b0603':'#faecdf','important');document.documentElement.style.setProperty('color-scheme',dark?'dark':'only light','important');
   }
   if(btn)btn.onclick=function(){document.body.classList.toggle('dark');syncTheme();};
   syncTheme();
@@ -1963,6 +1963,24 @@ body.bato-splash-on #themeBtn{display:none!important}
 html{background:#faecdf!important;color-scheme:only light!important}
 body:not(.dark){background:#f3eadb!important}
 #splash{background-color:#faecdf!important}
+</style>
+<style id="bato-night-full-and-splash-fix">
+/* Night: the WHOLE screen is solid dark — html canvas, body, main, every
+   view and the empty-cart area. (The cream half came from html{background:
+   cream!important} showing below short content.) */
+html:has(body.dark){background:#0b0603!important;color-scheme:dark!important}
+body.dark{background:#0b0603!important;color:#f7f0e1!important;min-height:100vh!important;min-height:100lvh!important;min-height:100dvh!important}
+body.dark main,body.dark .view,body.dark #view-cart,body.dark #cartEmpty,body.dark .empty,body.dark #cartBox{background:#0b0603!important}
+body.dark main{min-height:calc(100dvh - 64px)}
+body.dark header.top,body.dark nav.bottom{background:#0b0603!important}
+/* Day stays cream everywhere, including below short content. */
+html:has(body:not(.dark)){background:#faecdf!important}
+body:not(.dark){min-height:100dvh}
+body:not(.dark) main,body:not(.dark) .view{background:#f3eadb!important}
+/* Splash: cream enlarged beyond the screen on every side, one colour,
+   no black top/bottom bars in browser or installed app. */
+#splash,body.dark #splash{position:fixed!important;top:-12vh!important;bottom:-12vh!important;left:-12vw!important;right:-12vw!important;width:124vw!important;height:124vh!important;height:124lvh!important;height:124dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background-color:#faecdf!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#splash img,#splashPoster{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;background:#faecdf!important}
 </style>
 </body>
 </html>
