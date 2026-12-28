@@ -96,7 +96,7 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 <body>
 <div class="bar"><div class="bar-in">
 <a class="bar-logo logo-bg" href="#top" aria-label="باتو BATO"></a>
-<div class="search" id="searchBox"><input id="searchInput" type="search" placeholder="دوّر على صنف… Search" aria-label="دوّر على صنف">
+<div class="search" id="searchBox"><input id="searchInput" type="search" autocomplete="off" enterkeyhint="search" placeholder="دوّر على صنف… Search" aria-label="دوّر على صنف">
 <button class="clear-btn" id="clearBtn" aria-label="مسح البحث">✕</button></div>
 </div></div>
 
@@ -123,24 +123,18 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 </footer>
 
 <script>
-var input=document.getElementById('searchInput'),box=document.getElementById('searchBox'),
-clearBtn=document.getElementById('clearBtn'),countEl=document.getElementById('count'),
-noRes=document.getElementById('noResults');
-function norm(s){return (s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[ً-ٟ]/g,'')}
-function applySearch(){
- var q=norm(input.value.trim());box.classList.toggle('has-text',!!q);
- var shown=0;
- document.querySelectorAll('.card').forEach(function(c){
-  var hit=!q||norm(c.getAttribute('data-search')).indexOf(q)>-1;
-  c.classList.toggle('hidden',!hit);if(hit)shown++});
- document.querySelectorAll('.menu-section').forEach(function(s){
-  var any=s.querySelector('.card:not(.hidden)');
-  s.classList.toggle('hidden',!any)});
- noRes.style.display=shown?'none':'block';
- countEl.textContent=q?('لقينا '+shown+' صنف · '+shown):'';
-}
-input.addEventListener('input',applySearch);
-clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});
+const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمبر':'كومبير','دهبي':'ذهبي','الدهبي':'ذهبي','سندوتش':'ساندويتش','سندويتش':'ساندويتش','ساندوتش':'ساندويتش','فراخ':'دجاج','فرخه':'دجاج','لحمه':'لحم','جبنه':'جبن','مانجو':'مانجو','منجو':'مانجو','بطاطسايه':'بطاطس','بطاطساي':'بطاطس','chese':'cheese','cheeze':'cheese','kumpirr':'kumpir','kumpr':'kumpir','sandwichh':'sandwich','chiken':'chicken','mango':'مانجو'};
+function batoNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim()}
+function batoTokens(s){return batoNorm(s).split(' ').filter(Boolean).map(w=>{w=BATO_SYN[w]||w;w=w.replace(/^بال/,'').replace(/^ال/,'');return BATO_SYN[w]||w})}
+function batoLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function batoTokenHit(q,t){if(q===t)return true;if(q.length>=3&&t.includes(q))return true;if(t.length>=4&&q.includes(t))return true;const max=q.length<=6?1:2;return batoLev(q,t)<=max}
+function batoSearchHit(query,hay){const qs=batoTokens(query);if(!qs.length)return true;const hs=batoTokens(hay);const joined=hs.join(' ');if(joined.includes(qs.join(' ')))return true;return qs.every(q=>hs.some(t=>batoTokenHit(q,t)))}
+
+var input=document.getElementById('searchInput'),box=document.getElementById('searchBox'),clearBtn=document.getElementById('clearBtn'),countEl=document.getElementById('count'),noRes=document.getElementById('noResults');
+var cards=[].slice.call(document.querySelectorAll('.card'));cards.forEach(function(c){c._hay=(c.getAttribute('data-search')||'')+' '+c.textContent;var h=c.querySelector('h3'),e=c.querySelector('.en');c._name=((h?h.textContent:'')+' '+(e?e.textContent:''))});
+function applySearch(){var q=input.value.trim();box.classList.toggle('has-text',!!q);var nameHits=batoTokens(q).length>=2?cards.filter(function(c){return batoSearchHit(q,c._name)}):[];var shown=0;cards.forEach(function(c){var hit=nameHits.length?nameHits.indexOf(c)>-1:batoSearchHit(q,c._hay);c.classList.toggle('hidden',!hit);if(hit)shown++});document.querySelectorAll('.menu-section').forEach(function(sec){sec.classList.toggle('hidden',!sec.querySelector('.card:not(.hidden)'))});noRes.style.display=shown?'none':'block';countEl.textContent=q?('لقينا '+shown+' صنف · '+shown):''}
+['input','search','keyup','change','compositionend'].forEach(function(ev){input.addEventListener(ev,applySearch)});
+clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
 </script>
 <script>
 (function(){
