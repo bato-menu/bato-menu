@@ -2,7 +2,7 @@
 // stale dark shell can never be served again; HTML/manifest always network
 // no-store (GitHub Pages sends max-age=600, which kept the old dark page).
 const CACHE = 'bato-pwa-v4-cream';
-const SHELL = ['./download.html', './manifest-cream.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const SHELL = ['./index.html', './download.html', './manifest-cream.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
     .then(cache => Promise.allSettled(SHELL.map(url => cache.add(url))))
@@ -33,6 +33,6 @@ self.addEventListener('fetch', event => {
     fetch(req, fresh ? {cache: 'no-store'} : undefined).then(res => {
       if (res.ok && !fresh) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
       return res;
-    }).catch(async () => (await caches.match(req)) || (req.mode === 'navigate' ? caches.match('./download.html') : Response.error()))
+    }).catch(async () => (await caches.match(req)) || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))
   );
 });
