@@ -1463,14 +1463,45 @@ $('#sendWa').addEventListener('click',()=>{
   lines.push('المجموع: '+grand+' ج.م');
   if($('#note').value)lines.push('ملحوظة: '+$('#note').value);
   window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank')});
-/* assistant voice: male, rough */
-const VOICE={"greeting": "img/voice-greeting.mp3", "found": "img/voice-found.mp3", "complaint": "img/voice-complaint.mp3", "suggestion": "img/voice-suggestion.mp3", "listening": "img/voice-listening.mp3", "added": "img/voice-added.mp3", "notfound": "img/voice-notfound.mp3"};let curAudio=null;function playClip(n){try{if(curAudio)curAudio.pause();curAudio=new Audio(VOICE[n]);curAudio.play().catch(()=>{})}catch(e){}}
-function speak(text,clip){if(clip==='greeting'||clip==='added'){playClip(clip);return}
-  try{const go=()=>{const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.pitch=0.5;u.rate=0.95;u.volume=1;
-  const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
-  const male=vs.find(v=>/male|رجل|hamed|majed|tarik|naayf|shakir/i.test(v.name))||vs.find(v=>!/female|امرأة|salma|amira|layla|zeina/i.test(v.name))||vs[0];
-  if(male)u.voice=male;speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)};
-  if(speechSynthesis.getVoices().length)go();else speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()}}catch(e){}}
+/* assistant voice: ONE recorded male rough voice for every reply. No browser TTS fallback. */
+const VOICE={"greeting": "img/voice-greeting.mp3", "found": "img/voice-found.mp3", "complaint": "img/voice-complaint.mp3", "suggestion": "img/voice-suggestion.mp3", "listening": "img/voice-listening.mp3", "added": "img/voice-added.mp3", "notfound": "img/voice-notfound.mp3", "brand": "img/voice-brand.mp3", "quality": "img/voice-quality.mp3", "complaintGuide": "img/voice-complaint-guide.mp3", "suggestionGuide": "img/voice-suggestion-guide.mp3", "secrets": "img/voice-secrets.mp3", "menuInfo": "img/voice-menu-info.mp3", "prices": "img/voice-prices.mp3", "delivery": "img/voice-delivery.mp3", "social": "img/voice-social.mp3", "opening": "img/voice-opening.mp3", "hello": "img/voice-hello.mp3", "thanks": "img/voice-thanks.mp3", "potato": "img/voice-potato.mp3", "foundIntro": "img/voice-found-intro.mp3", "diverseIntro": "img/voice-diverse-intro.mp3", "catMeatIntro": "img/voice-cat-meat-intro.mp3", "catChickenIntro": "img/voice-cat-chicken-intro.mp3", "catFishIntro": "img/voice-cat-fish-intro.mp3", "catCheeseIntro": "img/voice-cat-cheese-intro.mp3", "catVegIntro": "img/voice-cat-veg-intro.mp3", "catSweetIntro": "img/voice-cat-sweet-intro.mp3", "catDrinkIntro": "img/voice-cat-drink-intro.mp3", "items": "img/voice-items.mp3"};
+const VOICE_ITEM_TIMES=[[0,1.444],[1.664,1.233],[3.118,1.747],[5.085,1.71],[7.015,1.924],[9.158,1.718],[11.096,2.247],[13.563,1.872],[15.655,2.158],[18.033,2.008],[20.261,2.355],[22.836,1.761],[24.818,1.368],[26.406,1.414],[28.04,1.943],[30.202,1.829],[32.252,1.379],[33.85,1.175],[35.246,2.143],[37.608,2.13],[39.959,2.13],[42.308,2.262],[44.79,2.005],[47.014,2.501],[49.736,2.152],[52.107,2.38],[54.707,1.27],[56.197,1.684],[58.101,1.647],[59.967,1.924],[62.111,1.578],[63.91,2.828],[66.958,1.568],[68.745,1.906],[70.871,2.155],[73.246,2.356],[75.822,2.157],[78.199,1.532],[79.951,1.748],[81.918,1.556],[83.695,2.711],[86.626,2.297],[89.143,2.537],[91.901,1.897],[94.018,2.549],[96.787,2.258],[99.265,2.051],[101.536,1.829],[103.585,1.244],[105.049,1.572],[106.841,1.571],[108.632,1.472],[110.324,1.395],[111.939,2.224],[114.383,2.137],[116.741,2.154],[119.115,2.683],[122.018,2.117],[124.356,2.016],[126.592,1.808],[128.62,1.92],[130.759,2.16],[133.139,2.12],[135.479,2.144],[137.843,2.322],[140.385,2.001],[142.606,2.069],[144.895,2.346],[147.461,2.627],[150.308,1.715],[152.242,1.627],[154.09,1.652],[155.962,1.69],[157.872,2.456],[160.548,1.835],[162.602,1.999],[164.822,1.924],[166.966,2.317],[169.503,1.822],[171.545,1.819],[173.583,1.49],[175.293,1.583],[177.096,2.298],[179.614,2.289],[182.123,2.267],[184.61,2.189],[187.019,2.576],[189.815,1.976],[192.012,2.172],[194.403,1.906],[196.529,2.055],[198.804,1.07],[200.094,2.238],[202.552,2.28],[205.052,1.925],[207.197,2.213],[209.63,2.151],[212.001,2.099],[214.32,1.701],[216.242,2.267],[218.728,2.858],[221.806,2.829],[224.855,2.658],[227.734,2.537],[230.49,1.904],[232.614,1.939],[234.773,1.667],[236.66,1.921],[238.802,2.698],[241.719,1.797],[243.736,2.683],[246.639,1.309],[248.168,1.85],[250.238,1.763],[252.22,1.993],[254.433,1.566],[256.22,1.771],[258.211,2.083],[260.514,2.336],[263.07,1.36],[264.65,1.557],[266.427,1.809],[268.456,1.615],[270.291,1.719],[272.23,2.109],[274.559,1.691],[276.47,1.369],[278.059,1.835],[280.114,1.514],[281.847,1.044],[283.111,1.693],[285.025,1.506],[286.75,1.345],[288.315,0.627],[289.162,2.229],[291.61,1.639],[293.469,1.623],[295.312,1.327],[296.86,1.877],[298.957,1.374],[300.551,1.202],[301.972,1.572],[303.764,2.004],[305.989,1.627],[307.836,1.51],[309.567,1.257],[311.043,1.759],[313.022,1.361],[314.603,1.152],[315.975,1.597],[317.792,1.396],[319.408,1.502],[321.13,1.329],[322.679,0.799],[323.698,0.767],[324.685,1.38],[326.285,1.209],[327.714,1.208],[329.142,0.77],[330.133,0.706],[331.059,0.782],[332.061,0.935],[333.216,1.237],[334.672,1.552],[336.444,1.391],[338.056,1.403],[339.678,1.661],[341.56,1.325],[343.104,1.7],[345.024,2.204],[347.448,1.447],[349.114,1.534],[350.869,1.498],[352.587,1.325],[354.132,1.976]];
+let curAudio=null,voiceQueue=[],voiceTimer=null,voiceSeq=0;
+function stopVoice(){voiceSeq++;voiceQueue=[];if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;try{if(curAudio)curAudio.pause()}catch(e){}curAudio=null}
+function playVoiceQueue(seq){
+  if(seq!==voiceSeq)return;
+  const item=voiceQueue.shift();if(!item){curAudio=null;return}
+  const src=VOICE[item.clip];
+  if(!src){playVoiceQueue(seq);return}
+  /* On the live site clips arrive inside assets.zip as blob URLs; wait for
+     that instead of requesting a missing img/ path or using another voice. */
+  if(location.protocol!=='file:'&&src.indexOf('blob:')!==0&&src.indexOf('data:')!==0){
+    item.waited=(item.waited||0)+1;
+    if(item.waited>80){playVoiceQueue(seq);return}
+    voiceQueue.unshift(item);voiceTimer=setTimeout(()=>playVoiceQueue(seq),250);return;
+  }
+  let done=false;
+  const next=()=>{if(done||seq!==voiceSeq)return;done=true;if(voiceTimer)clearTimeout(voiceTimer);playVoiceQueue(seq)};
+  try{
+    const audio=new Audio(src);curAudio=audio;audio.preload='auto';
+    audio.onended=next;audio.onerror=next;
+    if(item.start!=null){
+      const startPlayback=()=>{try{audio.currentTime=item.start}catch(e){}
+        audio.play().catch(next);
+        voiceTimer=setTimeout(next,Math.max(250,item.duration*1000+90))};
+      if(audio.readyState>=1)startPlayback();else audio.onloadedmetadata=startPlayback;
+    }else{
+      audio.play().catch(next);
+    }
+  }catch(e){next()}
+}
+function queueVoice(items){stopVoice();voiceQueue=items.slice();playVoiceQueue(voiceSeq)}
+function playClip(n){queueVoice([{clip:n}])}
+function speak(_text,clip,ids){
+  const items=[{clip:clip||'found'}];
+  (ids||[]).forEach(id=>{const t=VOICE_ITEM_TIMES[id];if(t)items.push({clip:'items',start:t[0],duration:t[1]})});
+  queueVoice(items);
+}
 const panel=$('#panel');
 $('#mascotBtn').addEventListener('click',()=>{panel.classList.toggle('on');
   if(panel.classList.contains('on'))speak('أنا باتو الذكي، أقدر أساعدك في إيه؟','greeting')});
@@ -1482,12 +1513,12 @@ function resRow(it){const p=it.prices.length>1?it.prices[1]:it.prices[0];
   return '<div class="res"><span><b>'+it.name+'</b> <small dir="ltr">'+it.en+'</small><br><small>'+it.secAr+' · '+(p[0]?p[0]+' ':'')+p[1]+' ج.م</small></span><button data-add="'+it.id+'" data-size="'+p[0]+'" data-num="'+p[1]+'">أضف</button></div>'}
 function answer(q){
   const log=$('#chatLog');
-  const say=(html,voice,clip)=>{log.innerHTML=html;speak(voice,clip)};
+  const say=(html,voice,clip,ids)=>{log.innerHTML=html;speak(voice,clip,ids)};
   const brand='<p>باتو براند كل حاجة بطاطس 🥔 شغلنا جميل جدًا ومتعوب عليه: الأكل بيتحضّر طازة كل يوم، الجبنة والصوصات من عندنا، البطاطس بتتخبز وتتقلّى بعناية، والطعم ثابت في كل مرة تيجي فيها. عندنا 12 قسم من بلاد مختلفة: تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا، غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر. الجودة عندنا مش كلام، دي أساس الشغل كله: بطاطس طازة، جبنة وصوصات من عندنا، تحضير نضيف كل يوم، وطعم ثابت ما بيقلش. إحنا بنعمل شغل جميل جدًا ومتعوب عليه، عشان كل مرة تيجي تلاقي نفس الجودة.</p>';
-  if(q==='__brand'){say(brand,'باتو كل حاجة بطاطس. شغلنا جميل جدا ومتعوب عليه، والأكل بيتحضر طازة كل يوم، والجبنة والصوصات من عندنا، والجودة ثابتة في كل مرة');return}
+  if(q==='__brand'){say(brand,'باتو كل حاجة بطاطس. شغلنا جميل جدا ومتعوب عليه، والأكل بيتحضر طازة كل يوم، والجبنة والصوصات من عندنا، والجودة ثابتة في كل مرة','brand');return}
   if(q==='__diverse'){const seen=new Set();const found=[];
     INDEX.forEach(it=>{if(it.sec!==1&&!seen.has(it.sec)){seen.add(it.sec);found.push(it)}});
-    say('<p>جرّب دول، حاجة من كل قسم غير الكومبير، وكلهم بجودة باتو وشغلنا الجميل:</p>'+found.map(resRow).join(''),'اقترحت لك: '+found.map(it=>it.name).join('، '),'found');return}
+    say('<p>جرّب دول، حاجة من كل قسم غير الكومبير، وكلهم بجودة باتو وشغلنا الجميل:</p>'+found.map(resRow).join(''),'اقترحت لك: '+found.map(it=>it.name).join('، '),'diverseIntro',found.map(it=>it.id));return}
   const raw=(q||'').trim(); const nq=norm(raw);
   const has=(...ws)=>ws.some(w=>nq.includes(norm(w)));
   const CATS={
@@ -1511,7 +1542,7 @@ function answer(q){
     return scored.filter(x=>x.sc>=Math.min(10,qWords.length*6)).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.it)}
 
   if(!raw.startsWith('__')&&qWords.length>=2){const fm=fuzzyFind();
-    if(fm.length){say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+fm.map(resRow).join(''),'لقيت لك: '+fm.map(it=>it.name).join('، '),'found');return}}
+    if(fm.length){say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+fm.map(resRow).join(''),'لقيت لك: '+fm.map(it=>it.name).join('، '),'foundIntro',fm.map(it=>it.id));return}}
   let catKey=raw.startsWith('__cat:')?raw.slice(6):null;
   if(!catKey&&raw.split(/\s+/).filter(Boolean).length<=5){
     if(has('سمك','سي فود','مأكولات بحرية','تونة','جمبري'))catKey='fish';
@@ -1532,23 +1563,23 @@ function answer(q){
       found=found.concat(extra);
     }
     found=found.slice(0,8);
-    say('<p>'+c.title+'، وكلهم من منيو باتو بجودتنا وشغلنا الجميل:</p>'+found.map(resRow).join(''),c.voice+': '+found.map(it=>it.name).join('، '),'found');return;
+    say('<p>'+c.title+'، وكلهم من منيو باتو بجودتنا وشغلنا الجميل:</p>'+found.map(resRow).join(''),c.voice+': '+found.map(it=>it.name).join('، '),'cat'+catKey.charAt(0).toUpperCase()+catKey.slice(1)+'Intro',found.map(it=>it.id));return;
   }
-  if(has('شكوى','شكاوي','مشكله','زعلان','غلط')){say('<p>حقك عليا، دوس على قسم <b>الشكاوى</b> فوق واكتب التفاصيل كاملة، وهنراجعها معاك قبل ما تتبعت للإدارة على إيميل باتو.</p>','دوس على قسم الشكاوى واكتب التفاصيل');return}
-  if(has('اقتراح','اقترح تحسين','فكره')){say('<p>بنحب نسمعك، دوس على قسم <b>الاقتراحات</b> فوق واكتب فكرتك، وهنراجعها معاك قبل ما تتبعت للإدارة.</p>','دوس على قسم الاقتراحات واكتب فكرتك');return}
-  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'جودة باتو أساس شغلنا. بطاطس طازة، وجبنة وصوصات من عندنا، وتحضير نضيف كل يوم، وطعم ثابت ما بيقلش');return}
-  if(has('اسرار','سر','جديد كل شهر')){say('<p>أسرار باتو أصناف من اختراعنا إحنا، مش هتلاقيها عند حد، وفي أسرار جديدة كل شهر 🥔 جرّب تدوّر في قسم أسرار باتو في المنيو.</p>','أسرار باتو من اختراعنا، وفي جديد كل شهر');return}
-  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 175 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو مية خمسة وسبعين صنف في اتناشر قسم');return}
-  if(has('سعر','اسعار','بكام','غالي','رخيص','عرض','عروض')){say('<p>أسعارنا معمولة تبقى حلوة على قد ما نقدر، وكل صنف سعره مكتوب تحته في المنيو. وجبة العيلة 300 جنيه، ودوّر على أي صنف وأقولك سعره على طول.</p>','كل صنف سعره مكتوب تحته، ووجبة العيلة تلتمية جنيه');return}
-  if(has('توصيل','دليفري','يوصل','استلام','سفري','طاوله')){say('<p>تقدر تطلب سفري وتستلم من المحل، أو على الطاولة، أو توصيل لحد البيت وتكتب عنوانك في السلة. اختار اللي يناسبك وانت بتكمّل الطلب.</p>','تقدر تطلب سفري أو على الطاولة أو توصيل');return}
-  if(has('تابع','انستجرام','فيسبوك','تيك توك','صفحات','حسابات')){say('<p>تابعنا على انستجرام وتيك توك <b dir="ltr">@bato.eg</b> وفيسبوك <b>باتو BATO</b>، هتلاقي الروابط تحت في صفحة المفضلة، وهناك الجديد والعروض وأسرار كل شهر.</p>','تابعنا على انستجرام وفيسبوك وتيك توك');return}
-  if(has('افتتاح','هتفتح','امتى','العنوان','مكانكم','فين')){say('<p>الافتتاح والعنوان هيتعلنوا قريب على صفحات باتو، تابعنا على انستجرام وفيسبوك وتيك توك @bato.eg عشان يوصلك الخبر أول ما ينزل 🥔</p>','الافتتاح والعنوان هيتعلنوا قريب على صفحات باتو');return}
-  if(has('سلام','اهلا','هلا','صباح','مساء')){say('<p>أهلًا بيك في باتو 🥔 أنا باتو الذكي، قولّي نفسك في إيه: لحمة، فراخ، سمك، جبنة، خضار، حلو، مشروب، ولا جديد غير الكومبير؟</p>','أهلا بيك في باتو، نفسك في إيه؟','greeting');return}
-  if(has('شكرا','تسلم','حلو اوي')){say('<p>العفو يا بطل 🥔 ده شغلنا وفرحتنا إن الأكل يعجبك، جرّب أسرار باتو المرة الجاية.</p>','العفو يا بطل');return}
-  if(has('بطاطس','فوايد','صحي')){say('<p>البطاطس بتشبّع وبتدي طاقة، وفيها بوتاسيوم وفيتامين سي وألياف، وإحنا بنعملها بكل الطرق: مخبوزة ومقلية ومهروسة وشوربة وعيش وحتى حلويات، كل حاجة بطاطس 🥔</p>','البطاطس بتشبع وبتدي طاقة');return}
+  if(has('شكوى','شكاوي','مشكله','زعلان','غلط')){say('<p>حقك عليا، دوس على قسم <b>الشكاوى</b> فوق واكتب التفاصيل كاملة، وهنراجعها معاك قبل ما تتبعت للإدارة على إيميل باتو.</p>','دوس على قسم الشكاوى واكتب التفاصيل','complaintGuide');return}
+  if(has('اقتراح','اقترح تحسين','فكره')){say('<p>بنحب نسمعك، دوس على قسم <b>الاقتراحات</b> فوق واكتب فكرتك، وهنراجعها معاك قبل ما تتبعت للإدارة.</p>','دوس على قسم الاقتراحات واكتب فكرتك','suggestionGuide');return}
+  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'جودة باتو أساس شغلنا. بطاطس طازة، وجبنة وصوصات من عندنا، وتحضير نضيف كل يوم، وطعم ثابت ما بيقلش','quality');return}
+  if(has('اسرار','سر','جديد كل شهر')){say('<p>أسرار باتو أصناف من اختراعنا إحنا، مش هتلاقيها عند حد، وفي أسرار جديدة كل شهر 🥔 جرّب تدوّر في قسم أسرار باتو في المنيو.</p>','أسرار باتو من اختراعنا، وفي جديد كل شهر','secrets');return}
+  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 175 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو مية خمسة وسبعين صنف في اتناشر قسم','menuInfo');return}
+  if(has('سعر','اسعار','بكام','غالي','رخيص','عرض','عروض')){say('<p>أسعارنا معمولة تبقى حلوة على قد ما نقدر، وكل صنف سعره مكتوب تحته في المنيو. وجبة العيلة 300 جنيه، ودوّر على أي صنف وأقولك سعره على طول.</p>','كل صنف سعره مكتوب تحته، ووجبة العيلة تلتمية جنيه','prices');return}
+  if(has('توصيل','دليفري','يوصل','استلام','سفري','طاوله')){say('<p>تقدر تطلب سفري وتستلم من المحل، أو على الطاولة، أو توصيل لحد البيت وتكتب عنوانك في السلة. اختار اللي يناسبك وانت بتكمّل الطلب.</p>','تقدر تطلب سفري أو على الطاولة أو توصيل','delivery');return}
+  if(has('تابع','انستجرام','فيسبوك','تيك توك','صفحات','حسابات')){say('<p>تابعنا على انستجرام وتيك توك <b dir="ltr">@bato.eg</b> وفيسبوك <b>باتو BATO</b>، هتلاقي الروابط تحت في صفحة المفضلة، وهناك الجديد والعروض وأسرار كل شهر.</p>','تابعنا على انستجرام وفيسبوك وتيك توك','social');return}
+  if(has('افتتاح','هتفتح','امتى','العنوان','مكانكم','فين')){say('<p>الافتتاح والعنوان هيتعلنوا قريب على صفحات باتو، تابعنا على انستجرام وفيسبوك وتيك توك @bato.eg عشان يوصلك الخبر أول ما ينزل 🥔</p>','الافتتاح والعنوان هيتعلنوا قريب على صفحات باتو','opening');return}
+  if(has('سلام','اهلا','هلا','صباح','مساء')){say('<p>أهلًا بيك في باتو 🥔 أنا باتو الذكي، قولّي نفسك في إيه: لحمة، فراخ، سمك، جبنة، خضار، حلو، مشروب، ولا جديد غير الكومبير؟</p>','أهلا بيك في باتو، نفسك في إيه؟','hello');return}
+  if(has('شكرا','تسلم','حلو اوي')){say('<p>العفو يا بطل 🥔 ده شغلنا وفرحتنا إن الأكل يعجبك، جرّب أسرار باتو المرة الجاية.</p>','العفو يا بطل','thanks');return}
+  if(has('بطاطس','فوايد','صحي')){say('<p>البطاطس بتشبّع وبتدي طاقة، وفيها بوتاسيوم وفيتامين سي وألياف، وإحنا بنعملها بكل الطرق: مخبوزة ومقلية ومهروسة وشوربة وعيش وحتى حلويات، كل حاجة بطاطس 🥔</p>','البطاطس بتشبع وبتدي طاقة','potato');return}
   const found=fuzzyFind();
   if(!found.length){say('<p>مش لاقي حاجة بالاسم ده، جرّب تكتب اسم الصنف أو لحمة أو فراخ أو سمك أو جبنة أو خضار أو حلو أو مشروب، أو دوس «جديد غير الكومبير».</p>','مش لاقي حاجة بالاسم ده، جرب اسم تاني','notfound');return}
-  say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+found.map(resRow).join(''),'لقيت لك: '+found.map(it=>it.name).join('، '),'found')}
+  say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+found.map(resRow).join(''),'لقيت لك: '+found.map(it=>it.name).join('، '),'foundIntro',found.map(it=>it.id))}
 $$('.chips button').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.q)));
 $('#askBtn').addEventListener('click',()=>answer($('#askInput').value));
 $('#askInput').addEventListener('focus',()=>playClip('listening'));$('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter')answer(e.target.value)});
@@ -1678,7 +1709,7 @@ function rank(name){
     'img/i001.jpg','img/i002.jpg','img/i003.jpg','img/i004.jpg','img/i005.jpg','img/i006.jpg','img/i007.jpg','img/i008.jpg'];
   var i=order.indexOf(name);if(i>=0)return i;
   if(/img\/i0(09|1\d|20)\.webp/.test(name))return 20;
-  if(name.indexOf('voice-')>=0)return 900;
+  if(name.indexOf('voice-')>=0)return 12;
   if(name==='img/splash.webp')return 999;
   return 100;
 }
@@ -1699,7 +1730,7 @@ async function unzipApply(buf){
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function fetchZip(file,attempt){
-  var url=file+'?v=20261228c'+(attempt?'&r='+attempt+'_'+Date.now():'');
+  var url=file+'?v=20261228d'+(attempt?'&r='+attempt+'_'+Date.now():'');
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},60000):null;
   try{
