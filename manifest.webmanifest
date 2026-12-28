@@ -1,1 +1,43 @@
-{"background_color":"#f7f0e1","description":"منيو وطلبات باتو BATO","dir":"rtl","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-maskable-512.png","type":"image/png"}],"id":"./order.html","lang":"ar","name":"باتو BATO — كل حاجة بطاطس","orientation":"portrait","scope":"./","short_name":"باتو BATO","start_url":"./order.html","theme_color":"#f7f0e1"}
+{
+  "background_color": "#f7f0e1",
+  "description": "منيو وطلبات باتو BATO",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "./order.html",
+  "lang": "ar",
+  "name": "باتو BATO — كل حاجة بطاطس",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "باتو BATO",
+  "start_url": "./order.html",
+  "theme_color": "#f7f0e1",
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "food",
+    "shopping"
+  ]
+}
