@@ -196,8 +196,8 @@ img[data-asset].asset-loaded{animation:none!important}
 </style><link rel="preload" href="assets-first.zip?v=20261228-v5" as="fetch" crossorigin="anonymous"><style id="bato-splash-v5">
 /* Splash as before: logo at normal size; ONLY the cream background is
    enlarged beyond the screen, one cream colour top and bottom. */
-#splash,body.dark #splash{position:fixed!important;top:-16vh!important;bottom:-16vh!important;left:-16vw!important;right:-16vw!important;width:132vw!important;height:132vh!important;height:132lvh!important;height:132dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#faecdf!important;background-color:#faecdf!important}
-#splash img,#splashPoster,#splashImg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:min(88vw,520px)!important;height:auto!important;max-width:520px!important;max-height:72dvh!important;object-fit:contain!important;object-position:center!important;background:#faecdf!important}
+#splash,body.dark #splash{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;background:#faecdf!important;background-color:#faecdf!important;background-image:none!important;z-index:2147483647!important}
+#splash img,#splashPoster,#splashImg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:min(88vw,520px)!important;height:auto!important;max-width:520px!important;max-height:72dvh!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
 </style>
 </head>
 <body class="bato-splash-on" style="background:#faecdf;color-scheme:only light">
@@ -2000,8 +2000,8 @@ body:not(.dark) header.top{background:#f3eadb!important}
 body.dark header.top{background:#120b06!important;border-color:#3a2817!important;color:#f7f0e1!important}
 /* Splash fills the whole tall phone screen: the same cream splash image is
    painted cover behind the uncropped contain image, so no black bars. */
-#splash,body.dark #splash{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;inset:0!important;width:100vw!important;height:100vh!important;height:100lvh!important;height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background-color:#faecdf!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
-#splash img{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#faecdf!important}
+#splash,body.dark #splash{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;background:#faecdf!important;background-color:#faecdf!important;background-image:none!important;z-index:2147483647!important}
+#splash img,#splashPoster,#splashImg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:min(88vw,520px)!important;height:auto!important;max-width:520px!important;max-height:82dvh!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
 body.bato-splash-on #themeBtn{display:none!important}
 html{background:#faecdf!important;color-scheme:only light!important}
 body:not(.dark){background:#f3eadb!important}
@@ -2022,8 +2022,8 @@ body:not(.dark){min-height:100dvh}
 body:not(.dark) main,body:not(.dark) .view{background:#f3eadb!important}
 /* Splash: cream enlarged beyond the screen on every side, one colour,
    no black top/bottom bars in browser or installed app. */
-#splash,body.dark #splash{position:fixed!important;top:-12vh!important;bottom:-12vh!important;left:-12vw!important;right:-12vw!important;width:124vw!important;height:124vh!important;height:124lvh!important;height:124dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background-color:#faecdf!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
-#splash img,#splashPoster{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;background:#faecdf!important}
+#splash,body.dark #splash{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;background:#faecdf!important;background-color:#faecdf!important;background-image:none!important;z-index:2147483647!important}
+#splash img,#splashPoster,#splashImg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:min(88vw,520px)!important;height:auto!important;max-width:520px!important;max-height:82dvh!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2101,5 +2101,15 @@ OneSignalDeferred.push(async function(OneSignal){
   play('autoplay');
 })();
 </script>
+<style id="bato-splash-final-full-cream">
+/* Final splash: exactly the viewport, full-width cream, logo centred at normal size.
+   No enlarged/offset layer: that overflow made mobile browsers shrink the page
+   and show black beside/below the cream on load. */
+html:has(body.bato-splash-on){background:#faecdf!important;overflow:hidden!important}
+body.bato-splash-on{background:#faecdf!important;overflow:hidden!important}
+#splash,body.dark #splash{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;background:#faecdf!important;background-color:#faecdf!important;background-image:none!important;z-index:2147483647!important}
+#splash img,#splashPoster,#splashImg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;width:min(88vw,520px)!important;height:auto!important;max-width:520px!important;max-height:82dvh!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+#splash.hide{opacity:0!important;pointer-events:none!important}
+</style>
 </body>
 </html>
