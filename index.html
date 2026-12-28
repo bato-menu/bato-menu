@@ -54,16 +54,16 @@ img{display:block}a{color:inherit;text-decoration:none}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px 11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 14px rgba(75,45,24,.07)}
-.tile .flag{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--cream-2)}
-.tile .flag.exact-flag{width:64px;height:66px;border-radius:0;background-size:contain;border:0}
+.tile .flag{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background-color:var(--cream-2)}
+.tile .flag.exact-flag{width:64px;height:66px;border-radius:0;background-size:contain;background-color:transparent;border:0}
 .tile b{font-size:16px;line-height:1.3}
 .tile span{font-family:"Playfair Display",serif;font-size:11px;letter-spacing:1.5px;color:var(--gold);font-weight:700}
 .tile small{font-size:12px;color:#8a6a42;font-weight:700}
 .menu-section{padding:40px 0 4px;scroll-margin-top:70px}
 .sec-head{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;margin-bottom:20px;background:var(--cream-2);border:1px solid var(--line);border-radius:24px;padding:18px 14px;box-shadow:0 6px 20px rgba(75,45,24,.08)}
 .sec-logo{height:74px;width:148px}
-.sec-flag-wrap .flag{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:var(--cream)}
-.sec-flag-wrap .flag.exact-flag{width:92px;height:96px;border-radius:0;background-size:contain;border:0}
+.sec-flag-wrap .flag{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background-color:var(--cream)}
+.sec-flag-wrap .flag.exact-flag{width:92px;height:96px;border-radius:0;background-size:contain;background-color:transparent;border:0}
 .sec-titles{min-width:190px}
 .sec-ar{font-size:clamp(24px,6vw,32px);font-weight:800;margin:0;line-height:1.3}
 .sec-en{font-family:"Playfair Display",serif;font-weight:700;font-size:15px;letter-spacing:4px;margin:2px 0 8px;color:var(--gold)}
