@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#faecdf;color-scheme:only light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="باتو BATO">
 <title>حمّل تطبيق باتو BATO</title>
 <meta name="description" content="حمّل تطبيق باتو BATO على موبايلك مجانًا">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest-cream.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
@@ -39,14 +39,14 @@ small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
 <p>ثبّت باتو على موبايلك مجانًا، وافتحه من الشاشة الرئيسية زي أي تطبيق.</p>
 <div class="actions">
 <button id="install" type="button">حمّل التطبيق · Install App</button>
-<a class="btn open" href="order.html">افتح التطبيق · Open App</a>
+<a class="btn open" href="order.html?cream=3">افتح التطبيق · Open App</a>
 <a class="btn open" href="./">افتح المنيو · Open Menu</a>
 </div>
 <div class="note" id="note">
 <b>أندرويد:</b> دوس «حمّل التطبيق»، ولو مظهرش التثبيت دوس ⋮ فوق في Chrome واختار «تثبيت التطبيق».<br>
 <b>آيفون:</b> افتح الصفحة في Safari، دوس زر المشاركة ⬆️، واختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».
 </div>
-<small>من غير متجر ومن غير فلوس · Free, no app store needed</small>
+<small>لو عندك نسخة قديمة غامقة، امسح أيقونتها الأول وثبّت من هنا من جديد عشان تفتح كريمي.<br>من غير متجر ومن غير فلوس · Free, no app store needed</small>
 </main>
 <script>
 (function(){
@@ -54,9 +54,7 @@ small{display:block;margin-top:18px;color:#8a6a45;line-height:1.8}
   var note=document.getElementById('note');
   // Register SW after load so it can never block first paint on slow phones
   if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./bato-pwa-sw.js').catch(function(){});
-    });
+    navigator.serviceWorker.register('./bato-pwa-sw-v3.js').then(function(r){if(r.update)r.update();}).catch(function(){});
   }
   window.addEventListener('appinstalled',function(){
     note.innerHTML='<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b>';
