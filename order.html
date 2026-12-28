@@ -1465,10 +1465,12 @@ $('#sendWa').addEventListener('click',()=>{
   window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank')});
 /* assistant voice: male, rough */
 const VOICE={"greeting": "img/voice-greeting.mp3", "found": "img/voice-found.mp3", "complaint": "img/voice-complaint.mp3", "suggestion": "img/voice-suggestion.mp3", "listening": "img/voice-listening.mp3", "added": "img/voice-added.mp3", "notfound": "img/voice-notfound.mp3"};let curAudio=null;function playClip(n){try{if(curAudio)curAudio.pause();curAudio=new Audio(VOICE[n]);curAudio.play().catch(()=>{})}catch(e){}}
-function speak(text,clip){if(clip&&VOICE[clip]){playClip(clip);return}try{const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.pitch=0.55;u.rate=0.95;
+function speak(text,clip){if(clip==='greeting'||clip==='added'){playClip(clip);return}
+  try{const go=()=>{const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.pitch=0.5;u.rate=0.95;u.volume=1;
   const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
-  const male=vs.find(v=>/male|رجل|hamed|majed|tarik|naayf/i.test(v.name))||vs[0];
-  if(male)u.voice=male;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+  const male=vs.find(v=>/male|رجل|hamed|majed|tarik|naayf|shakir/i.test(v.name))||vs.find(v=>!/female|امرأة|salma|amira|layla|zeina/i.test(v.name))||vs[0];
+  if(male)u.voice=male;speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)};
+  if(speechSynthesis.getVoices().length)go();else speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()}}catch(e){}}
 const panel=$('#panel');
 $('#mascotBtn').addEventListener('click',()=>{panel.classList.toggle('on');
   if(panel.classList.contains('on'))speak('أنا باتو الذكي، أقدر أساعدك في إيه؟','greeting')});
@@ -1477,15 +1479,15 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab))}));
 function resRow(it){const p=it.prices.length>1?it.prices[1]:it.prices[0];
-  return '<div class="res"><span><b>'+it.name+'</b><br><small>'+it.secAr+' · '+(p[0]?p[0]+' ':'')+p[1]+' ج.م</small></span><button data-add="'+it.id+'" data-size="'+p[0]+'" data-num="'+p[1]+'">أضف</button></div>'}
+  return '<div class="res"><span><b>'+it.name+'</b> <small dir="ltr">'+it.en+'</small><br><small>'+it.secAr+' · '+(p[0]?p[0]+' ':'')+p[1]+' ج.م</small></span><button data-add="'+it.id+'" data-size="'+p[0]+'" data-num="'+p[1]+'">أضف</button></div>'}
 function answer(q){
   const log=$('#chatLog');
   const say=(html,voice,clip)=>{log.innerHTML=html;speak(voice,clip)};
-  const brand='<p>باتو براند كل حاجة بطاطس 🥔 شغلنا جميل جدًا ومتعوب عليه: الأكل بيتحضّر طازة كل يوم، الجبنة والصوصات من عندنا، البطاطس بتتخبز وتتقلّى بعناية، والطعم ثابت في كل مرة تيجي فيها. عندنا 12 قسم من بلاد مختلفة: تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا، غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر. الجودة عندنا مش كلام، دي أساس الشغل كله.</p>';
-  if(q==='__brand'){say(brand,'باتو كل حاجة بطاطس، شغلنا جميل جدا ومتعوب عليه، والأكل بيتحضر طازة كل يوم');return}
+  const brand='<p>باتو براند كل حاجة بطاطس 🥔 شغلنا جميل جدًا ومتعوب عليه: الأكل بيتحضّر طازة كل يوم، الجبنة والصوصات من عندنا، البطاطس بتتخبز وتتقلّى بعناية، والطعم ثابت في كل مرة تيجي فيها. عندنا 12 قسم من بلاد مختلفة: تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا، غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر. الجودة عندنا مش كلام، دي أساس الشغل كله: بطاطس طازة، جبنة وصوصات من عندنا، تحضير نضيف كل يوم، وطعم ثابت ما بيقلش. إحنا بنعمل شغل جميل جدًا ومتعوب عليه، عشان كل مرة تيجي تلاقي نفس الجودة.</p>';
+  if(q==='__brand'){say(brand,'باتو كل حاجة بطاطس. شغلنا جميل جدا ومتعوب عليه، والأكل بيتحضر طازة كل يوم، والجبنة والصوصات من عندنا، والجودة ثابتة في كل مرة');return}
   if(q==='__diverse'){const seen=new Set();const found=[];
     INDEX.forEach(it=>{if(it.sec!==1&&!seen.has(it.sec)){seen.add(it.sec);found.push(it)}});
-    say('<p>جرّب دول، حاجة من كل قسم غير الكومبير:</p>'+found.map(resRow).join(''),'اقترحت لك حاجة من كل قسم','found');return}
+    say('<p>جرّب دول، حاجة من كل قسم غير الكومبير، وكلهم بجودة باتو وشغلنا الجميل:</p>'+found.map(resRow).join(''),'اقترحت لك: '+found.map(it=>it.name).join('، '),'found');return}
   const raw=(q||'').trim(); const nq=norm(raw);
   const has=(...ws)=>ws.some(w=>nq.includes(norm(w)));
   const CATS={
@@ -1497,6 +1499,19 @@ function answer(q){
     sweet:{title:'اقتراحات الحلو · Sweet picks',voice:'اقترحت لك حلويات وآيس كريم وميلك شيك',ids:[162,163,164,165,168,169,171,173],sec:12},
     drink:{title:'اقتراحات المشروبات · Drink picks',voice:'اقترحت لك مشروبات وعصاير وسموزي',ids:[132,133,136,139,143,144,153,154],sec:11}
   };
+
+  const fz=s=>norm(s).replace(/[ً-ٰٟ]/g,'').replace(/[ؤئ]/g,'ء').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim();
+  const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
+  const syn2={'كمبير':'كومبير','كومبر':'كومبير','قمبير':'كومبير','كومبيره':'كومبير','حواوشى':'حواوشي','حاوشي':'حواوشي','سندوتش':'ساندويتش','ساندوتش':'ساندويتش','برجر':'برجر','بورجر':'برجر','تشيز':'جبنة','فرخه':'فراخ','دجاج':'فراخ','تشيكن':'فراخ','لحمه':'لحمة','سموزى':'سموزي','ايس':'آيس','كريم':'كريم','مهروسه':'مهروسة','مقليه':'مقلية','محمله':'محملة','شربه':'شوربة','شوربه':'شوربة','ذهبي':'الذهبي','دهبي':'الذهبي','رويال':'رويال','كلاسيك':'كلاسيك'};
+  const qWords=fz(raw).split(' ').map(w=>syn2[w]||w).map(w=>w.replace(/^بال/,'').replace(/^ال/,'')).filter(w=>w.length>1&&!['عايز','عاوز','نفسي','حاجه','صنف','اكل','عندكم','فيه','ايه','من','لي','لو','سمحت','في','علي','مع'].includes(w));
+  function fuzzyFind(){if(!qWords.length)return[];
+    const scored=INDEX.map(it=>{const toks=fz(it.name+' '+it.en+' '+it.search).split(' ').map(w=>w.replace(/^ال/,''));
+      let sc=0;for(const w of qWords){let best=0;for(const t of toks){if(t===w)best=Math.max(best,10);else if(t.startsWith(w)||w.startsWith(t))best=Math.max(best,7);else if(t.includes(w)||w.includes(t))best=Math.max(best,6);else{const d=lev(w,t);if(d===1)best=Math.max(best,6);else if(d===2&&w.length>4)best=Math.max(best,4)}}sc+=best}
+      if(fz(it.name).includes(fz(raw)))sc+=15;return{it,sc}});
+    return scored.filter(x=>x.sc>=Math.min(10,qWords.length*6)).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.it)}
+
+  if(!raw.startsWith('__')&&qWords.length>=2){const fm=fuzzyFind();
+    if(fm.length){say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+fm.map(resRow).join(''),'لقيت لك: '+fm.map(it=>it.name).join('، '),'found');return}}
   let catKey=raw.startsWith('__cat:')?raw.slice(6):null;
   if(!catKey&&raw.split(/\s+/).filter(Boolean).length<=5){
     if(has('سمك','سي فود','مأكولات بحرية','تونة','جمبري'))catKey='fish';
@@ -1517,13 +1532,13 @@ function answer(q){
       found=found.concat(extra);
     }
     found=found.slice(0,8);
-    say('<p>'+c.title+'، وكلهم من منيو باتو:</p>'+found.map(resRow).join(''),c.voice,'found');return;
+    say('<p>'+c.title+'، وكلهم من منيو باتو بجودتنا وشغلنا الجميل:</p>'+found.map(resRow).join(''),c.voice+': '+found.map(it=>it.name).join('، '),'found');return;
   }
   if(has('شكوى','شكاوي','مشكله','زعلان','غلط')){say('<p>حقك عليا، دوس على قسم <b>الشكاوى</b> فوق واكتب التفاصيل كاملة، وهنراجعها معاك قبل ما تتبعت للإدارة على إيميل باتو.</p>','دوس على قسم الشكاوى واكتب التفاصيل');return}
   if(has('اقتراح','اقترح تحسين','فكره')){say('<p>بنحب نسمعك، دوس على قسم <b>الاقتراحات</b> فوق واكتب فكرتك، وهنراجعها معاك قبل ما تتبعت للإدارة.</p>','دوس على قسم الاقتراحات واكتب فكرتك');return}
-  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'جودة باتو أساس شغلنا، والأكل بيتحضر طازة كل يوم');return}
+  if(has('جوده','براند','عن باتو','مين انت','حكايه','قصه','شغل','جميل','نضيف','طازه','مكونات')){say(brand,'جودة باتو أساس شغلنا. بطاطس طازة، وجبنة وصوصات من عندنا، وتحضير نضيف كل يوم، وطعم ثابت ما بيقلش');return}
   if(has('اسرار','سر','جديد كل شهر')){say('<p>أسرار باتو أصناف من اختراعنا إحنا، مش هتلاقيها عند حد، وفي أسرار جديدة كل شهر 🥔 جرّب تدوّر في قسم أسرار باتو في المنيو.</p>','أسرار باتو من اختراعنا، وفي جديد كل شهر');return}
-  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 175 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو مية أربعة وسبعين صنف في اتناشر قسم');return}
+  if(has('بلاد','دول','اقسام','منيو','اصناف')){say('<p>المنيو 175 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.</p>','المنيو مية خمسة وسبعين صنف في اتناشر قسم');return}
   if(has('سعر','اسعار','بكام','غالي','رخيص','عرض','عروض')){say('<p>أسعارنا معمولة تبقى حلوة على قد ما نقدر، وكل صنف سعره مكتوب تحته في المنيو. وجبة العيلة 300 جنيه، ودوّر على أي صنف وأقولك سعره على طول.</p>','كل صنف سعره مكتوب تحته، ووجبة العيلة تلتمية جنيه');return}
   if(has('توصيل','دليفري','يوصل','استلام','سفري','طاوله')){say('<p>تقدر تطلب سفري وتستلم من المحل، أو على الطاولة، أو توصيل لحد البيت وتكتب عنوانك في السلة. اختار اللي يناسبك وانت بتكمّل الطلب.</p>','تقدر تطلب سفري أو على الطاولة أو توصيل');return}
   if(has('تابع','انستجرام','فيسبوك','تيك توك','صفحات','حسابات')){say('<p>تابعنا على انستجرام وتيك توك <b dir="ltr">@bato.eg</b> وفيسبوك <b>باتو BATO</b>، هتلاقي الروابط تحت في صفحة المفضلة، وهناك الجديد والعروض وأسرار كل شهر.</p>','تابعنا على انستجرام وفيسبوك وتيك توك');return}
@@ -1531,15 +1546,9 @@ function answer(q){
   if(has('سلام','اهلا','هلا','صباح','مساء')){say('<p>أهلًا بيك في باتو 🥔 أنا باتو الذكي، قولّي نفسك في إيه: لحمة، فراخ، سمك، جبنة، خضار، حلو، مشروب، ولا جديد غير الكومبير؟</p>','أهلا بيك في باتو، نفسك في إيه؟','greeting');return}
   if(has('شكرا','تسلم','حلو اوي')){say('<p>العفو يا بطل 🥔 ده شغلنا وفرحتنا إن الأكل يعجبك، جرّب أسرار باتو المرة الجاية.</p>','العفو يا بطل');return}
   if(has('بطاطس','فوايد','صحي')){say('<p>البطاطس بتشبّع وبتدي طاقة، وفيها بوتاسيوم وفيتامين سي وألياف، وإحنا بنعملها بكل الطرق: مخبوزة ومقلية ومهروسة وشوربة وعيش وحتى حلويات، كل حاجة بطاطس 🥔</p>','البطاطس بتشبع وبتدي طاقة');return}
-  const syn={'دجاج':'فراخ','فرخه':'فراخ','تشيكن':'فراخ','لحمه':'لحم','عايز':'','عاوز':'','نفسي':'','سبايسي':'حار','هوت':'حار','تشيز':'جبنة','سمك':'تونة','سي فود':'جمبري','حلويات':'آيس كريم','مشروبات':'سموزي'};
-  let qq=nq;Object.keys(syn).forEach(k=>{qq=qq.split(norm(k)).join(norm(syn[k]))});
-  const stop=['حاجه','صنف','اكل','عندكم','فيه','ايه','من','ال','لي','لو','سمحت'];
-  const words=qq.split(/\s+/).map(w=>w.replace(/^بال/,'').replace(/^ال/,'')).filter(w=>w.length>1&&!stop.includes(w));
-  let found=INDEX.filter(it=>words.some(w=>norm(it.search).includes(w)));
-  found.sort((a,b)=>words.filter(w=>norm(b.search).includes(w)).length-words.filter(w=>norm(a.search).includes(w)).length);
-  found=found.slice(0,8);
-  if(!found.length){say('<p>مش لاقي حاجة بالاسم ده، جرّب لحمة أو فراخ أو سمك أو جبنة أو خضار أو حلو أو مشروب، أو دوس «جديد غير الكومبير».</p>','مش لاقي حاجة بالاسم ده','notfound');return}
-  say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل:</p>'+found.map(resRow).join(''),'لقيت لك '+found.length+' صنف','found')}
+  const found=fuzzyFind();
+  if(!found.length){say('<p>مش لاقي حاجة بالاسم ده، جرّب تكتب اسم الصنف أو لحمة أو فراخ أو سمك أو جبنة أو خضار أو حلو أو مشروب، أو دوس «جديد غير الكومبير».</p>','مش لاقي حاجة بالاسم ده، جرب اسم تاني','notfound');return}
+  say('<p>دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:</p>'+found.map(resRow).join(''),'لقيت لك: '+found.map(it=>it.name).join('، '),'found')}
 $$('.chips button').forEach(b=>b.addEventListener('click',()=>answer(b.dataset.q)));
 $('#askBtn').addEventListener('click',()=>answer($('#askInput').value));
 $('#askInput').addEventListener('focus',()=>playClip('listening'));$('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter')answer(e.target.value)});
