@@ -2,12 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="bato-build" content="20261228-v5">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#f3eadb">
-<link rel="manifest" href="manifest-cream.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest-cream.webmanifest?v=5">
+<link rel="icon" href="icon-192.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -288,7 +293,10 @@ window.__batoAssetsReady=run();
   var isInApp=/FBAN|FBAV|Instagram|TikTok|Line\/|MicroMessenger|; wv\)/i.test(ua);
   var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./bato-pwa-sw-v4.js').then(function(r){if(r.update)r.update();}).catch(function(){});
+    var __hadC=!!navigator.serviceWorker.controller,__rl=false;
+    function __reloadOnce(){if(__rl||!__hadC)return;try{if(sessionStorage.getItem('batoReloadV5'))return;sessionStorage.setItem('batoReloadV5','1');}catch(e){}__rl=true;location.reload();}
+    navigator.serviceWorker.addEventListener('controllerchange',__reloadOnce);
+    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=5',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
   }
   function showNote(html){note.innerHTML=html;note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'nearest'});}
   function showIphone(){iphoneBox.hidden=false;iphoneBox.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -297,10 +305,10 @@ window.__batoAssetsReady=run();
     window.__batoInstallPrompt=null;installBtn.disabled=false;
     setInstallLabel('اتثبت التطبيق ✅');
     showNote('<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b><br>هتلاقيه على الشاشة الرئيسية.'+
-      '<a class="install-open" href="./order.html?cream=4">اطلب من التطبيق · Order from the App</a>');
+      '<a class="install-open" href="./order.html?cream=5">اطلب من التطبيق · Order from the App</a>');
   });
   function manualSteps(){
-    var openApp='<a class="install-open" href="./order.html?cream=4">اطلب من التطبيق دلوقتي · Order Now</a>';
+    var openApp='<a class="install-open" href="./order.html?cream=5">اطلب من التطبيق دلوقتي · Order Now</a>';
     if(isIOS){showIphone();return;}
     if(isInApp){
       var chromeIntent='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -329,7 +337,7 @@ window.__batoAssetsReady=run();
     }catch(e){done('dismissed');}
   }
   installBtn.addEventListener('click',function(){
-    if(standalone){location.href='./order.html?cream=4';return;}
+    if(standalone){location.href='./order.html?cream=5';return;}
     if(isIOS){showIphone();return;}
     if(window.__batoInstallPrompt){runPrompt(window.__batoInstallPrompt);return;}
     if(isInApp||isSamsung){manualSteps();return;}
