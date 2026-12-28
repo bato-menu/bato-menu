@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261228-v8-splash-full-cream-image">
+<meta name="bato-build" content="20261228-v10-animated-fullscreen">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -20,7 +20,7 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 </style>
 
 <meta name="theme-color" content="#faecdf">
-<link rel="preload" as="audio" href="bato-adhan.mp3?v=2">
+<link rel="preload" as="audio" href="bato-adhan.mp3?v=3">
 <meta name="color-scheme" content="only light">
 <link rel="manifest" href="manifest-cream.webmanifest?v=5">
 <link rel="icon" href="icon-192.png?v=5">
@@ -208,8 +208,8 @@ img[data-asset].asset-loaded{animation:none!important}
    If the browser blocks autoplay, the first touch anywhere starts it. */
 (function(){
   if(window.__batoAdhanOpening)return;
-  var audio=new Audio('bato-adhan.mp3?v=2');
-  audio.preload='auto';audio.volume=0.55;audio.playsInline=true;audio.loop=false;
+  var audio=new Audio('bato-adhan.mp3?v=3');
+  audio.preload='auto';audio.volume=0.55;audio.muted=false;audio.playsInline=true;audio.setAttribute('playsinline','');audio.loop=false;try{audio.load();}catch(e){}
   var state={played:false,autoplay:'pending',stopped:false};
   window.__batoAdhanOpening=state;
   function disarm(){['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.removeEventListener(ev,firstTouch,true);});}
@@ -221,7 +221,7 @@ img[data-asset].asset-loaded{animation:none!important}
       else{state.played=true;state.autoplay=source;disarm();}
     }catch(e){state.autoplay='blocked';}
   }
-  function firstTouch(){play('first-touch');}
+  function firstTouch(){try{audio.load();}catch(e){} play('first-touch');}
   ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,firstTouch,{capture:true,passive:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)play('autoplay');});
   window.addEventListener('pageshow',function(){play('autoplay');});
@@ -288,7 +288,7 @@ body.bato-splash-on{overflow:hidden}
   }
   function fallback(e){
     if(e&&e.target&&e.target.closest&&e.target.closest('#mascotBtn')){ audio.pause(); disarm(); return; }
-    startAnim(); play('tap');
+    startAnim(); try{audio.currentTime=0;audio.muted=false;audio.volume=1;}catch(e){} play('tap');
   }
   ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
     document.addEventListener(ev,fallback,{capture:true,passive:true});
@@ -2045,7 +2045,7 @@ body:not(.dark){background:#f3eadb!important}
 /* Night: the WHOLE screen is solid dark — html canvas, body, main, every
    view and the empty-cart area. (The cream half came from html{background:
    cream!important} showing below short content.) */
-html:has(body.dark){background:#0b0603!important;color-scheme:dark!important}
+html:has(body.dark){background:#0b0603!important;color-scheme:only light!important}
 body.dark{background:#0b0603!important;color:#f7f0e1!important;min-height:100vh!important;min-height:100lvh!important;min-height:100dvh!important}
 body.dark main,body.dark .view,body.dark #view-cart,body.dark #cartEmpty,body.dark .empty,body.dark #cartBox{background:#0b0603!important}
 body.dark main{min-height:calc(100dvh - 64px)}
@@ -2110,6 +2110,17 @@ html:has(body.bato-splash-on),body.bato-splash-on{background-color:#faecdf!impor
 #splash{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100dvw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;background-color:#faecdf!important;background-image:none!important;display:grid!important;place-items:center!important;overflow:hidden!important;z-index:2147483647!important}
 #splash #splashBg{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important;margin:0!important;padding:0!important;z-index:0!important;pointer-events:none!important}
 #splash #splashPoster,#splash #splashImg{position:relative!important;z-index:1!important;grid-area:1/1!important;width:min(92vw,540px)!important;height:auto!important;max-width:92vw!important;max-height:100dvh!important;object-fit:contain!important;display:block!important;margin:0!important}
+</style>
+<style id="bato-v9-only-light">/* v9: Samsung forced-dark must not grey the splash. Page is ALWAYS only-light for the browser (night colours are explicit CSS), splash bg image fills viewport with fill (solid cream) and no filter. */
+html,body,#splash,#splashBg,#splashPoster,#splashImg{color-scheme:only light!important;forced-color-adjust:none!important;filter:none!important}
+html:has(body.dark){color-scheme:only light!important}
+#splashBg{width:100dvw!important;height:100dvh!important;min-width:100dvw!important;min-height:100dvh!important;object-fit:fill!important;opacity:1!important}
+</style>
+<style id="bato-v10-animated-fullscreen">/* v10: animated IMAGE (no video element, no play mark) fills the whole screen cover; cream one colour behind it. */
+#splash{background:#faecdf!important}
+#splash #splashPoster,#splash #splashImg{position:absolute!important;top:0!important;left:0!important;width:100dvw!important;height:100dvh!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;display:block!important}
+#splash #splashPoster{z-index:1!important}
+#splash #splashImg{z-index:2!important}
 </style>
 </body>
 </html>
