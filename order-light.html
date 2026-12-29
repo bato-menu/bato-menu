@@ -144,7 +144,7 @@ h2.home-h{font-size:20px;margin:20px 2px 10px}
 .extras{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.extras h4{margin:0 0 8px;font-size:15px}.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.extra{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px;font-size:13px;font-weight:700;cursor:pointer}.extra input{width:18px;height:18px;accent-color:#4b2d18}.extra span{flex:1}.extra b{color:var(--gold);white-space:nowrap}.extra:has(input:checked){border-color:var(--brown);background:#f0e2c8}
 .empty{text-align:center;padding:44px 16px;color:#8a6a42;font-size:16px}
 .cart-line{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px}
-.cart-line .info{flex:1}.cart-line b{font-size:15px}.cart-line small{display:block;color:#8a6a42}
+.cart-line .info{flex:1;cursor:pointer}.cart-line b{font-size:15px}.cart-line small{display:block;color:#8a6a42}.cart-line .cart-img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;cursor:pointer;background:#f3eadb}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;font-size:17px;font-weight:800}
 .line-total{font-weight:800;min-width:64px;text-align:left}
@@ -1558,27 +1558,65 @@ filter('');
 const _loadArr=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 /* Item extras: prices are proposals for Mohamed to approve/change. */
 const BATO_EXTRAS=[
-{id:'mozzarella',name:'موزاريلا زيادة',price:15,secs:[1,2,3,4,5,6,7,9,10]},
-{id:'cheese-sauce',name:'صوص جبنة',price:10,secs:[1,2,3,4,5,6,7,8,9,10]},
-{id:'bato-sauce',name:'صوص باتو',price:10,secs:[1,2,3,4,5,6,7,9,10]},
-{id:'chicken',name:'فراخ زيادة',price:25,secs:[1,2,4,5,6,7,8,9,10]},
-{id:'meat',name:'لحمة زيادة',price:30,secs:[1,2,4,5,6,7,8,9,10]},
-{id:'veg',name:'خضار زيادة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
-{id:'olives',name:'زيتون زيادة',price:10,secs:[1,2,4,5,6,7,9,10]},
-{id:'corn',name:'ذرة زيادة',price:10,secs:[1,2,4,6,7,9,10]},
-{id:'crispy',name:'بطاطس مقرمشة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
-{id:'egg',name:'بيض زيادة',price:10,secs:[3,5,6,7,9,10]},
-{id:'tuna',name:'تونة زيادة',price:25,secs:[1,4,6,7,10]},
-{id:'shrimp',name:'جمبري زيادة',price:35,secs:[1,7,8,10]},
-{id:'mint',name:'نعناع زيادة',price:5,secs:[11]},
-{id:'lemon',name:'ليمون زيادة',price:5,secs:[11]},
-{id:'honey',name:'عسل زيادة',price:10,secs:[11,12]},
-{id:'chocolate-sauce',name:'صوص شوكولاتة',price:10,secs:[12]},
-{id:'caramel-sauce',name:'صوص كراميل',price:10,secs:[12]},
-{id:'ice-scoop',name:'بولة آيس كريم زيادة',price:20,secs:[12]}];
+{id:'chicken',name:'فراخ زيادة',price:15},{id:'meat',name:'لحمة زيادة',price:20},
+{id:'sausage',name:'سجق زيادة',price:15},{id:'tuna',name:'تونة زيادة',price:15},
+{id:'shrimp',name:'جمبري زيادة',price:25},{id:'egg',name:'بيض زيادة',price:5},
+{id:'mushroom',name:'مشروم زيادة',price:10},{id:'mozzarella',name:'موزاريلا زيادة',price:10},
+{id:'cheddar',name:'شيدر زيادة',price:10},{id:'cheese-sauce',name:'صوص جبنة',price:5},
+{id:'bato-sauce',name:'صوص باتو',price:5},{id:'garlic-sauce',name:'ثومية زيادة',price:5},
+{id:'tomato-sauce',name:'صوص طماطم',price:5},{id:'veg',name:'خضار زيادة',price:5},
+{id:'olives',name:'زيتون زيادة',price:5},{id:'corn',name:'ذرة زيادة',price:5},
+{id:'crispy',name:'بطاطس مقرمشة',price:5},{id:'pickles',name:'مخلل زيادة',price:5},
+{id:'onion',name:'بصل مقرمش',price:5},{id:'mint',name:'نعناع زيادة',price:3},
+{id:'lemon',name:'ليمون زيادة',price:3},{id:'honey',name:'عسل زيادة',price:5},
+{id:'ice',name:'تلج زيادة',price:3},{id:'milk',name:'لبن زيادة',price:5},
+{id:'chocolate-sauce',name:'صوص شوكولاتة',price:5},{id:'caramel-sauce',name:'صوص كراميل',price:5},
+{id:'ice-scoop',name:'بولة آيس كريم زيادة',price:15}];
 const extraById=id=>BATO_EXTRAS.find(x=>x.id===id);
-const extrasFor=it=>BATO_EXTRAS.filter(x=>x.secs.includes(it.sec));
-const cleanExtras=(it,ids)=>[...new Set(Array.isArray(ids)?ids:[])].filter(id=>{const x=extraById(id);return x&&x.secs.includes(it.sec)});
+/* Every item gets its own extras from its ingredients. Kumpir/loaded/mashed are
+   build-your-own bases, so all available fillings can be added there. */
+function extrasFor(it){
+ const t=((it.name||'')+' '+(it.search||'')).toLowerCase(),sec=it.sec,out=[];
+ const has=(...ws)=>ws.some(w=>t.includes(w)),add=id=>{if(!out.includes(id))out.push(id)};
+ if(sec===11)return []; /* juices/drinks have no extras */
+ if(sec===12){
+  add('ice-scoop');
+  if(has('ليمون','مانجو')){add('mint');add('lemon')}
+  else if(has('كراميل')){add('caramel-sauce');add('chocolate-sauce')}
+  else if(has('شوكولاتة')){add('chocolate-sauce');add('caramel-sauce')}
+  else{add('chocolate-sauce');add('caramel-sauce')}
+  add('honey');return out.map(extraById);
+ }
+ const buildBase=[1,4,7].includes(sec);
+ if(buildBase||has('فراخ','شيش','ستربس','استربس','فاهيتا'))add('chicken');
+ if(buildBase||has('لحمة','كفتة','برجر'))add('meat');
+ if(buildBase||has('سجق','هوت دوج'))add('sausage');
+ if(buildBase||has('تونة'))add('tuna');
+ if(sec===1||has('جمبري'))add('shrimp');
+ if(has('بيض','عجة','تورتيا'))add('egg');
+ if(buildBase||has('مشروم'))add('mushroom');
+ if(has('موزاريلا','جبنة','شيدر')||buildBase)add('mozzarella');
+ if(has('شيدر','ميكس جبن'))add('cheddar');
+ if(has('صوص جبنة')||[4,7,9,10].includes(sec))add('cheese-sauce');
+ if(has('صوص سري','صوص باتو')||sec===6)add('bato-sauce');
+ if(has('ثومية','ثوم','توم'))add('garlic-sauce');
+ if(has('طماطم'))add('tomato-sauce');
+ if(has('خضار','فلفل','بسلة','جزر','مشروم')||sec===1)add('veg');
+ if(has('زيتون')||sec===1)add('olives');
+ if(has('ذرة')||sec===1)add('corn');
+ if([1,7,9,10].includes(sec))add('crispy');
+ if(has('مخلل'))add('pickles');
+ if(has('بصل'))add('onion');
+ if(out.length<3){ /* suitable fallback so no item is left without extras */
+  const fb={2:['garlic-sauce','cheese-sauce','veg'],3:['garlic-sauce','tomato-sauce','veg'],
+   5:['veg','garlic-sauce','tomato-sauce'],6:['pickles','garlic-sauce','veg'],
+   8:['mozzarella','crispy','veg'],9:['mozzarella','crispy','cheese-sauce'],
+   10:['mozzarella','crispy','cheese-sauce']}[sec]||['veg','garlic-sauce','mozzarella'];
+  fb.forEach(add);
+ }
+ return out.slice(0,buildBase?12:8).map(extraById);
+}
+const cleanExtras=(it,ids)=>{const ok=new Set(extrasFor(it).map(x=>x.id));return[...new Set(Array.isArray(ids)?ids:[])].filter(id=>ok.has(id))};
 const extrasTotal=ids=>(ids||[]).reduce((a,id)=>a+(extraById(id)?.price||0),0);
 const extrasNames=ids=>(ids||[]).map(id=>extraById(id)?.name).filter(Boolean);
 let favs=new Set(_loadArr('batoFavs').filter(id=>INDEX.some(x=>x.id===id)));
@@ -1596,7 +1634,7 @@ function addToCart(id,size,num,extras){const it=INDEX.find(x=>x.id===id);if(!it)
   const key=extras.slice().sort().join(',');
   const line=cart.find(l=>l.id===id&&l.size===size&&(l.extras||[]).slice().sort().join(',')===key);
   if(line)line.qty++;else cart.push({id,size,baseNum:pr[1],extras,num,qty:1,name:it.name});
-  saveC();paintBadge()}
+  saveC();paintBadge();renderCart()}
 document.addEventListener('click',e=>{
   const price=e.target.closest('.price');
   if(price){const card=price.closest('.card');
@@ -1617,9 +1655,15 @@ function renderCart(){const box=$('#cartLines');box.innerHTML='';
   $('#cartEmpty').style.display=cart.length?'none':'block';
   $('#cartBox').style.display=cart.length?'block':'none';
   let grand=0;
+  if(cart.length&&window.__batoLoadAssets)window.__batoLoadAssets();
   cart.forEach((l,i)=>{grand+=l.num*l.qty;
-    const d=document.createElement('div');d.className='cart-line';
-    d.innerHTML='<div class="info"><b></b><small></small></div><div class="qty"><button data-d="-1">−</button><b>'+l.qty+'</b><button data-d="1">+</button></div><div class="line-total">'+(l.num*l.qty)+' ج.م</div>';
+    const d=document.createElement('div');d.className='cart-line';d.dataset.id=l.id;
+    d.innerHTML='<img class="cart-img cart-open" alt=""><div class="info cart-open"><b></b><small></small></div><div class="qty"><button data-d="-1">−</button><b>'+l.qty+'</b><button data-d="1">+</button></div><div class="line-total">'+(l.num*l.qty)+' ج.م</div>';
+    const cimg=d.querySelector('.cart-img'),src=document.querySelector('#item-'+l.id+' img');
+    cimg.alt=l.name;
+    if(src){cimg.src=src.src;const da=src.getAttribute('data-asset');if(da)cimg.setAttribute('data-asset',da);
+      cimg.classList.toggle('asset-wait',src.classList.contains('asset-wait'));
+      cimg.classList.toggle('asset-loaded',src.classList.contains('asset-loaded'))}
     d.querySelector('.info b').textContent=l.name;
     const ex=extrasNames(l.extras);d.querySelector('.info small').textContent=(l.size?l.size+' · ':'')+l.num+' ج.م'+(ex.length?' · + '+ex.join(' + '):'');
     d.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',()=>{
@@ -1712,12 +1756,16 @@ $('#sendWa').addEventListener('click',()=>{
     box.addEventListener('change',()=>window.batoUpdateModalTotal(clone));window.batoUpdateModalTotal(clone)}
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.id==='itemModalClose')close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  document.addEventListener('click',e=>{
-    if(e.target.closest('button,a,input,textarea,select,#itemModal'))return;
-    const card=e.target.closest('.card');if(!card||!card.dataset.id)return;
+  function openDetail(card){if(!card||!card.dataset.id)return;
     const clone=card.cloneNode(true);clone.removeAttribute('id');clone.style.display='';buildExtras(clone);
     document.getElementById('itemModalBody').innerHTML='';document.getElementById('itemModalBody').appendChild(clone);
-    ov.style.display='flex';paintFavs();
+    ov.style.display='flex';paintFavs()}
+  window.batoOpenItem=id=>openDetail(document.getElementById('item-'+id));
+  document.addEventListener('click',e=>{
+    if(e.target.closest('button,a,input,textarea,select,#itemModal'))return;
+    const cartLine=e.target.closest('.cart-line');
+    if(cartLine&&e.target.closest('.cart-open')){window.batoOpenItem(+cartLine.dataset.id);return}
+    const card=e.target.closest('.card');openDetail(card);
   });
   const hm=location.hash.match(/^#item-(\d+)$/);
   if(hm&&INDEX.some(x=>x.id===+hm[1]))setTimeout(()=>goItem(+hm[1]),600);
@@ -1898,7 +1946,8 @@ $$('.chips button').forEach(b=>b.addEventListener('click',()=>{unlockVoice();ans
 $('#askBtn').addEventListener('click',()=>{unlockVoice();answer($('#askInput').value)});
 $('#askInput').addEventListener('focus',()=>playClip('listening'));$('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter'){unlockVoice();answer(e.target.value)}});
 $('#chatLog').addEventListener('click',e=>{const b=e.target.closest('[data-add]');
-  if(b){addToCart(+b.dataset.add,b.dataset.size,+b.dataset.num);b.textContent='اتضاف ✓';playClip('added')}});
+  if(b){addToCart(+b.dataset.add,b.dataset.size,+b.dataset.num);b.textContent='اتضاف ✓ شوف السلة';playClip('added');
+    renderCart();panel.classList.remove('on');show('cart');renderCart()}});
 /* complaints + suggestions: validate, review, confirm, optimistic send in background */
 (function(){try{const pc=document.createElement('link');pc.rel='preconnect';pc.href='https://formsubmit.co';document.head.appendChild(pc)}catch(e){}})();
 const MAIL_Q='batoMailQueueV1';
