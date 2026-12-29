@@ -3,9 +3,9 @@ try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}
 // cache names purge every old BATO shell/assets cache on the phone; HTML,
 // manifest and the worker itself are always network no-store; the new worker
 // skips waiting, claims clients and tells pages to reload exactly once.
-const CACHE = 'bato-pwa-v10-20261229';
+const CACHE = 'bato-pwa-v11-20261229';
 const ASSETS = 'bato-assets-v2';
-const SHELL = ['./index.html?v=7', './order.html?cream=23', './manifest-bato.webmanifest?v=9', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png'];
+const SHELL = ['./index.html?v=7', './order.html?cream=24', './manifest-bato.webmanifest?v=10', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
     .then(cache => Promise.allSettled(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (res.ok) return cache.put(url, res); }))))
