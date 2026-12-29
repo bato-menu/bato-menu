@@ -20,6 +20,22 @@ button.light,a.light{background:#f3eadb;color:#4b2d18;border:1.5px solid #e3d3b8
 .empty{text-align:center;padding:34px 12px;color:#7a5c3e}.note{font-size:13px;line-height:1.8;color:#7a5c3e}.danger{background:#8c2f1b!important}
 #lock{position:fixed;inset:0;background:#faecdf;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}#lock .card{max-width:380px;width:100%;text-align:center}#lock input{text-align:center;font-size:22px;letter-spacing:6px;margin:8px 0}main[hidden]{display:none}
 @media(max-width:520px){h1{font-size:24px}.statuses button{flex:1 1 42%}}
+
+#printArea{display:none}
+@media print{
+  @page{size:80mm auto;margin:4mm}
+  body{background:#fff;color:#000}
+  #lock,main{display:none!important}
+  #printArea{display:block;width:72mm;margin:auto;font:13px/1.55 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#000}
+  #printArea h1{text-align:center;font-size:22px;margin:0}
+  #printArea .center{text-align:center}
+  #printArea hr{border:0;border-top:1px dashed #000;margin:8px 0}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea td{vertical-align:top;padding:3px 0}
+  #printArea td:last-child{text-align:left;white-space:nowrap}
+  #printArea .extra{padding-inline-start:14px;font-size:12px}
+  #printArea .grand{font-size:18px;font-weight:900}
+}
 </style>
 </head>
 <body>
@@ -39,6 +55,7 @@ button.light,a.light{background:#f3eadb;color:#4b2d18;border:1.5px solid #e3d3b8
 <section id="orders"></section>
 <p class="note">الطلبات بتتحفظ على الجهاز ده بس. مفيش حساب ولا دفع، ومفيش مزامنة تلقائية بين الأجهزة: رابط الواتساب بينقل الطلب للمحل، ورابط الحالة بينقل التحديث للزبون.</p>
 </main>
+<section id="printArea" aria-hidden="true"></section>
 <script>
 'use strict';
 const KEY='batoAdminOrdersV1', CUST='batoOrdersV1';
@@ -62,7 +79,7 @@ function importText(t){
   if(!m)throw new Error('bad');
   return upsert(dec(m[1]));
 }
-function statusLink(o){return new URL('order.html?cream=28#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function statusLink(o){return new URL('order.html?cream=29#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='20'+d.slice(1);return d}
 function setStatus(code,st){
   const all=read(KEY),o=all.find(x=>x.code===code);if(!o)return;
@@ -87,12 +104,30 @@ function render(){
       +'<p class="muted">'+meta+'</p><ul class="items">'+items+'</ul><div class="total">المجموع: '+esc(o.total)+' ج.م</div>'
       +'<div class="statuses">'+Object.entries(STATUS).map(([k,v])=>'<button type="button" data-code="'+esc(o.code)+'" data-st="'+k+'" class="'+(o.status===k?'on':'light')+'">'+v+'</button>').join('')+'</div>'
       +'<div class="actions">'+(wa?'<a class="btn" target="_blank" rel="noopener" href="'+wa+'">ابعت الحالة واتساب</a>':'')
+      +'<button type="button" data-print="'+esc(o.code)+'">اطبع الفاتورة 🧾</button>'
       +'<button type="button" class="light" data-copy="'+esc(link)+'">انسخ رابط الحالة</button>'
       +'<button type="button" class="danger" data-del="'+esc(o.code)+'">امسح</button></div></article>';
   }).join(''):'<div class="card empty">مفيش طلبات هنا لسه 🥔</div>';
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>setStatus(b.dataset.code,b.dataset.st));
+  document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printInvoice(b.dataset.print));
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='اتنسخ ✅'}catch(e){prompt('انسخ رابط الحالة',b.dataset.copy)}});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('تمسح الطلب ده من الجهاز؟')){write(KEY,read(KEY).filter(o=>o.code!==b.dataset.del));render()}});
+}
+
+function printInvoice(code){
+  const o=read(KEY).find(x=>x.code===code);if(!o)return;
+  const rows=o.items.map((i,n)=>{
+    const extras=i.extras||[],base=(+i.baseNum||(+i.num||0)-extras.reduce((a,x)=>a+(+x.price||0),0));
+    return '<tr><td><b>'+(n+1)+') '+esc(i.qty)+' × '+esc(i.name)+(i.size?' ('+esc(i.size)+')':'')+'</b><br>سعر الصنف: '+esc(base)+' ج.م'
+      +extras.map(x=>'<div class="extra">+ '+esc(x.name)+': '+esc(x.price)+' ج.م</div>').join('')
+      +'</td><td><b>'+esc((+i.num||0)*(+i.qty||0))+' ج.م</b></td></tr>';
+  }).join('');
+  const meta=[['نوع الطلب',o.type],['رقم الطاولة',o.table],['العنوان',o.address],['الاسم',o.name],['الموبايل',o.phone],['ملحوظة',o.note]]
+    .filter(x=>x[1]).map(x=>'<div>'+esc(x[0])+': '+esc(x[1])+'</div>').join('');
+  $('#printArea').innerHTML='<h1>باتو BATO 🥔</h1><div class="center"><b>فاتورة طلب</b></div><hr>'
+    +'<div>رقم الفاتورة: <b>'+esc(o.code)+'</b></div><div>التاريخ: '+esc(new Date(o.ts).toLocaleString('ar-EG'))+'</div><div>الحالة: '+esc(STATUS[o.status]||o.status)+'</div>'+meta
+    +'<hr><table>'+rows+'</table><hr><div class="grand">الإجمالي المستحق: '+esc(o.total)+' ج.م</div><hr><div class="center">شكرًا لطلبك من باتو BATO 🥔</div>';
+  setTimeout(()=>window.print(),50);
 }
 $('#importBtn').onclick=()=>{try{const o=importText($('#importText').value);$('#msg').textContent='وصل طلب '+o.code+' ✅';$('#importText').value='';render()}catch(e){$('#msg').textContent='الرابط مش مظبوط، الصق رابط الطلب كامل.'}};
 try{
