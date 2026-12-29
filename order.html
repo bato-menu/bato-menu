@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261229-v27-item-extras">
+<meta name="bato-build" content="20261229-v29-order-whatsapp-number">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -23,7 +23,7 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 
 <meta name="theme-color" content="#faecdf">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=15">
+<link rel="manifest" href="manifest-bato.webmanifest?v=16">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1641,7 +1641,7 @@ function batoOrders(){try{const v=JSON.parse(localStorage.getItem('batoOrdersV1'
 function batoSaveOrders(v){try{localStorage.setItem('batoOrdersV1',JSON.stringify(v.slice(0,30)))}catch(e){}}
 function batoEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function batoCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
-function batoStatusLink(o){return new URL('order.html?cream=29#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function batoStatusLink(o){return new URL('order.html?cream=30#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function renderOrderStatus(){
   const box=$('#orderStatus');if(!box)return;
   const orders=batoOrders().slice(0,3);
@@ -1698,7 +1698,7 @@ $('#sendWa').addEventListener('click',()=>{
   lines.push(sep,'شكرًا لطلبك من باتو BATO 🥔');
   lines.push('للمحل — افتح الفاتورة في الإدارة واطبعها: '+new URL('admin.html#order='+batoEnc(order),location.href).href);
   lines.push('حالة طلبك: '+batoStatusLink(order));
-  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank')});
+  window.open('https://wa.me/966576418685?text='+encodeURIComponent(lines.join('\n')),'_blank')});
 
 /* item detail: clicking a card (not its buttons) opens it */
 (function(){
