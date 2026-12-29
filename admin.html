@@ -18,13 +18,15 @@ button.light,a.light{background:#f3eadb;color:#4b2d18;border:1.5px solid #e3d3b8
 .code{font-size:20px;font-weight:900;letter-spacing:.3px}.muted{color:#7a5c3e}.items{margin:10px 0;padding-inline-start:20px;line-height:1.9}
 .total{font-size:19px;font-weight:900}.statuses{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .empty{text-align:center;padding:34px 12px;color:#7a5c3e}.note{font-size:13px;line-height:1.8;color:#7a5c3e}.danger{background:#8c2f1b!important}
+#lock{position:fixed;inset:0;background:#faecdf;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}#lock .card{max-width:380px;width:100%;text-align:center}#lock input{text-align:center;font-size:22px;letter-spacing:6px;margin:8px 0}main[hidden]{display:none}
 @media(max-width:520px){h1{font-size:24px}.statuses button{flex:1 1 42%}}
 </style>
 </head>
 <body>
-<main>
+<div id="lock"><section class="card"><h1>إدارة باتو 🥔</h1><p class="sub" id="lockText"></p><input id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"><input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="كرر الرقم" hidden><button id="pinBtn" type="button" style="width:100%"></button><p id="pinMsg" class="note" role="status"></p></section></div>
+<main id="app" hidden>
 <h1>إدارة طلبات باتو 🥔</h1>
-<p class="sub">افتح رابط الطلب اللي يوصلك في واتساب، والطلب هيظهر هنا. غيّر الحالة، وبعدين ابعت للزبون رابط الحالة.</p>
+<div class="row"><p class="sub grow">افتح رابط الطلب اللي يوصلك في واتساب، والطلب هيظهر هنا. غيّر الحالة، وبعدين ابعت للزبون رابط الحالة.</p><button id="lockBtn" type="button" class="light">اقفل 🔒</button><button id="changePinBtn" type="button" class="light">غيّر الرقم</button></div>
 
 <section class="card">
 <b>إضافة طلب من رابط</b>
@@ -96,8 +98,34 @@ $('#importBtn').onclick=()=>{try{const o=importText($('#importText').value);$('#
 try{
   if(location.hash.startsWith('#order=')){const o=importText(location.href);$('#msg').textContent='وصل طلب '+o.code+' ✅';history.replaceState(null,'',location.pathname+location.search)}
 }catch(e){$('#msg').textContent='رابط الطلب مش مظبوط.'}
-window.addEventListener('storage',e=>{if(e.key===KEY)render()});
-render();
+
+const PINKEY='batoAdminPinV1';
+async function pinHash(pin,salt){const data=new TextEncoder().encode(salt+':'+pin);const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function pinRec(){try{return JSON.parse(localStorage.getItem(PINKEY)||'null')}catch(e){return null}}
+let changing=false;
+function showLock(){
+  const rec=pinRec(),setup=!rec||changing;
+  $('#app').hidden=true;$('#lock').style.display='flex';
+  $('#lockText').textContent=changing?'اكتب رقم سري جديد من 4 لـ 8 أرقام':setup?'أول مرة: اختار رقم سري من 4 لـ 8 أرقام للإدارة':'اكتب الرقم السري';
+  $('#pin2').hidden=!setup;$('#pinBtn').textContent=setup?'احفظ وافتح':'افتح';
+  $('#pin1').value='';$('#pin2').value='';$('#pinMsg').textContent='';setTimeout(()=>$('#pin1').focus(),50);
+}
+function unlock(){sessionStorage.setItem('batoAdminUnlocked','1');changing=false;$('#lock').style.display='none';$('#app').hidden=false;render()}
+$('#pinBtn').onclick=async()=>{
+  const pin=$('#pin1').value.trim(),rec=pinRec(),setup=!rec||changing;
+  if(!/^\d{4,8}$/.test(pin)){$('#pinMsg').textContent='الرقم لازم يكون من 4 لـ 8 أرقام.';return}
+  if(setup){
+    if(pin!==$('#pin2').value.trim()){$('#pinMsg').textContent='الرقمين مش زي بعض.';return}
+    const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(PINKEY,JSON.stringify({salt,hash:await pinHash(pin,salt)}));unlock();
+  }else if(await pinHash(pin,rec.salt)===rec.hash){unlock()}
+  else{$('#pinMsg').textContent='الرقم غلط.';$('#pin1').value=''}
+};
+[$('#pin1'),$('#pin2')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinBtn').click()}));
+$('#lockBtn').onclick=()=>{sessionStorage.removeItem('batoAdminUnlocked');showLock()};
+$('#changePinBtn').onclick=()=>{changing=true;showLock()};
+window.addEventListener('storage',e=>{if(e.key===KEY&&!$('#app').hidden)render()});
+if(pinRec()&&sessionStorage.getItem('batoAdminUnlocked')==='1')unlock();else showLock();
 </script>
 </body>
 </html>
