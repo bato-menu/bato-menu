@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261229-v25-full-code-audit">
+<meta name="bato-build" content="20261229-v26-admin-order-status">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -23,7 +23,7 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 
 <meta name="theme-color" content="#faecdf">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=12">
+<link rel="manifest" href="manifest-bato.webmanifest?v=13">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1449,10 +1449,13 @@ body.dark #panel .p-logo-night{display:block!important}
 <input class="field" id="tableNo" placeholder="رقم الطاولة" style="display:none">
 <input class="field" id="address" placeholder="عنوان التوصيل" style="display:none">
 <input class="field" id="custName" placeholder="اسمك (اختياري)">
+<input class="field" id="custPhone" placeholder="رقم موبايلك لمتابعة الطلب (اختياري)" inputmode="tel" autocomplete="tel">
 <input class="field" id="note" placeholder="ملحوظة للمطبخ (اختياري)">
 <button type="button" class="wa" id="sendWa">ابعت الطلب واتساب</button>
 <button type="button" class="clear" id="clearCart">فضّي السلة</button>
 </div>
+<style>#orderStatus{margin-top:18px}.order-card{background:var(--card);border:1.5px solid var(--gold);border-radius:18px;padding:16px;margin:10px 0}.order-steps{display:flex;gap:6px;margin-top:12px}.order-steps span{flex:1;text-align:center;font-size:12px;font-weight:800;padding:8px 2px;border-radius:999px;background:#f3eadb;color:#7a5c3e}.order-steps span.on{background:#4b2d18;color:#fffdf6}body.dark .order-steps span{background:#1d130b;color:#cbb894}body.dark .order-steps span.on{background:#b08a4f;color:#fff}</style>
+<div id="orderStatus" aria-live="polite"></div>
 </section>
 </main>
 
@@ -1603,19 +1606,62 @@ function syncType(){const t=document.querySelector('input[name=otype]:checked').
   $('#address').style.display=t==='توصيل'?'block':'none'}
 $$('input[name=otype]').forEach(r=>r.addEventListener('change',syncType));syncType();
 $('#clearCart').addEventListener('click',()=>{cart=[];saveC();paintBadge();renderCart()});
+/* order code + status: WhatsApp carries the order to admin.html; admin sends
+   a status link back. No account/backend, so no automatic cross-device sync. */
+const BATO_STATUS={received:'تم الاستلام',preparing:'بيتحضّر',out:'خرج / جاهز',done:'وصل / تم',cancelled:'اتلغى'};
+function batoOrders(){try{const v=JSON.parse(localStorage.getItem('batoOrdersV1')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function batoSaveOrders(v){try{localStorage.setItem('batoOrdersV1',JSON.stringify(v.slice(0,30)))}catch(e){}}
+function batoEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function batoCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function batoStatusLink(o){return new URL('order.html?cream=27#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function renderOrderStatus(){
+  const box=$('#orderStatus');if(!box)return;
+  const orders=batoOrders().slice(0,3);
+  if(!orders.length){box.innerHTML='';return}
+  box.innerHTML='<h2>حالة طلبك 🥔</h2>'+orders.map(o=>{
+    const steps=o.status==='cancelled'?['cancelled']:['received','preparing','out','done'];
+    const labels={received:'تم الاستلام',preparing:'بيتحضّر',out:o.type==='توصيل'?'خرج للتوصيل':'جاهز',done:o.type==='توصيل'?'وصل':'تم',cancelled:'اتلغى'};
+    const at=steps.indexOf(o.status);
+    return '<div class="order-card"><b>'+o.code+'</b> · '+(BATO_STATUS[o.status]||o.status)+'<div class="order-steps">'
+      +steps.map((k,i)=>'<span class="'+(i<=at?'on':'')+'">'+labels[k]+'</span>').join('')+'</div>'
+      +'<small>المجموع: '+o.total+' ج.م · '+new Date(o.ts).toLocaleString('ar-EG')+'</small></div>';
+  }).join('');
+}
+(function(){
+  const m=location.hash.match(/^#status=([^:]+):([a-z]+)$/);
+  if(m&&BATO_STATUS[m[2]]){
+    const code=decodeURIComponent(m[1]),orders=batoOrders();
+    let o=orders.find(x=>x.code===code);
+    if(o){o.status=m[2];o.updatedAt=Date.now()}
+    else orders.unshift({code:code,status:m[2],ts:Date.now(),total:0,type:'',items:[]});
+    batoSaveOrders(orders);
+    history.replaceState(null,'',location.pathname+location.search);
+    setTimeout(()=>{show('cart');renderOrderStatus()},700);
+  }
+  window.addEventListener('storage',e=>{if(e.key==='batoOrdersV1')renderOrderStatus()});
+  renderOrderStatus();
+})();
 $('#sendWa').addEventListener('click',()=>{
   const t=document.querySelector('input[name=otype]:checked').value;
-  let lines=['طلب باتو BATO 🥔','النوع: '+t];
   if(!cart.length)return;
   if(t==='على الطاولة'&&!$('#tableNo').value.trim()){$('#tableNo').focus();return}
   if(t==='توصيل'&&!$('#address').value.trim()){$('#address').focus();return}
-  if(t==='على الطاولة'&&$('#tableNo').value)lines.push('طاولة: '+$('#tableNo').value);
-  if(t==='توصيل'&&$('#address').value)lines.push('العنوان: '+$('#address').value);
-  if($('#custName').value)lines.push('الاسم: '+$('#custName').value);
-  let grand=0;cart.forEach(l=>{grand+=l.num*l.qty;
-    lines.push(l.qty+' × '+l.name+(l.size?' ('+l.size+')':'')+' = '+(l.num*l.qty)+' ج.م')});
+  let grand=0;const items=cart.map(l=>{grand+=l.num*l.qty;return{name:l.name,size:l.size||'',qty:l.qty,num:l.num}});
+  const order={code:batoCode(),ts:Date.now(),status:'received',type:t,
+    table:$('#tableNo').value.trim(),address:$('#address').value.trim(),
+    name:$('#custName').value.trim(),phone:$('#custPhone').value.trim(),
+    note:$('#note').value.trim(),total:grand,items:items};
+  const orders=batoOrders();orders.unshift(order);batoSaveOrders(orders);renderOrderStatus();
+  let lines=['طلب باتو BATO 🥔','رقم الطلب: '+order.code,'النوع: '+t];
+  if(order.table)lines.push('طاولة: '+order.table);
+  if(order.address)lines.push('العنوان: '+order.address);
+  if(order.name)lines.push('الاسم: '+order.name);
+  if(order.phone)lines.push('الموبايل: '+order.phone);
+  items.forEach(l=>lines.push(l.qty+' × '+l.name+(l.size?' ('+l.size+')':'')+' = '+(l.num*l.qty)+' ج.م'));
   lines.push('المجموع: '+grand+' ج.م');
-  if($('#note').value)lines.push('ملحوظة: '+$('#note').value);
+  if(order.note)lines.push('ملحوظة: '+order.note);
+  lines.push('للمحل — افتح الطلب في الإدارة: '+new URL('admin.html#order='+batoEnc(order),location.href).href);
+  lines.push('حالة طلبك: '+batoStatusLink(order));
   window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank')});
 
 /* item detail: clicking a card (not its buttons) opens it */
