@@ -9,10 +9,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#f3eadb">
-<link rel="manifest" href="manifest-cream.webmanifest?v=8">
-<link rel="icon" href="icon-192.png?v=7">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<meta name="theme-color" content="#faecdf">
+<link rel="manifest" href="manifest-bato.webmanifest?v=9">
+<link rel="icon" href="icon-192-v8.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,9 +22,9 @@ window.__batoInstallPrompt=null;window.__batoPromptWaiters=[];
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__batoInstallPrompt=e;var w=window.__batoPromptWaiters.splice(0);w.forEach(function(fn){try{fn(e);}catch(_){}});});
 </script>
 <title>منيو باتو BATO</title>
-<meta name="description" content="منيو باتو الكامل — كل حاجة بطاطس. BATO full menu — Everything potato.">
+<meta name="description" content="منيو باتو الكامل. BATO full menu.">
 <meta property="og:title" content="منيو باتو BATO">
-<meta property="og:description" content="كل حاجة بطاطس · Everything potato — 174 صنف">
+<meta property="og:description" content="174 صنف · 12 قسم">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -177,7 +177,7 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 </section>
 <div class="hero-logo logo-bg" role="img" aria-label="باتو BATO"></div>
 <h1 dir="ltr">MENU</h1><p class="menu-ar">المنيو</p>
-<div class="slogan">كل حاجة بطاطس<small dir="ltr">Everything Potato</small></div>
+
 <p class="hero-count">174 صنف · 12 قسم</p>
 </header>
 
@@ -296,7 +296,7 @@ window.__batoAssetsReady=run();
     var __hadC=!!navigator.serviceWorker.controller,__rl=false;
     function __reloadOnce(){if(__rl||!__hadC)return;try{if(sessionStorage.getItem('batoReloadV5'))return;sessionStorage.setItem('batoReloadV5','1');}catch(e){}__rl=true;location.reload();}
     navigator.serviceWorker.addEventListener('controllerchange',__reloadOnce);
-    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=5',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
+    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=9',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
   }
   function showNote(html){note.innerHTML=html;note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'nearest'});}
   function showIphone(){iphoneBox.hidden=false;iphoneBox.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -305,10 +305,10 @@ window.__batoAssetsReady=run();
     window.__batoInstallPrompt=null;installBtn.disabled=false;
     setInstallLabel('اتثبت التطبيق ✅');
     showNote('<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b><br>هتلاقيه على الشاشة الرئيسية.'+
-      '<a class="install-open" href="./order.html?cream=5">اطلب من التطبيق · Order from the App</a>');
+      '<a class="install-open" href="./order.html?cream=23">اطلب من التطبيق · Order from the App</a>');
   });
   function manualSteps(){
-    var openApp='<a class="install-open" href="./order.html?cream=5">اطلب من التطبيق دلوقتي · Order Now</a>';
+    var openApp='<a class="install-open" href="./order.html?cream=23">اطلب من التطبيق دلوقتي · Order Now</a>';
     if(isIOS){showIphone();return;}
     if(isInApp){
       var chromeIntent='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -337,7 +337,7 @@ window.__batoAssetsReady=run();
     }catch(e){done('dismissed');}
   }
   installBtn.addEventListener('click',function(){
-    if(standalone){location.href='./order.html?cream=5';return;}
+    if(standalone){location.href='./order.html?cream=23';return;}
     if(isIOS){showIphone();return;}
     if(window.__batoInstallPrompt){runPrompt(window.__batoInstallPrompt);return;}
     if(isInApp||isSamsung){manualSteps();return;}
