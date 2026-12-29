@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261229-v26-admin-order-status">
+<meta name="bato-build" content="20261229-v27-item-extras">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -23,7 +23,7 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 
 <meta name="theme-color" content="#faecdf">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=13">
+<link rel="manifest" href="manifest-bato.webmanifest?v=14">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -133,6 +133,7 @@ h2.home-h{font-size:20px;margin:20px 2px 10px}
 .price b{font-size:11px;color:#8a6a42}.price span{font-size:16px;font-weight:800}
 .price.sel{border-color:var(--brown);background:#f0e2c8}
 .add{margin-top:8px;border:0;border-radius:11px;background:var(--brown);color:#fff7e8;padding:10px;font-size:14px;font-weight:700;width:100%}
+.extras{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.extras h4{margin:0 0 8px;font-size:15px}.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.extra{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px;font-size:13px;font-weight:700;cursor:pointer}.extra input{width:18px;height:18px;accent-color:#4b2d18}.extra span{flex:1}.extra b{color:var(--gold);white-space:nowrap}.extra:has(input:checked){border-color:var(--brown);background:#f0e2c8}
 .empty{text-align:center;padding:44px 16px;color:#8a6a42;font-size:16px}
 .cart-line{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px}
 .cart-line .info{flex:1}.cart-line b{font-size:15px}.cart-line small{display:block;color:#8a6a42}
@@ -1558,8 +1559,33 @@ setInterval(()=>{const v=$('#search').value.trim();if(v!==_lastQ)filter(v)},300)
 filter('');
 /* favorites + cart state */
 const _loadArr=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+/* Item extras: prices are proposals for Mohamed to approve/change. */
+const BATO_EXTRAS=[
+{id:'mozzarella',name:'موزاريلا زيادة',price:15,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'cheese-sauce',name:'صوص جبنة',price:10,secs:[1,2,3,4,5,6,7,8,9,10]},
+{id:'bato-sauce',name:'صوص باتو',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'chicken',name:'فراخ زيادة',price:25,secs:[1,2,4,5,6,7,8,9,10]},
+{id:'meat',name:'لحمة زيادة',price:30,secs:[1,2,4,5,6,7,8,9,10]},
+{id:'veg',name:'خضار زيادة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'olives',name:'زيتون زيادة',price:10,secs:[1,2,4,5,6,7,9,10]},
+{id:'corn',name:'ذرة زيادة',price:10,secs:[1,2,4,6,7,9,10]},
+{id:'crispy',name:'بطاطس مقرمشة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'egg',name:'بيض زيادة',price:10,secs:[3,5,6,7,9,10]},
+{id:'tuna',name:'تونة زيادة',price:25,secs:[1,4,6,7,10]},
+{id:'shrimp',name:'جمبري زيادة',price:35,secs:[1,7,8,10]},
+{id:'mint',name:'نعناع زيادة',price:5,secs:[11]},
+{id:'lemon',name:'ليمون زيادة',price:5,secs:[11]},
+{id:'honey',name:'عسل زيادة',price:10,secs:[11,12]},
+{id:'chocolate-sauce',name:'صوص شوكولاتة',price:10,secs:[12]},
+{id:'caramel-sauce',name:'صوص كراميل',price:10,secs:[12]},
+{id:'ice-scoop',name:'بولة آيس كريم زيادة',price:20,secs:[12]}];
+const extraById=id=>BATO_EXTRAS.find(x=>x.id===id);
+const extrasFor=it=>BATO_EXTRAS.filter(x=>x.secs.includes(it.sec));
+const cleanExtras=(it,ids)=>[...new Set(Array.isArray(ids)?ids:[])].filter(id=>{const x=extraById(id);return x&&x.secs.includes(it.sec)});
+const extrasTotal=ids=>(ids||[]).reduce((a,id)=>a+(extraById(id)?.price||0),0);
+const extrasNames=ids=>(ids||[]).map(id=>extraById(id)?.name).filter(Boolean);
 let favs=new Set(_loadArr('batoFavs').filter(id=>INDEX.some(x=>x.id===id)));
-let cart=_loadArr('batoCart').map(l=>{const it=INDEX.find(x=>x.id===l.id);if(!it)return null;const pr=it.prices.find(p=>p[0]===l.size)||it.prices[0];const qty=Math.min(99,Math.max(1,parseInt(l.qty,10)||1));return{id:it.id,size:pr[0],num:pr[1],qty,name:it.name}}).filter(Boolean);
+let cart=_loadArr('batoCart').map(l=>{const it=INDEX.find(x=>x.id===l.id);if(!it)return null;const pr=it.prices.find(p=>p[0]===l.size)||it.prices[0];const qty=Math.min(99,Math.max(1,parseInt(l.qty,10)||1));const extras=cleanExtras(it,l.extras);return{id:it.id,size:pr[0],baseNum:pr[1],extras,num:pr[1]+extrasTotal(extras),qty,name:it.name}}).filter(Boolean);
 const saveF=()=>{try{localStorage.setItem('batoFavs',JSON.stringify([...favs]))}catch(e){}};
 const saveC=()=>{try{localStorage.setItem('batoCart',JSON.stringify(cart))}catch(e){}};
 function paintFavs(){$$('.card').forEach(c=>{const b=c.querySelector('.fav');
@@ -1569,22 +1595,24 @@ function renderFav(){const g=$('#favGrid');g.innerHTML='';
   $('#favEmpty').style.display=favs.size?'none':'block';paintFavs()}
 function cartCount(){return cart.reduce((a,l)=>a+l.qty,0)}
 function paintBadge(){const b=$('#cartBadge');b.textContent=cartCount();b.style.display=cartCount()?'flex':'none'}
-function addToCart(id,size,num){const it=INDEX.find(x=>x.id===id);if(!it)return;const pr=it.prices.find(p=>p[0]===size)||it.prices[0];size=pr[0];num=pr[1];
-  const line=cart.find(l=>l.id===id&&l.size===size);
-  if(line)line.qty++;else cart.push({id,size,num,qty:1,name:it.name});
+function addToCart(id,size,num,extras){const it=INDEX.find(x=>x.id===id);if(!it)return;const pr=it.prices.find(p=>p[0]===size)||it.prices[0];size=pr[0];extras=cleanExtras(it,extras);num=pr[1]+extrasTotal(extras);
+  const key=extras.slice().sort().join(',');
+  const line=cart.find(l=>l.id===id&&l.size===size&&(l.extras||[]).slice().sort().join(',')===key);
+  if(line)line.qty++;else cart.push({id,size,baseNum:pr[1],extras,num,qty:1,name:it.name});
   saveC();paintBadge()}
 document.addEventListener('click',e=>{
   const price=e.target.closest('.price');
   if(price){const card=price.closest('.card');
-    card.querySelectorAll('.price').forEach(p=>p.classList.toggle('sel',p===price));return}
+    card.querySelectorAll('.price').forEach(p=>p.classList.toggle('sel',p===price));if(card.closest('#itemModal')&&window.batoUpdateModalTotal)window.batoUpdateModalTotal(card);return}
   const fav=e.target.closest('.fav');
   if(fav){const id=+fav.closest('.card').dataset.id;
     favs.has(id)?favs.delete(id):favs.add(id);saveF();paintFavs();
     if(cur==='fav')renderFav();return}
   const add=e.target.closest('.add');
   if(add){const card=add.closest('.card');const sel=card.querySelector('.price.sel')||card.querySelector('.price');
-    addToCart(+card.dataset.id,sel.dataset.size,+sel.dataset.num);
-    add.textContent='اتضاف ✓';playClip('added');setTimeout(()=>add.textContent='أضف للسلة',1100);return}
+    const extras=[...card.querySelectorAll('.extra input:checked')].map(x=>x.value);
+    addToCart(+card.dataset.id,sel.dataset.size,+sel.dataset.num,extras);
+    add.textContent='اتضاف ✓';playClip('added');setTimeout(()=>{add.textContent='أضف للسلة';if(card.closest('#itemModal')&&window.batoUpdateModalTotal)window.batoUpdateModalTotal(card)},1100);return}
 });
 paintFavs();paintBadge();
 /* cart view */
@@ -1596,7 +1624,7 @@ function renderCart(){const box=$('#cartLines');box.innerHTML='';
     const d=document.createElement('div');d.className='cart-line';
     d.innerHTML='<div class="info"><b></b><small></small></div><div class="qty"><button data-d="-1">−</button><b>'+l.qty+'</b><button data-d="1">+</button></div><div class="line-total">'+(l.num*l.qty)+' ج.م</div>';
     d.querySelector('.info b').textContent=l.name;
-    d.querySelector('.info small').textContent=(l.size?l.size+' · ':'')+l.num+' ج.م';
+    const ex=extrasNames(l.extras);d.querySelector('.info small').textContent=(l.size?l.size+' · ':'')+l.num+' ج.م'+(ex.length?' · + '+ex.join(' + '):'');
     d.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',()=>{
       l.qty+=+b.dataset.d;if(l.qty<=0)cart.splice(i,1);saveC();paintBadge();renderCart()}));
     box.appendChild(d)});
@@ -1613,7 +1641,7 @@ function batoOrders(){try{const v=JSON.parse(localStorage.getItem('batoOrdersV1'
 function batoSaveOrders(v){try{localStorage.setItem('batoOrdersV1',JSON.stringify(v.slice(0,30)))}catch(e){}}
 function batoEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function batoCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
-function batoStatusLink(o){return new URL('order.html?cream=27#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function batoStatusLink(o){return new URL('order.html?cream=28#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function renderOrderStatus(){
   const box=$('#orderStatus');if(!box)return;
   const orders=batoOrders().slice(0,3);
@@ -1646,7 +1674,7 @@ $('#sendWa').addEventListener('click',()=>{
   if(!cart.length)return;
   if(t==='على الطاولة'&&!$('#tableNo').value.trim()){$('#tableNo').focus();return}
   if(t==='توصيل'&&!$('#address').value.trim()){$('#address').focus();return}
-  let grand=0;const items=cart.map(l=>{grand+=l.num*l.qty;return{name:l.name,size:l.size||'',qty:l.qty,num:l.num}});
+  let grand=0;const items=cart.map(l=>{grand+=l.num*l.qty;return{name:l.name,size:l.size||'',qty:l.qty,num:l.num,extras:(l.extras||[]).map(id=>{const x=extraById(id);return{name:x.name,price:x.price}})}});
   const order={code:batoCode(),ts:Date.now(),status:'received',type:t,
     table:$('#tableNo').value.trim(),address:$('#address').value.trim(),
     name:$('#custName').value.trim(),phone:$('#custPhone').value.trim(),
@@ -1657,7 +1685,7 @@ $('#sendWa').addEventListener('click',()=>{
   if(order.address)lines.push('العنوان: '+order.address);
   if(order.name)lines.push('الاسم: '+order.name);
   if(order.phone)lines.push('الموبايل: '+order.phone);
-  items.forEach(l=>lines.push(l.qty+' × '+l.name+(l.size?' ('+l.size+')':'')+' = '+(l.num*l.qty)+' ج.م'));
+  items.forEach(l=>{lines.push(l.qty+' × '+l.name+(l.size?' ('+l.size+')':'')+' = '+(l.num*l.qty)+' ج.م');(l.extras||[]).forEach(x=>lines.push('  + '+x.name+' ('+x.price+' ج.م)'))});
   lines.push('المجموع: '+grand+' ج.م');
   if(order.note)lines.push('ملحوظة: '+order.note);
   lines.push('للمحل — افتح الطلب في الإدارة: '+new URL('admin.html#order='+batoEnc(order),location.href).href);
@@ -1671,12 +1699,18 @@ $('#sendWa').addEventListener('click',()=>{
   ov.innerHTML='<div style="max-width:420px;width:100%;max-height:92vh;overflow:auto;position:relative"><button type="button" id="itemModalClose" aria-label="إغلاق" style="position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#4b2d18;color:#fff;font-size:18px;cursor:pointer">✕</button><div id="itemModalBody"></div></div>';
   document.body.appendChild(ov);
   const close=()=>{ov.style.display='none';document.getElementById('itemModalBody').innerHTML=''};
+  window.batoUpdateModalTotal=card=>{const sel=card.querySelector('.price.sel')||card.querySelector('.price');const add=card.querySelector('.add');if(!sel||!add)return;const extras=[...card.querySelectorAll('.extra input:checked')].map(x=>x.value);add.textContent='أضف للسلة · '+(+sel.dataset.num+extrasTotal(extras))+' ج.م'};
+  function buildExtras(clone){const it=INDEX.find(x=>x.id===+clone.dataset.id);if(!it)return;const list=extrasFor(it);if(!list.length)return;
+    const box=document.createElement('div');box.className='extras';
+    box.innerHTML='<h4>زوّد على مزاجك 🥔</h4><div class="extras-grid">'+list.map(x=>'<label class="extra"><input type="checkbox" value="'+x.id+'"><span>'+x.name+'</span><b>+'+x.price+'</b></label>').join('')+'</div>';
+    const add=clone.querySelector('.add');if(add)add.before(box);else clone.appendChild(box);
+    box.addEventListener('change',()=>window.batoUpdateModalTotal(clone));window.batoUpdateModalTotal(clone)}
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.id==='itemModalClose')close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   document.addEventListener('click',e=>{
     if(e.target.closest('button,a,input,textarea,select,#itemModal'))return;
     const card=e.target.closest('.card');if(!card||!card.dataset.id)return;
-    const clone=card.cloneNode(true);clone.removeAttribute('id');clone.style.display='';
+    const clone=card.cloneNode(true);clone.removeAttribute('id');clone.style.display='';buildExtras(clone);
     document.getElementById('itemModalBody').innerHTML='';document.getElementById('itemModalBody').appendChild(clone);
     ov.style.display='flex';paintFavs();
   });
@@ -2085,7 +2119,7 @@ window.__batoAssetsReady=run();
 body.dark{background:#120b06!important;color:#f7f0e1!important}
 body.dark header.top,body.dark nav.bottom{background:#120b06!important;border-color:#3a2817!important;color:#f7f0e1}
 body.dark nav.bottom button{color:#f7f0e1}body.dark nav.bottom button.on{background:#3a2817!important}
-body.dark .card,body.dark .tile,body.dark .feat,body.dark .pick button,body.dark .cart-line,body.dark #panel,body.dark .fav-social,body.dark .types label{background:#24170e!important;border-color:#3a2817!important;color:#f7f0e1}
+body.dark .extra{background:#24170e!important;border-color:#3a2817!important;color:#f7f0e1}body.dark .card,body.dark .tile,body.dark .feat,body.dark .pick button,body.dark .cart-line,body.dark #panel,body.dark .fav-social,body.dark .types label{background:#24170e!important;border-color:#3a2817!important;color:#f7f0e1}
 body.dark .search,body.dark .field,body.dark .price,body.dark .qty button,body.dark .tabs button,body.dark .chips button,body.dark #chatLog .res{background:#1d130b!important;border-color:#4a3520!important;color:#f7f0e1}
 body.dark .desc,body.dark .en,body.dark .en-desc,body.dark .sec-en,body.dark .count,body.dark .note,body.dark .empty,body.dark .fav-social p{color:#d8c39c!important}
 body.dark .price.sel,body.dark .types label:has(input:checked){background:#3a2817!important}
