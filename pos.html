@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faecdf">
+<meta name="robots" content="noindex,nofollow">
+<meta name="bato-build" content="20261229-v28-pos">
+<title>كاشير باتو BATO</title>
+<link rel="icon" href="icon-192-v8.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}body{background:#faecdf;color:#4b2d18;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:#4b2d18}
+#lock{position:fixed;inset:0;background:#faecdf;z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{background:#fffdf6;border:1.5px solid #e3d3b8;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(75,45,24,.06)}
+#lock .card{max-width:380px;width:100%;text-align:center}
+#lock input{width:100%;border:1.5px solid #e3d3b8;border-radius:12px;padding:12px;background:#fff;text-align:center;font-size:22px;letter-spacing:6px;margin:8px 0}
+.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:800;background:#4b2d18;color:#fffdf6}
+.btn.light{background:#f3eadb;color:#4b2d18;border:1.5px solid #e3d3b8}.btn.gold{background:#b08a4f;color:#fff}.btn.danger{background:#8c2f1b;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;background:#faecdf;border-bottom:1.5px solid #e3d3b8;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:24px;margin:0}.grow{flex:1}.muted{color:#7a5c3e}.note{font-size:13px;line-height:1.8;color:#7a5c3e}
+.tabs{display:flex;gap:7px}.tabs button{border:1.5px solid #e3d3b8;background:#fffdf6;border-radius:999px;padding:9px 16px;font-weight:800;color:#4b2d18}
+.tabs button.on{background:#4b2d18;color:#fffdf6}
+main{padding:12px 14px 90px;max-width:1500px;margin:auto}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+.searchbar{display:flex;gap:8px;margin-bottom:10px}
+.searchbar input{flex:1;border:1.5px solid #e3d3b8;border-radius:14px;padding:13px 15px;background:#fff;font-size:17px}
+.secs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.secs button{white-space:nowrap;border:1.5px solid #e3d3b8;background:#fffdf6;border-radius:999px;padding:9px 14px;font-weight:800;color:#4b2d18}
+.secs button.on{background:#b08a4f;border-color:#b08a4f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.item{text-align:right;background:#fffdf6;border:1.5px solid #e3d3b8;border-radius:16px;padding:13px;min-height:104px;display:flex;flex-direction:column;gap:5px;color:#4b2d18}
+.item:active{transform:scale(.98)}.item b{font-size:16px;line-height:1.45}.item small{color:#7a5c3e;line-height:1.4}
+.item .pr{margin-top:auto;font-weight:900;color:#8a6428}
+.cart{position:sticky;top:74px;max-height:calc(100vh - 88px);overflow:auto}
+.cart h2{margin:0 0 10px;font-size:21px}
+.line{border-bottom:1px dashed #e3d3b8;padding:10px 0}.line .top{display:flex;gap:8px;align-items:start}.line .nm{flex:1;font-weight:800;line-height:1.5}
+.line small{color:#7a5c3e;display:block;line-height:1.7}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:6px}.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid #e3d3b8;background:#f3eadb;font-weight:900;color:#4b2d18}
+.rm{border:0;background:none;color:#8c2f1b;font-weight:900}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fields label{font-size:13px;font-weight:800;color:#7a5c3e;display:flex;flex-direction:column;gap:5px}
+.fields input,.fields select,.fields textarea{border:1.5px solid #e3d3b8;border-radius:11px;padding:10px;background:#fff;width:100%}
+.full{grid-column:1/-1}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.seg button{flex:1;border:1.5px solid #e3d3b8;background:#fff;border-radius:12px;padding:10px 6px;font-weight:800;color:#4b2d18;white-space:nowrap}
+.seg button.on{background:#4b2d18;color:#fffdf6}
+.totals{margin-top:12px;border-top:1.5px solid #e3d3b8;padding-top:10px;line-height:2}
+.totals .row{display:flex;justify-content:space-between}.totals .grand{font-size:23px;font-weight:900}
+.paybtn{width:100%;padding:16px;font-size:19px;margin-top:10px}
+.empty{text-align:center;color:#7a5c3e;padding:28px 10px;line-height:1.9}
+#modal{position:fixed;inset:0;background:rgba(59,36,18,.5);z-index:60;display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}.sheet{background:#fffdf6;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+@media(min-width:700px){#modal{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0 0 4px}.sizes{display:flex;gap:8px;margin:14px 0}
+.sizes button{flex:1;border:1.5px solid #e3d3b8;background:#fff;border-radius:14px;padding:12px;font-weight:900;color:#4b2d18}
+.sizes button.on{background:#f0e2c8;border-color:#4b2d18}.sizes small{display:block;color:#8a6428;margin-top:3px}
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.extra{display:flex;align-items:center;gap:7px;border:1.5px solid #e3d3b8;background:#fff;border-radius:11px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}
+.extra input{width:18px;height:18px;accent-color:#4b2d18}.extra span{flex:1}.extra b{color:#8a6428;white-space:nowrap}
+.extra:has(input:checked){border-color:#4b2d18;background:#f0e2c8}
+.order{margin:12px 0}.order .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{background:#f3eadb;border:1px solid #e3d3b8;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
+.code{font-size:19px;font-weight:900}.items{margin:8px 0;padding-inline-start:20px;line-height:1.9}
+.statuses,.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.statuses button,.actions button,.actions a{border-radius:999px;padding:9px 14px;font-weight:800;border:1.5px solid #e3d3b8;background:#f3eadb;color:#4b2d18;text-decoration:none}
+.statuses button.on{background:#b08a4f;color:#fff;border-color:#b08a4f}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stat{text-align:center}.stat b{font-size:27px;display:block}.stat span{color:#7a5c3e;font-weight:700}
+table.rep{width:100%;border-collapse:collapse;line-height:2}table.rep td,table.rep th{border-bottom:1px dashed #e3d3b8;text-align:right;padding:4px}
+#toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#4b2d18;color:#fffdf6;padding:13px 22px;border-radius:999px;font-weight:800;z-index:80;display:none;max-width:92vw;text-align:center}
+#importRow{display:flex;gap:8px;flex-wrap:wrap}#importRow input{flex:1;min-width:220px;border:1.5px solid #e3d3b8;border-radius:12px;padding:12px;background:#fff}
+#printArea{display:none}
+@media(max-width:900px){
+ .pos{grid-template-columns:1fr}.cart{position:static;max-height:none;order:2}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+ header h1{font-size:20px}.tabs{order:3;width:100%}.tabs button{flex:1}
+}
+@media print{
+ @page{size:80mm auto;margin:4mm}
+ body{background:#fff;color:#000}header,main,#lock,#modal,#toast{display:none!important}
+ #printArea{display:block;width:72mm;margin:auto;font:13px/1.55 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#000}
+ #printArea h1{text-align:center;font-size:22px;margin:0}#printArea .center{text-align:center}
+ #printArea hr{border:0;border-top:1px dashed #000;margin:8px 0}
+ #printArea table{width:100%;border-collapse:collapse}#printArea td{vertical-align:top;padding:3px 0}
+ #printArea td:last-child{text-align:left;white-space:nowrap}
+ #printArea .extra{padding-inline-start:14px;font-size:12px}
+ #printArea .grand{font-size:18px;font-weight:900}
+}
+</style>
+</head>
+<body>
+<div id="lock"><section class="card"><h1>كاشير باتو 🥔</h1><p class="note" id="lockText"></p>
+<input id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="كرر الرقم" hidden>
+<button id="pinBtn" type="button" class="btn" style="width:100%"></button><p id="pinMsg" class="note" role="status"></p></section></div>
+
+<div id="app" hidden>
+<header>
+ <h1>كاشير باتو BATO 🥔</h1>
+ <nav class="tabs">
+  <button type="button" data-tab="pos" class="on">الكاشير</button>
+  <button type="button" data-tab="orders">الطلبات <span id="ordBadge"></span></button>
+  <button type="button" data-tab="reports">التقارير</button>
+ </nav>
+ <span class="grow"></span>
+ <button type="button" class="btn light" id="changePinBtn">غيّر الرقم</button>
+ <button type="button" class="btn light" id="lockBtn">اقفل 🔒</button>
+</header>
+<main>
+<section id="tab-pos">
+ <div class="pos">
+  <div>
+   <div class="searchbar"><input id="search" type="search" placeholder="دوّر على صنف… ( / )" autocomplete="off">
+   <button type="button" class="btn light" id="clearSearch">مسح</button></div>
+   <div class="secs" id="secs"></div>
+   <div class="note" id="count"></div>
+   <div class="grid" id="grid"></div>
+   <div class="empty" id="noRes" hidden>مفيش صنف بالاسم ده 🥔</div>
+  </div>
+  <aside class="card cart" aria-label="الفاتورة الحالية">
+   <h2>الفاتورة الحالية 🧾</h2>
+   <div id="cartLines"></div>
+   <div class="seg" id="typeSeg">
+    <button type="button" data-type="صالة" class="on">صالة</button>
+    <button type="button" data-type="تيك أواي">تيك أواي</button>
+    <button type="button" data-type="توصيل">توصيل</button>
+   </div>
+   <div class="fields">
+    <label>رقم الطاولة<input id="fTable" inputmode="numeric" placeholder="مثال: 5"></label>
+    <label>اسم الزبون<input id="fName" placeholder="اختياري"></label>
+    <label>موبايل الزبون<input id="fPhone" inputmode="tel" placeholder="اختياري"></label>
+    <label>خصم (ج.م)<input id="fDiscount" inputmode="decimal" type="number" min="0" value="0"></label>
+    <label class="full" id="addrWrap" hidden>العنوان<textarea id="fAddress" rows="2" placeholder="العنوان بالتفصيل"></textarea></label>
+    <label id="feeWrap" hidden>رسوم توصيل (ج.م)<input id="fFee" inputmode="decimal" type="number" min="0" value="0"></label>
+    <label class="full">ملحوظة للمطبخ<input id="fNote" placeholder="اختياري"></label>
+   </div>
+   <div class="seg" id="paySeg">
+    <button type="button" data-pay="كاش" class="on">كاش 💵</button>
+    <button type="button" data-pay="كارت">كارت 💳</button>
+    <button type="button" data-pay="تحويل">تحويل 📱</button>
+    <button type="button" data-pay="عند الاستلام">عند الاستلام</button>
+   </div>
+   <div class="fields">
+    <label>المدفوع (ج.م)<input id="fPaid" inputmode="decimal" type="number" min="0" placeholder="0"></label>
+    <label>الباقي<div id="changeOut" style="font-size:20px;font-weight:900;padding:8px 0">0 ج.م</div></label>
+   </div>
+   <div class="totals">
+    <div class="row"><span>المجموع</span><b id="tSub">0 ج.م</b></div>
+    <div class="row" id="tDiscRow" hidden><span>خصم</span><b id="tDisc">0 ج.م</b></div>
+    <div class="row" id="tFeeRow" hidden><span>توصيل</span><b id="tFee">0 ج.م</b></div>
+    <div class="row grand"><span>الإجمالي</span><span id="tGrand">0 ج.م</span></div>
+   </div>
+   <button type="button" class="btn gold paybtn" id="checkoutBtn" disabled>احفظ واطبع الفاتورة 🧾</button>
+   <button type="button" class="btn paybtn" id="checkoutNoPrint" disabled>احفظ من غير طباعة</button>
+   <button type="button" class="btn light paybtn" id="clearCart">فاتورة جديدة / مسح</button>
+   <p class="note">طلب واتساب: افتح رابط الإدارة اللي في رسالة الزبون، والطلب هيظهر هنا في «الطلبات» جاهز للطباعة. أو الصقه من تبويب الطلبات.</p>
+  </aside>
+ </div>
+</section>
+
+<section id="tab-orders" hidden>
+ <section class="card"><b>إضافة طلب واتساب من رابط</b>
+  <p class="note">الصق رابط الطلب اللي جه في رسالة الواتساب، وهيتحول لفاتورة هنا على طول.</p>
+  <div id="importRow"><input id="importText" placeholder="الصق رابط الطلب هنا"><button type="button" class="btn" id="importBtn">ضيف الطلب</button></div>
+  <p class="note" id="importMsg" role="status"></p>
+ </section>
+ <div class="secs" id="filters"></div>
+ <section id="orders"></section>
+ <p class="note">الطلبات بتتحفظ على الجهاز ده بس (نفس طلبات صفحة الإدارة). مفيش مزامنة تلقائية بين الأجهزة من غير سيرفر: رابط الواتساب بينقل الطلب للكاشير، ورابط الحالة بينقل التحديث للزبون.</p>
+</section>
+
+<section id="tab-reports" hidden>
+ <div class="secs" id="repRange">
+  <button type="button" data-days="0" class="on">النهاردة</button>
+  <button type="button" data-days="7">آخر 7 أيام</button>
+  <button type="button" data-days="30">آخر 30 يوم</button>
+  <button type="button" data-days="-1">الكل</button>
+ </div>
+ <div class="stats" id="repStats"></div>
+ <div class="pos" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <section class="card"><h2>حسب الدفع</h2><table class="rep" id="repPay"></table></section>
+  <section class="card"><h2>حسب نوع الطلب</h2><table class="rep" id="repType"></table></section>
+  <section class="card"><h2>الأكثر مبيعًا</h2><table class="rep" id="repTop"></table></section>
+ </div>
+ <p style="margin-top:14px"><button type="button" class="btn" id="csvBtn">نزّل تقرير CSV 📥</button></p>
+ <p class="note">الطلبات الملغية مش محسوبة في المبيعات. التقرير من الطلبات المحفوظة على الجهاز ده بس.</p>
+</section>
+</main>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="toast" role="status"></div>
+<section id="printArea" aria-hidden="true"></section>
+
+<script>
+'use strict';
+const MENU=[{"id":0,"name":"كومبير كلاسيك","en":"Classic Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير كلاسيك classic kumpir بطاطس مخبوزة بزبدة وموزاريلا ومقلية على الوش baked potato, butter, mozzarella, fries on top","prices":[["S",25],["M",50],["L",75]]},{"id":1,"name":"كومبير خضار","en":"Veggie Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير خضار veggie kumpir مخبوزة بزبدة وموزاريلا، ذرة وبسلة وجزر وزيتون baked, butter, mozzarella, corn, peas, carrot, olives","prices":[["S",30],["M",60],["L",90]]},{"id":2,"name":"كومبير ميكس جبن","en":"Cheese Mix Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير ميكس جبن cheese mix kumpir مخبوزة بزبدة وموزاريلا وشيدر وصوص جبنة سخن baked, butter, mozzarella, cheddar, hot cheese sauce","prices":[["S",30],["M",60],["L",90]]},{"id":3,"name":"كومبير شيدر مدخن","en":"Smoked Cheddar Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير شيدر مدخن smoked cheddar kumpir مخبوزة بزبدة وموزاريلا وشيدر مدخن مبشور baked, butter, mozzarella, smoked cheddar","prices":[["S",40],["M",80],["L",110]]},{"id":4,"name":"كومبير مشروم كريمي","en":"Creamy Mushroom Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير مشروم كريمي creamy mushroom kumpir مخبوزة بزبدة وموزاريلا ومشروم بصوص كريمة baked, butter, mozzarella, mushroom in cream sauce","prices":[["S",40],["M",80],["L",110]]},{"id":5,"name":"كومبير فراخ رانش","en":"Chicken Ranch Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير فراخ رانش chicken ranch kumpir مخبوزة بزبدة وموزاريلا وفراخ مشوية وصوص رانش baked, butter, mozzarella, grilled chicken, ranch","prices":[["S",40],["M",80],["L",110]]},{"id":6,"name":"كومبير فراخ باربكيو","en":"Chicken BBQ Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير فراخ باربكيو chicken bbq kumpir مخبوزة بزبدة وموزاريلا وفراخ بصوص باربكيو baked, butter, mozzarella, chicken in bbq sauce","prices":[["S",40],["M",80],["L",110]]},{"id":7,"name":"كومبير فاهيتا فراخ","en":"Chicken Fajita Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير فاهيتا فراخ chicken fajita kumpir مخبوزة بزبدة وموزاريلا وفراخ وفلفل وبصل baked, butter, mozzarella, chicken, pepper, onion","prices":[["S",50],["M",90],["L",120]]},{"id":8,"name":"كومبير شيش طاووق","en":"Shish Tawook Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير شيش طاووق shish tawook kumpir مخبوزة بزبدة وموزاريلا ومكعبات شيش طاووق baked, butter, mozzarella, shish tawook cubes","prices":[["S",50],["M",90],["L",120]]},{"id":9,"name":"كومبير ستربس فراخ","en":"Chicken Strips Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير ستربس فراخ chicken strips kumpir مخبوزة بزبدة وموزاريلا وستربس فراخ مقرمش baked, butter, mozzarella, crispy chicken strips","prices":[["S",50],["M",90],["L",120]]},{"id":10,"name":"كومبير لحمة متعصجة","en":"Seasoned Beef Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير لحمة متعصجة seasoned beef kumpir مخبوزة بزبدة وموزاريلا ولحمة مفرومة متعصجة baked, butter, mozzarella, seasoned minced beef","prices":[["S",50],["M",90],["L",120]]},{"id":11,"name":"كومبير كفتة مشوية","en":"Grilled Kofta Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير كفتة مشوية grilled kofta kumpir مخبوزة بزبدة وموزاريلا وكفتة مشوية على الوش baked, butter, mozzarella, grilled kofta on top","prices":[["S",50],["M",90],["L",120]]},{"id":12,"name":"كومبير سجق","en":"Sausage Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير سجق sausage kumpir مخبوزة بزبدة وموزاريلا وسجق مشوي على الوش baked, butter, mozzarella, grilled sausage on top","prices":[["S",40],["M",80],["L",110]]},{"id":13,"name":"كومبير هوت دوج","en":"Hot Dog Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير هوت دوج hot dog kumpir مخبوزة بزبدة وموزاريلا وهوت دوج على الوش baked, butter, mozzarella, hot dog on top","prices":[["S",40],["M",80],["L",110]]},{"id":14,"name":"كومبير ميكس فراخ","en":"Mixed Chicken Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير ميكس فراخ mixed chicken kumpir مخبوزة بزبدة وموزاريلا وفراخ مشوية وستربس baked, butter, mozzarella, grilled chicken and strips","prices":[["S",60],["M",100],["L",130]]},{"id":15,"name":"كومبير ميكس لحوم","en":"Mixed Meats Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير ميكس لحوم mixed meats kumpir مخبوزة بزبدة وموزاريلا ولحمة وسجق وهوت دوج baked, butter, mozzarella, beef, sausage, hot dog","prices":[["S",60],["M",100],["L",130]]},{"id":16,"name":"كومبير جمبري","en":"Shrimp Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير جمبري shrimp kumpir مخبوزة بزبدة وموزاريلا وجمبري بالثوم على الوش baked, butter, mozzarella, garlic shrimp on top","prices":[["S",60],["M",100],["L",130]]},{"id":17,"name":"كومبير تونة","en":"Tuna Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير تونة tuna kumpir مخبوزة بزبدة وموزاريلا وتونة باردة وذرة وصوص على الوش baked, butter, mozzarella, cold tuna, sweetcorn and sauce on top","prices":[["S",40],["M",80],["L",110]]},{"id":18,"name":"كومبير باتو رويال","en":"BATO Royal Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير باتو رويال bato royal kumpir أكبر بطاطس مخبوزة، فراخ ولحمة وجمبري وخضار وجبنة biggest baked potato, chicken, beef, shrimp, veg, cheese","prices":[["",150]]},{"id":174,"name":"كومبير باتو الذهبي","en":"Bato Golden Kumpir","sec":1,"secAr":"الكومبير التركي","search":"كومبير باتو الذهبي bato golden kumpir مخبوزة بزبدة وموزاريلا وبطاطس مبشورة مقرمشة وصوص جبنة baked, butter, mozzarella, crispy shredded potato, cheese sauce","prices":[["S",35],["M",70],["L",100]]},{"id":19,"name":"مقلية باتو الذهبية","en":"BATO Golden Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية باتو الذهبية bato golden fries مقلية بملح وتوابل fries, salt and spices","prices":[["S",25],["M",40],["L",55]]},{"id":20,"name":"ويدجز بطاطس متبلة","en":"Seasoned Potato Wedges","sec":2,"secAr":"بطاطس مقلية","search":"ويدجز بطاطس متبلة seasoned potato wedges قطع بطاطس سميكة بقشرها متبلة ومقلية thick skin-on potato wedges, seasoned and fried","prices":[["S",30],["M",45],["L",60]]},{"id":21,"name":"تورنيدو بطاطس حلزوني","en":"Spiral Tornado Potato","sec":2,"secAr":"بطاطس مقلية","search":"تورنيدو بطاطس حلزوني spiral tornado potato بطاطساية حلزونية مقلية على سيخ spiral-cut potato, fried on a skewer","prices":[["",30]]},{"id":22,"name":"مقلية بصوص الجبنة","en":"Cheese Sauce Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية بصوص الجبنة cheese sauce fries مقلية عليها صوص جبنة سخن وموزاريلا fries with hot cheese sauce and mozzarella","prices":[["S",40],["M",60],["L",80]]},{"id":23,"name":"ناتشوز بطاطس بالجبنة","en":"Cheesy Potato Nachos","sec":2,"secAr":"بطاطس مقلية","search":"ناتشوز بطاطس بالجبنة cheesy potato nachos شرايح بطاطس رفيعة مقرمشة وصوص جبنة وطماطم thin crispy potato slices, cheese sauce, tomato","prices":[["S",50],["M",75],["L",100]]},{"id":24,"name":"كرات جبنة البطاطس","en":"Potato Cheese Balls","sec":2,"secAr":"بطاطس مقلية","search":"كرات جبنة البطاطس potato cheese balls كرات بطاطس محشية موزاريلا مقلية fried potato balls stuffed with mozzarella","prices":[["S",40],["M",60],["L",80]]},{"id":25,"name":"مقلية بالتوم والشطة","en":"Garlic Chili Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية بالتوم والشطة garlic chili fries مقلية عليها صوص توم وشطة حارة fries with garlic sauce and hot chili","prices":[["S",30],["M",45],["L",60]]},{"id":26,"name":"مقلية كاجون","en":"Cajun Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية كاجون cajun fries مقلية ببهارات كاجون ومايونيز وشيدر وكول سلو fries, cajun spice, mayo, cheddar, coleslaw","prices":[["S",40],["M",60],["L",80]]},{"id":27,"name":"مقلية أمستردام","en":"Amsterdam Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية أمستردام amsterdam fries مقلية بمايونيز وصوص كاري وشيدر وبصل fries, mayo, curry sauce, cheddar, onion","prices":[["S",40],["M",60],["L",80]]},{"id":28,"name":"مقلية بالزبادي","en":"Yogurt Fries","sec":2,"secAr":"بطاطس مقلية","search":"مقلية بالزبادي yogurt fries مقلية عليها صوص زبادي بالتوم fries with garlic yogurt sauce on top","prices":[["S",35],["M",50],["L",65]]},{"id":29,"name":"هاش براون بطاطس","en":"Potato Hash Brown","sec":2,"secAr":"بطاطس مقلية","search":"هاش براون بطاطس potato hash brown قرص بطاطس مبشورة مقلي مقرمش crispy fried shredded-potato patty","prices":[["",25]]},{"id":30,"name":"كبة بطاطس","en":"Potato Kibbeh","sec":2,"secAr":"بطاطس مقلية","search":"كبة بطاطس potato kibbeh صوابع بطاطس محشية لحمة، مع ثومية potato fingers stuffed with beef, garlic sauce","prices":[["",45]]},{"id":31,"name":"بطاطس طويلة لونج فرايز","en":"Long Fries","sec":2,"secAr":"بطاطس مقلية","search":"بطاطس طويلة لونج فرايز long fries أصابع بطاطس طويلة وثومية وصوص جبنة long potato fries, garlic and cheese sauce","prices":[["S",30],["M",45],["L",60]]},{"id":32,"name":"بطاطس برافاس","en":"Patatas Bravas","sec":3,"secAr":"بطاطس إسباني","search":"بطاطس برافاس patatas bravas مكعبات بطاطس مقلية وصوص طماطم حار وثومية fried potato cubes, hot tomato sauce, garlic sauce","prices":[["S",35],["M",50],["L",65]]},{"id":33,"name":"بطاطس أليولي","en":"Patatas Alioli","sec":3,"secAr":"بطاطس إسباني","search":"بطاطس أليولي patatas alioli مكعبات بطاطس مقلية عليها صوص ثومية fried potato cubes with garlic sauce","prices":[["S",35],["M",50],["L",65]]},{"id":34,"name":"تورتيا بطاطس بالبيض","en":"Spanish Potato Tortilla","sec":3,"secAr":"بطاطس إسباني","search":"تورتيا بطاطس بالبيض spanish potato tortilla شرايح بطاطس وبصل وبيض، مش عيش potato slices, onion and egg, not bread","prices":[["",40]]},{"id":35,"name":"ألو تيكي بطاطس متبلة","en":"Spiced Aloo Tikki","sec":3,"secAr":"بطاطس إسباني","search":"ألو تيكي بطاطس متبلة spiced aloo tikki قرص مهروسة متبلة كمون وكزبرة وشطة mashed patty, cumin, coriander and chili","prices":[["",35]]},{"id":36,"name":"بطاطس أخيو بالتوم","en":"Garlic Ajillo Potatoes","sec":3,"secAr":"بطاطس إسباني","search":"بطاطس أخيو بالتوم garlic ajillo potatoes مكعبات بطاطس مقلية بزيت وثوم وبقدونس fried potato cubes, oil, garlic and parsley","prices":[["S",35],["M",50],["L",65]]},{"id":37,"name":"بطاطس ريوخانا","en":"Riojana Potatoes","sec":3,"secAr":"بطاطس إسباني","search":"بطاطس ريوخانا riojana potatoes مكعبات بطاطس بصوص طماطم وفلفل وبابريكا potato cubes in tomato, pepper and paprika sauce","prices":[["S",40],["M",55],["L",70]]},{"id":38,"name":"بطاطس بوبريس","en":"Patatas a lo Pobre","sec":3,"secAr":"بطاطس إسباني","search":"بطاطس بوبريس patatas a lo pobre شرايح بطاطس مقلية ببصل وفلفل fried potato slices with onion and pepper","prices":[["S",35],["M",50],["L",65]]},{"id":39,"name":"كروكيت بطاطس","en":"Potato Croquetas","sec":3,"secAr":"بطاطس إسباني","search":"كروكيت بطاطس potato croquetas أصابع مهروسة بجبنة مقلية، مع ثومية fried mashed-potato cheese fingers, garlic sauce","prices":[["S",45],["M",60],["L",75]]},{"id":40,"name":"محملة فراخ مشوية","en":"Grilled Chicken Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة فراخ مشوية grilled chicken loaded مقلية وصوص جبنة وموزاريلا وفراخ مشوية fries, cheese sauce, mozzarella, grilled chicken","prices":[["S",55],["M",80],["L",105]]},{"id":41,"name":"محملة فراخ كريمي","en":"Creamy Chicken Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة فراخ كريمي creamy chicken loaded مقلية وصوص جبنة وفراخ بصوص كريمة fries, cheese sauce, chicken in cream sauce","prices":[["S",55],["M",80],["L",105]]},{"id":42,"name":"محملة لحمة متعصجة","en":"Seasoned Beef Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة لحمة متعصجة seasoned beef loaded مقلية وصوص جبنة وموزاريلا ولحمة مفرومة fries, cheese sauce, mozzarella, minced beef","prices":[["S",55],["M",80],["L",105]]},{"id":43,"name":"محملة سجق","en":"Sausage Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة سجق sausage loaded مقلية وصوص جبنة وموزاريلا وسجق مشوي fries, cheese sauce, mozzarella, grilled sausage","prices":[["S",55],["M",80],["L",105]]},{"id":44,"name":"محملة كفتة مشوية","en":"Grilled Kofta Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة كفتة مشوية grilled kofta loaded مقلية وصوص جبنة وموزاريلا وكفتة مشوية fries, cheese sauce, mozzarella, grilled kofta","prices":[["S",60],["M",85],["L",110]]},{"id":45,"name":"محملة تونة وذرة","en":"Tuna Sweetcorn Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة تونة وذرة tuna sweetcorn loaded مقلية وصوص جبنة وتونة باردة وذرة fries, cheese sauce, cold tuna and sweetcorn","prices":[["S",50],["M",75],["L",100]]},{"id":46,"name":"محملة مشروم كريمي","en":"Creamy Mushroom Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة مشروم كريمي creamy mushroom loaded مقلية وصوص جبنة ومشروم بصوص كريمة fries, cheese sauce, mushroom in cream sauce","prices":[["S",50],["M",75],["L",100]]},{"id":47,"name":"محملة ميكس جبن","en":"Cheese Mix Loaded","sec":4,"secAr":"بطاطس محملة","search":"محملة ميكس جبن cheese mix loaded مقلية وصوص جبنة وموزاريلا وشيدر fries, cheese sauce, mozzarella and cheddar","prices":[["S",45],["M",70],["L",95]]},{"id":48,"name":"حواوشي لحمة","en":"Beef Hawawshi","sec":5,"secAr":"عيش البطاطس","search":"حواوشي لحمة beef hawawshi عيش بطاطس محشي لحمة مفرومة، على الجريل potato bread stuffed with minced beef, grilled","prices":[["",55]]},{"id":49,"name":"حواوشي سجق","en":"Sausage Hawawshi","sec":5,"secAr":"عيش البطاطس","search":"حواوشي سجق sausage hawawshi عيش بطاطس محشي سجق وجبنة، على الجريل potato bread stuffed with sausage and cheese","prices":[["",55]]},{"id":50,"name":"حواوشي فراخ","en":"Chicken Hawawshi","sec":5,"secAr":"عيش البطاطس","search":"حواوشي فراخ chicken hawawshi عيش بطاطس محشي فراخ، على الجريل potato bread stuffed with chicken, grilled","prices":[["",50]]},{"id":51,"name":"حواوشي جبنة","en":"Cheese Hawawshi","sec":5,"secAr":"عيش البطاطس","search":"حواوشي جبنة cheese hawawshi عيش بطاطس محشي جبنة، على الجريل potato bread stuffed with cheese, grilled","prices":[["",40]]},{"id":52,"name":"بوريك بطاطس","en":"Potato Borek","sec":5,"secAr":"عيش البطاطس","search":"بوريك بطاطس potato borek رول جلاش محشي بطاطس متبلة، من غير جبنة filo roll, spiced potato, no cheese","prices":[["",40]]},{"id":53,"name":"بوريك بطاطس بالجبنة","en":"Potato Cheese Borek","sec":5,"secAr":"عيش البطاطس","search":"بوريك بطاطس بالجبنة potato cheese borek رول جلاش محشي بطاطس وميكس جبن filo roll stuffed with potato and cheese mix","prices":[["",45]]},{"id":54,"name":"بوريك بطاطس بالفراخ","en":"Chicken Potato Borek","sec":5,"secAr":"عيش البطاطس","search":"بوريك بطاطس بالفراخ chicken potato borek رول جلاش محشي بطاطس وفراخ وجبنة filo roll stuffed with potato, chicken, cheese","prices":[["",55]]},{"id":55,"name":"بوريك بطاطس باللحمة","en":"Beef Potato Borek","sec":5,"secAr":"عيش البطاطس","search":"بوريك بطاطس باللحمة beef potato borek رول جلاش محشي بطاطس ولحمة وجبنة filo roll stuffed with potato, beef, cheese","prices":[["",55]]},{"id":56,"name":"عجة بطاطس بالبيض والجبنة","en":"Potato Egg Cheese Omelette","sec":5,"secAr":"عيش البطاطس","search":"عجة بطاطس بالبيض والجبنة potato egg cheese omelette مكعبات بطاطس وفلفل وبيض وجبنة على الوش potato cubes, pepper, egg, cheese on top","prices":[["",45]]},{"id":57,"name":"فطائر بطاطس بالجبنة","en":"Potato Cheese Flatbread","sec":5,"secAr":"عيش البطاطس","search":"فطائر بطاطس بالجبنة potato cheese flatbread فطيرة عيش بطاطس محشية جبنة بيضا potato-bread flatbread stuffed with white cheese","prices":[["",40]]},{"id":58,"name":"رقاق بطاطس بالجبنة","en":"Potato Cheese Ruqaq","sec":5,"secAr":"عيش البطاطس","search":"رقاق بطاطس بالجبنة potato cheese ruqaq رقاق محشي بطاطس وموزاريلا، على الجريل ruqaq stuffed with potato and mozzarella","prices":[["",45]]},{"id":59,"name":"بطاطس محشية باللحمة","en":"Beef Stuffed Potatoes","sec":5,"secAr":"عيش البطاطس","search":"بطاطس محشية باللحمة beef stuffed potatoes بطاطس محشية لحمة بصوص طماطم potatoes stuffed with beef in tomato sauce","prices":[["",60]]},{"id":60,"name":"ساندويتش بطاطس سادة","en":"Plain Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس سادة plain potato sandwich رول عيش سوري مقلية وثومية ومخلل، من غير لحوم syrian wrap, fries, garlic sauce, pickles, no meat","prices":[["S",25],["M",35],["L",45]]},{"id":61,"name":"ساندويتش بطاطس بالجبنة","en":"Cheese Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالجبنة cheese potato sandwich رول مقلية وموزاريلا وثومية ومخلل wrap, fries, mozzarella, garlic sauce, pickles","prices":[["S",35],["M",45],["L",55]]},{"id":62,"name":"ساندويتش بطاطس بالفراخ","en":"Chicken Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالفراخ chicken potato sandwich رول مقلية وفراخ مشوية وثومية ومخلل wrap, fries, grilled chicken, garlic sauce, pickles","prices":[["S",50],["M",65],["L",80]]},{"id":63,"name":"ساندويتش بطاطس باللحمة","en":"Beef Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس باللحمة beef potato sandwich رول مقلية ولحمة مفرومة وثومية ومخلل wrap, fries, minced beef, garlic sauce, pickles","prices":[["S",55],["M",70],["L",85]]},{"id":64,"name":"ساندويتش بطاطس بالسجق","en":"Sausage Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالسجق sausage potato sandwich رول مقلية وسجق مشوي وثومية ومخلل wrap, fries, grilled sausage, garlic sauce, pickles","prices":[["S",50],["M",65],["L",80]]},{"id":65,"name":"ساندويتش بطاطس بالهوت دوج","en":"Hot Dog Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالهوت دوج hot dog potato sandwich رول مقلية وهوت دوج وثومية ومخلل wrap, fries, hot dog, garlic sauce, pickles","prices":[["S",45],["M",60],["L",75]]},{"id":66,"name":"ساندويتش بطاطس بالتونة","en":"Tuna Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالتونة tuna potato sandwich رول مقلية وتونة وذرة وثومية ومخلل wrap, fries, tuna, sweetcorn, garlic sauce, pickles","prices":[["S",45],["M",60],["L",75]]},{"id":67,"name":"ساندويتش بطاطس بالمشروم","en":"Mushroom Potato Sandwich","sec":6,"secAr":"ساندويتش بطاطس","search":"ساندويتش بطاطس بالمشروم mushroom potato sandwich رول مقلية ومشروم كريمي وثومية ومخلل wrap, fries, creamy mushroom, garlic sauce, pickles","prices":[["S",45],["M",60],["L",75]]},{"id":68,"name":"قوارب بطاطس بالفراخ والجبنة","en":"Chicken Cheese Potato Boats","sec":7,"secAr":"مخبوزة ومهروسة","search":"قوارب بطاطس بالفراخ والجبنة chicken cheese potato boats أنصاف بطاطس مخبوزة محشية فراخ وجبنة baked potato halves, chicken and cheese","prices":[["S",35],["M",55],["L",75]]},{"id":69,"name":"قوارب بالسجق","en":"Sausage Potato Boats","sec":7,"secAr":"مخبوزة ومهروسة","search":"قوارب بالسجق sausage potato boats أنصاف بطاطس مخبوزة محشية سجق وجبنة baked potato halves, sausage and cheese","prices":[["S",40],["M",60],["L",80]]},{"id":70,"name":"سلطة بطاطس","en":"Potato Salad","sec":7,"secAr":"مخبوزة ومهروسة","search":"سلطة بطاطس potato salad سلطة بطاطس باردة بمايونيز وزبادي ومخلل cold potato salad, mayo, yogurt, pickles","prices":[["S",25],["M",35],["L",45]]},{"id":71,"name":"مهروسة بالجبنة","en":"Cheese Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالجبنة cheese mash مهروسة سخنة بصوص جبنة وموزاريلا hot mashed potato, cheese sauce, mozzarella","prices":[["S",25],["M",40],["L",55]]},{"id":72,"name":"مهروسة بالفراخ","en":"Chicken Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالفراخ chicken mash مهروسة وصوص جبنة وفراخ مشوية على الوش mashed potato, cheese sauce, grilled chicken on top","prices":[["S",50],["M",70],["L",90]]},{"id":73,"name":"مهروسة بالشيش طاووق","en":"Shish Tawook Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالشيش طاووق shish tawook mash مهروسة وصوص جبنة وشيش طاووق على الوش mashed potato, cheese sauce, shish tawook on top","prices":[["S",55],["M",75],["L",95]]},{"id":74,"name":"مهروسة بالفاهيتا","en":"Fajita Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالفاهيتا fajita mash مهروسة وصوص جبنة وفاهيتا فراخ على الوش mashed potato, cheese sauce, chicken fajita on top","prices":[["S",50],["M",70],["L",90]]},{"id":75,"name":"مهروسة بالاستربس","en":"Strips Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالاستربس strips mash مهروسة وصوص جبنة واستربس فراخ على الوش mashed potato, cheese sauce, chicken strips on top","prices":[["S",55],["M",75],["L",95]]},{"id":76,"name":"مهروسة باللحمة","en":"Beef Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة باللحمة beef mash مهروسة وصوص جبنة ولحمة مفرومة على الوش mashed potato, cheese sauce, minced beef on top","prices":[["S",55],["M",75],["L",95]]},{"id":77,"name":"مهروسة بالكفتة المشوية","en":"Kofta Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالكفتة المشوية kofta mash مهروسة وصوص جبنة وكفتة مشوية على الوش mashed potato, cheese sauce, grilled kofta on top","prices":[["S",55],["M",75],["L",95]]},{"id":78,"name":"مهروسة بالسجق","en":"Sausage Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالسجق sausage mash مهروسة وصوص جبنة وسجق مشوي على الوش mashed potato, cheese sauce, grilled sausage on top","prices":[["S",55],["M",75],["L",95]]},{"id":79,"name":"مهروسة بالهوت دوج","en":"Hot Dog Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالهوت دوج hot dog mash مهروسة وصوص جبنة وهوت دوج على الوش mashed potato, cheese sauce, hot dog on top","prices":[["S",45],["M",65],["L",85]]},{"id":80,"name":"مهروسة بالتونة","en":"Tuna Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالتونة tuna mash مهروسة وصوص جبنة وتونة وذرة على الوش mashed potato, cheese sauce, tuna and sweetcorn on top","prices":[["S",45],["M",65],["L",85]]},{"id":81,"name":"مهروسة بالجمبري","en":"Shrimp Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالجمبري shrimp mash مهروسة وصوص جبنة وجمبري بالثوم على الوش mashed potato, cheese sauce, garlic shrimp on top","prices":[["S",60],["M",85],["L",110]]},{"id":82,"name":"مهروسة بالمشروم الكريمي","en":"Creamy Mushroom Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالمشروم الكريمي creamy mushroom mash مهروسة وصوص جبنة ومشروم كريمي على الوش mashed potato, cheese sauce, creamy mushroom on top","prices":[["S",45],["M",65],["L",85]]},{"id":83,"name":"مهروسة بالخضار المشكل","en":"Veggie Mash","sec":7,"secAr":"مخبوزة ومهروسة","search":"مهروسة بالخضار المشكل veggie mash مهروسة وصوص جبنة وخضار مشكل على الوش mashed potato, cheese sauce, mixed vegetables on top","prices":[["S",35],["M",50],["L",65]]},{"id":84,"name":"شوربة بطاطس بالجبنة","en":"Potato Cheese Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالجبنة potato cheese soup شوربة بطاطس كريمي سخنة وجبنة على الوش hot creamy potato soup, cheese on top","prices":[["",35]]},{"id":85,"name":"شوربة بطاطس بالمشروم","en":"Potato Mushroom Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالمشروم potato mushroom soup شوربة بطاطس كريمي سخنة ومشروم على الوش hot creamy potato soup, mushroom on top","prices":[["",45]]},{"id":86,"name":"شوربة بطاطس بالفراخ الكريمي","en":"Creamy Chicken Potato Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالفراخ الكريمي creamy chicken potato soup شوربة بطاطس كريمي وفراخ على الوش creamy potato soup, chicken on top","prices":[["",50]]},{"id":87,"name":"شوربة بطاطس باللحمة","en":"Potato Beef Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس باللحمة potato beef soup شوربة بطاطس كريمي ولحمة مفرومة على الوش creamy potato soup, minced beef on top","prices":[["",55]]},{"id":88,"name":"شوربة بطاطس بالجمبري","en":"Potato Shrimp Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالجمبري potato shrimp soup شوربة بطاطس كريمي وجمبري على الوش creamy potato soup, shrimp on top","prices":[["",65]]},{"id":89,"name":"شوربة بطاطس بالبصل","en":"Potato Onion Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالبصل potato onion soup شوربة بطاطس كريمي وبصل مكرمل على الوش creamy potato soup, caramelized onion on top","prices":[["",40]]},{"id":90,"name":"شوربة بطاطس بالثوم","en":"Potato Garlic Soup","sec":8,"secAr":"شوربة البطاطس","search":"شوربة بطاطس بالثوم potato garlic soup شوربة بطاطس كريمي وثوم محمص على الوش creamy potato soup, roasted garlic on top","prices":[["",40]]},{"id":91,"name":"فيشيسواز","en":"Vichyssoise","sec":8,"secAr":"شوربة البطاطس","search":"فيشيسواز vichyssoise شوربة بطاطس كريمي باردة، تتقدم ساقعة cold creamy potato soup, served chilled","prices":[["",40]]},{"id":92,"name":"وجبة باتو الطالب","en":"BATO Student Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو الطالب bato student meal كومبير كلاسيك أو خضار أو جبنة ومقلية وصودا s kumpir (classic/veggie/cheese), s fries, soda","prices":[["",50]]},{"id":93,"name":"وجبة باتو الكومبير","en":"BATO Kumpir Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو الكومبير bato kumpir meal كومبير كلاسيك أو خضار أو جبنة ومقلية وصودا m kumpir (classic/veggie/cheese), s fries, soda","prices":[["",75]]},{"id":94,"name":"وجبة باتو الصحاب","en":"BATO Friends Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو الصحاب bato friends meal 3 كومبير ومقلية و3 صودا 3 m kumpir, l fries, 3 sodas","prices":[["",220]]},{"id":96,"name":"وجبة باتو مهروسة","en":"BATO Mash Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو مهروسة bato mash meal مهروسة فراخ ومقلية وصودا m chicken mash, s fries, soda","prices":[["",95]]},{"id":97,"name":"وجبة باتو حواوشي","en":"BATO Hawawshi Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو حواوشي bato hawawshi meal حواوشي لحمة واحد ومقلية وصودا one beef hawawshi, s fries, soda","prices":[["",95]]},{"id":98,"name":"وجبة باتو سموزي","en":"BATO Smoothie Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو سموزي bato smoothie meal كومبير وسموزي واحد تختار طعمه s kumpir and one smoothie of your choice","prices":[["",85]]},{"id":99,"name":"وجبة باتو محملة","en":"BATO Loaded Meal","sec":9,"secAr":"وجبات باتو","search":"وجبة باتو محملة bato loaded meal محملة فراخ أو لحمة وصودا وآيس كريم s loaded (chicken or beef), soda, ice cream","prices":[["",85]]},{"id":100,"name":"وجبة فطار باتو البيض","en":"BATO Egg Breakfast","sec":9,"secAr":"وجبات باتو","search":"وجبة فطار باتو البيض bato egg breakfast عجة بطاطس بالبيض والجبنة وشاي مصري potato egg cheese omelette and a egyptian tea","prices":[["",55]]},{"id":101,"name":"وجبة فطار باتو الحواوشي","en":"BATO Hawawshi Breakfast","sec":9,"secAr":"وجبات باتو","search":"وجبة فطار باتو الحواوشي bato hawawshi breakfast حواوشي جبنة واحد وسموزي برتقال one cheese hawawshi and an orange smoothie","prices":[["",75]]},{"id":102,"name":"وجبة فطار باتو الساندويتش","en":"BATO Sandwich Breakfast","sec":9,"secAr":"وجبات باتو","search":"وجبة فطار باتو الساندويتش bato sandwich breakfast ساندويتش بطاطس بالجبنة وقهوة تركي s cheese potato sandwich and turkish coffee","prices":[["",50]]},{"id":103,"name":"وجبة فطار باتو الشوربة","en":"BATO Soup Breakfast","sec":9,"secAr":"وجبات باتو","search":"وجبة فطار باتو الشوربة bato soup breakfast شوربة بطاطس بالجبنة وفطيرة جبنة وشاي potato cheese soup, cheese flatbread, tea","prices":[["",85]]},{"id":104,"name":"وجبة باتو السرية","en":"BATO Secret Meal","sec":10,"secAr":"أسرار باتو","search":"وجبة باتو السرية bato secret meal حواوشي لحمة جوه كومبير وجبنة ومقلية وسموزي beef hawawshi inside kumpir, cheese, fries, smoothie","prices":[["",120]]},{"id":105,"name":"بركان باتو السري","en":"BATO Secret Volcano","sec":10,"secAr":"أسرار باتو","search":"بركان باتو السري bato secret volcano كومبير بصوص جبنة سخن في النص وفراخ ولحمة وسجق وجمبري حواليه kumpir, hot cheese sauce crater, chicken, beef, sausage, shrimp","prices":[["",130]]},{"id":106,"name":"صندوق باتو السري","en":"BATO Secret Box","sec":10,"secAr":"أسرار باتو","search":"صندوق باتو السري bato secret box عيش بطاطس مقفول جواه مقلية وفراخ ولحمة وجبنة وصوص سري closed potato bread, fries, chicken, beef, cheese, secret sauce","prices":[["",110]]},{"id":107,"name":"كنز باتو السري","en":"BATO Secret Treasure","sec":10,"secAr":"أسرار باتو","search":"كنز باتو السري bato secret treasure قوارب بطاطس محشية كرات جبنة وفراخ وجمبري وموزاريلا potato boats, cheese balls, chicken, shrimp, mozzarella","prices":[["",115]]},{"id":108,"name":"بطاطساية الآيس كريم الحادقة","en":"Savoury Ice Cream Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية الآيس كريم الحادقة savoury ice cream potato كومبير سخن ومهروسة شكلها آيس كريم وصوص جبنة وتورنيدو hot kumpir, mashed scoop, cheese sauce, tornado potato","prices":[["",95]]},{"id":109,"name":"كيكة باتو السرية","en":"BATO Secret Cake","sec":10,"secAr":"أسرار باتو","search":"كيكة باتو السرية bato secret cake طبقات مهروسة ولحمة ومقلية وجبنة وصوص جبنة layers of mash, beef, fries, cheese and cheese sauce","prices":[["",120]]},{"id":110,"name":"بطاطساية جوه بطاطساية","en":"Potato Inside a Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية جوه بطاطساية potato inside a potato بطاطساية مخبوزة جواها بطاطساية أصغر وكرة جبنة وموزاريلا baked potato, smaller potato and cheese ball inside, mozzarella","prices":[["",110]]},{"id":111,"name":"سوشي باتو","en":"BATO Sushi","sec":10,"secAr":"أسرار باتو","search":"سوشي باتو bato sushi رول عيش بطاطس متقطع دواير ومقلية وفراخ وجبنة وصوص سري potato bread roll slices, fries, chicken, cheese, secret sauce","prices":[["",95]]},{"id":112,"name":"بيتزا البطاطساية","en":"Potato Pizza","sec":10,"secAr":"أسرار باتو","search":"بيتزا البطاطساية potato pizza بطاطساية مفتوحة بصوص طماطم وموزاريلا وفراخ وسجق من غير عجينة opened potato, tomato sauce, mozzarella, chicken, sausage, no dough","prices":[["",115]]},{"id":113,"name":"برجر البطاطساية","en":"Potato Burger","sec":10,"secAr":"أسرار باتو","search":"برجر البطاطساية potato burger بطاطس مخبوزة مكان العيش ولحمة وجبنة ومقلية وصوص سري baked potato instead of bun, beef, cheese, fries, secret sauce","prices":[["",105]]},{"id":114,"name":"شاورما البطاطساية","en":"Potato Shawarma","sec":10,"secAr":"أسرار باتو","search":"شاورما البطاطساية potato shawarma شرايح بطاطس وفراخ في عيش بطاطس وثومية ومخلل potato slices and chicken, potato bread, garlic sauce, pickles","prices":[["",100]]},{"id":115,"name":"بطاطساية العيد","en":"BATO Eid Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية العيد bato eid potato كومبير بشكل موسمي وموزاريلا وخضار وصوص جبنة seasonal-shaped kumpir, mozzarella, vegetables, cheese sauce","prices":[["",110]]},{"id":116,"name":"بطاطساية الكنافة","en":"Kunafa Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية الكنافة kunafa potato بطاطساية بشعر بطاطس مقرمش وجبنة سايحة وصوص سري crispy shredded potato, melted cheese, secret sauce","prices":[["",105]]},{"id":117,"name":"فتة باتو السرية","en":"BATO Secret Fatta","sec":10,"secAr":"أسرار باتو","search":"فتة باتو السرية bato secret fatta عيش بطاطس محمص ومقلية ومهروسة ولحمة وثومية وموزاريلا toasted potato bread, fries, mash, beef, garlic sauce, mozzarella","prices":[["",100]]},{"id":118,"name":"بطاطساية الشوكولاتة الحادقة","en":"Savoury Chocolate Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية الشوكولاتة الحادقة savoury chocolate potato كومبير بصوص باربكيو وجبنة غامق وكرات جبنة kumpir, dark bbq cheese sauce, cheese balls","prices":[["",110]]},{"id":119,"name":"خيمة باتو","en":"BATO Tent","sec":10,"secAr":"أسرار باتو","search":"خيمة باتو bato tent بطاطساية كبيرة جواها فراخ ولحمة وجمبري وخضار وموزاريلا large potato, chicken, beef, shrimp, vegetables, mozzarella","prices":[["",130]]},{"id":120,"name":"بطاطساية الكشري","en":"Koshari Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية الكشري koshari potato كومبير ومقلية ولحمة وبصل مقرمش وصوص طماطم حار وثوم kumpir, fries, beef, crispy onion, hot tomato and garlic sauce","prices":[["",95]]},{"id":121,"name":"طاجن باتو السري","en":"BATO Secret Tagine","sec":10,"secAr":"أسرار باتو","search":"طاجن باتو السري bato secret tagine مهروسة وفراخ وجمبري وجبنة ووش عيش بطاطس مقفول mash, chicken, shrimp, cheese, sealed potato bread top","prices":[["",125]]},{"id":122,"name":"سفينة باتو","en":"BATO Ship","sec":10,"secAr":"أسرار باتو","search":"سفينة باتو bato ship بطاطساية مركب وشراع تورنيدو وفراخ ولحمة وجمبري وجبنة potato boat, tornado sail, chicken, beef, shrimp, cheese","prices":[["",130]]},{"id":123,"name":"بطاطساية المحشي","en":"Mahshi Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية المحشي mahshi potato بطاطساية محشية لحمة وخضار وصوص طماطم وموزاريلا stuffed potato, beef, vegetables, tomato sauce, mozzarella","prices":[["",100]]},{"id":124,"name":"كوباية باتو السرية","en":"BATO Secret Cup","sec":10,"secAr":"أسرار باتو","search":"كوباية باتو السرية bato secret cup طبقات مقلية ولحمة وصوص جبنة ومهروسة وفراخ layers of fries, beef, cheese sauce, mash and chicken","prices":[["",95]]},{"id":125,"name":"بطاطساية الفرح","en":"BATO Celebration Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية الفرح bato celebration potato كومبير قلب نصه فراخ ونصه لحمة وموزاريلا في النص heart kumpir, chicken half, beef half, mozzarella center","prices":[["",140]]},{"id":126,"name":"قنبلة باتو","en":"BATO Bomb","sec":10,"secAr":"أسرار باتو","search":"قنبلة باتو bato bomb كرة بطاطس مقلية كبيرة جواها فراخ وجبنة وصوص سري large fried potato ball, chicken, cheese, secret sauce","prices":[["",95]]},{"id":127,"name":"بطاطساية البوصلة","en":"BATO Compass Potato","sec":10,"secAr":"أسرار باتو","search":"بطاطساية البوصلة bato compass potato كومبير متقسم فراخ ولحمة وتونة وخضار وموزاريلا في النص kumpir quarters, chicken, beef, tuna, vegetables, mozzarella center","prices":[["",130]]},{"id":128,"name":"برج باتو السري","en":"BATO Secret Tower","sec":10,"secAr":"أسرار باتو","search":"برج باتو السري bato secret tower طبقات مقلية ومهروسة وفراخ ولحمة وجبنة سايحة layers of fries, mash, chicken, beef and melted cheese","prices":[["",125]]},{"id":129,"name":"روليت باتو","en":"BATO Roulette","sec":10,"secAr":"أسرار باتو","search":"روليت باتو bato roulette كرات جبنة بطاطس وواحدة منها بصوص سري حار potato cheese balls, one with hot secret sauce","prices":[["",85]]},{"id":130,"name":"طبق باتو الطاير","en":"BATO Flying Saucer","sec":10,"secAr":"أسرار باتو","search":"طبق باتو الطاير bato flying saucer قرص عيش بطاطس جواه مقلية وفراخ وجبنة سايحة potato bread disc, fries, chicken, melted cheese","prices":[["",105]]},{"id":131,"name":"غواصة باتو","en":"BATO Submarine","sec":10,"secAr":"أسرار باتو","search":"غواصة باتو bato submarine بطاطساية طويلة محشية جمبري وفراخ وصوص جبنة وموزاريلا long potato, shrimp, chicken, cheese sauce, mozzarella","prices":[["",135]]},{"id":132,"name":"ليمون نعناع","en":"Lemon Mint","sec":11,"secAr":"مشروبات باتو","search":"ليمون نعناع lemon mint ليمون ونعناع مثلج iced lemon and mint","prices":[["",40]]},{"id":133,"name":"كركديه","en":"Karkadeh","sec":11,"secAr":"مشروبات باتو","search":"كركديه karkadeh كركديه ساقع مثلج iced hibiscus","prices":[["",25]]},{"id":134,"name":"موهيتو ليمون نعناع","en":"Lemon Mint Mojito","sec":11,"secAr":"مشروبات باتو","search":"موهيتو ليمون نعناع lemon mint mojito سفن أب وليمون ونعناع وتلج، من غير كحول 7up, lemon, mint and ice, no alcohol","prices":[["",40]]},{"id":135,"name":"شاي خوخ مثلج","en":"Peach Iced Tea","sec":11,"secAr":"مشروبات باتو","search":"شاي خوخ مثلج peach iced tea شاي خوخ مثلج جاهز على تلج ready peach iced tea over ice","prices":[["",30]]},{"id":136,"name":"سموزي برتقال","en":"Orange Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي برتقال orange smoothie برتقال ولبن ساقع من الخلاط orange and cold milk, blended","prices":[["",50]]},{"id":137,"name":"سموزي جوافة","en":"Guava Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي جوافة guava smoothie جوافة ولبن ساقع من الخلاط guava and cold milk, blended","prices":[["",50]]},{"id":138,"name":"سموزي موز فراولة","en":"Banana Strawberry Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي موز فراولة banana strawberry smoothie موز وفراولة ولبن ساقع من الخلاط banana, strawberry and cold milk, blended","prices":[["",50]]},{"id":139,"name":"سموزي مانجو","en":"Mango Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي مانجو mango smoothie مانجو ولبن ساقع من الخلاط mango and cold milk, blended","prices":[["",50]]},{"id":140,"name":"سموزي فراولة","en":"Strawberry Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي فراولة strawberry smoothie فراولة ولبن ساقع من الخلاط strawberry and cold milk, blended","prices":[["",50]]},{"id":141,"name":"سموزي موز","en":"Banana Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي موز banana smoothie موز ولبن ساقع من الخلاط banana and cold milk, blended","prices":[["",45]]},{"id":142,"name":"سموزي أناناس موز","en":"Pineapple Banana Smoothie","sec":11,"secAr":"مشروبات باتو","search":"سموزي أناناس موز pineapple banana smoothie أناناس وموز ولبن ساقع من الخلاط pineapple, banana and cold milk, blended","prices":[["",50]]},{"id":143,"name":"برتقال فريش","en":"Fresh Orange Juice","sec":11,"secAr":"مشروبات باتو","search":"برتقال فريش عصير fresh orange juice برتقال فريش معصور ساقع fresh-squeezed cold orange","prices":[["",45]]},{"id":144,"name":"عصير مانجو","en":"Mango Juice","sec":11,"secAr":"مشروبات باتو","search":"عصير مانجو mango juice مانجو ساقعة من الخلاط cold mango, blended","prices":[["",55]]},{"id":145,"name":"عصير فراولة","en":"Strawberry Juice","sec":11,"secAr":"مشروبات باتو","search":"عصير فراولة strawberry juice فراولة ساقعة من الخلاط cold strawberry, blended","prices":[["",50]]},{"id":146,"name":"عصير جوافة","en":"Guava Juice","sec":11,"secAr":"مشروبات باتو","search":"عصير جوافة guava juice جوافة ساقعة من الخلاط cold guava, blended","prices":[["",45]]},{"id":147,"name":"فراولة باللبن","en":"Strawberry Milk","sec":11,"secAr":"مشروبات باتو","search":"فراولة باللبن عصير strawberry milk فراولة ولبن ساقع من الخلاط strawberry and cold milk, blended","prices":[["",45]]},{"id":148,"name":"موز باللبن","en":"Banana Milk","sec":11,"secAr":"مشروبات باتو","search":"موز باللبن عصير banana milk موز ولبن ساقع من الخلاط banana and cold milk, blended","prices":[["",45]]},{"id":149,"name":"أناناس جاهز","en":"Pineapple Juice","sec":11,"secAr":"مشروبات باتو","search":"أناناس جاهز عصير pineapple juice عصير أناناس جاهز ساقع chilled ready pineapple juice","prices":[["",35]]},{"id":150,"name":"مشروب غازي","en":"Soft Drink Can","sec":11,"secAr":"مشروبات باتو","search":"مشروب غازي soft drink can مشروب غازي ساقع تختار نوعه chilled soda of your choice","prices":[["",15]]},{"id":151,"name":"مياه صغيرة","en":"Small Water","sec":11,"secAr":"مشروبات باتو","search":"مياه صغيرة small water مياه معدنية ساقعة cold mineral water","prices":[["",10]]},{"id":152,"name":"مياه كبيرة","en":"Large Water","sec":11,"secAr":"مشروبات باتو","search":"مياه كبيرة large water مياه معدنية ساقعة cold mineral water","prices":[["",15]]},{"id":153,"name":"آيس كوفي","en":"Iced Coffee","sec":11,"secAr":"مشروبات باتو","search":"آيس كوفي iced coffee قهوة سريعة ولبن ساقع وتلج instant coffee, cold milk and ice","prices":[["",35]]},{"id":154,"name":"قهوة تركي","en":"Turkish Coffee","sec":11,"secAr":"مشروبات باتو","search":"قهوة تركي turkish coffee قهوة تركي، سادة أو مظبوط أو زيادة turkish coffee, sugar as you like","prices":[["",20]]},{"id":155,"name":"قهوة باللبن","en":"Coffee with Milk","sec":11,"secAr":"مشروبات باتو","search":"قهوة باللبن coffee with milk قهوة بلبن سخن coffee with hot milk","prices":[["",30]]},{"id":156,"name":"شاي مصري","en":"Egyptian Tea","sec":11,"secAr":"مشروبات باتو","search":"شاي مصري egyptian tea شاي مصري سخن، سادة أو بالنعناع hot egyptian tea, plain or with mint","prices":[["",15]]},{"id":157,"name":"شاي أخضر","en":"Green Tea","sec":11,"secAr":"مشروبات باتو","search":"شاي أخضر green tea شاي أخضر سخن hot green tea","prices":[["",15]]},{"id":158,"name":"كابتشينو","en":"Cappuccino","sec":11,"secAr":"مشروبات باتو","search":"كابتشينو cappuccino كابتشينو سخن برغوة لبن hot cappuccino with milk foam","prices":[["",25]]},{"id":159,"name":"لاتيه","en":"Latte","sec":11,"secAr":"مشروبات باتو","search":"لاتيه latte قهوة بلبن سخن ورغوة خفيفة coffee with hot milk and light foam","prices":[["",25]]},{"id":160,"name":"هوت شوكلت","en":"Hot Chocolate","sec":11,"secAr":"مشروبات باتو","search":"هوت شوكلت hot chocolate كاكاو سخن بلبن hot cocoa with milk","prices":[["",30]]},{"id":161,"name":"ينسون","en":"Anise Tea","sec":11,"secAr":"مشروبات باتو","search":"ينسون anise tea ينسون سخن hot anise","prices":[["",15]]},{"id":162,"name":"آيس كريم فانيليا","en":"Vanilla Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم فانيليا vanilla ice cream آيس كريم فانيليا cup with scoop of vanilla ice cream","prices":[["",35]]},{"id":163,"name":"آيس كريم شوكولاتة","en":"Chocolate Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم شوكولاتة chocolate ice cream آيس كريم شوكولاتة cup with scoop of chocolate ice cream","prices":[["",35]]},{"id":164,"name":"آيس كريم مانجو","en":"Mango Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم مانجو mango ice cream آيس كريم مانجو cup with scoop of mango ice cream","prices":[["",35]]},{"id":165,"name":"آيس كريم فراولة","en":"Strawberry Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم فراولة strawberry ice cream آيس كريم فراولة cup with scoop of strawberry ice cream","prices":[["",35]]},{"id":166,"name":"آيس كريم ليمون","en":"Lemon Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم ليمون lemon ice cream آيس كريم ليمون cup with scoop of lemon ice cream","prices":[["",35]]},{"id":167,"name":"آيس كريم كراميل","en":"Caramel Ice Cream","sec":12,"secAr":"حلويات باتو","search":"آيس كريم كراميل caramel ice cream آيس كريم كراميل cup with scoop of caramel ice cream","prices":[["",35]]},{"id":168,"name":"ميلك شيك فانيليا","en":"Vanilla Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك فانيليا vanilla milkshake آيس كريم فانيليا ولبن ساقع من الخلاط vanilla ice cream and cold milk, blended","prices":[["",50]]},{"id":169,"name":"ميلك شيك شوكولاتة","en":"Chocolate Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك شوكولاتة chocolate milkshake آيس كريم شوكولاتة ولبن ساقع من الخلاط chocolate ice cream and cold milk, blended","prices":[["",50]]},{"id":170,"name":"ميلك شيك فراولة","en":"Strawberry Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك فراولة strawberry milkshake آيس كريم فراولة ولبن ساقع من الخلاط strawberry ice cream and cold milk, blended","prices":[["",50]]},{"id":171,"name":"ميلك شيك مانجو","en":"Mango Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك مانجو mango milkshake آيس كريم مانجو ولبن ساقع من الخلاط mango ice cream and cold milk, blended","prices":[["",50]]},{"id":172,"name":"ميلك شيك موز","en":"Banana Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك موز banana milkshake آيس كريم فانيليا وموز ولبن ساقع من الخلاط vanilla ice cream, banana and cold milk, blended","prices":[["",50]]},{"id":173,"name":"ميلك شيك كراميل","en":"Caramel Milkshake","sec":12,"secAr":"حلويات باتو","search":"ميلك شيك كراميل caramel milkshake آيس كريم كراميل ولبن ساقع من الخلاط caramel ice cream and cold milk, blended","prices":[["",55]]}];
+/* Item extras: same list/prices as the app (proposals Mohamed approved to upload). */
+const BATO_EXTRAS=[
+{id:'mozzarella',name:'موزاريلا زيادة',price:15,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'cheese-sauce',name:'صوص جبنة',price:10,secs:[1,2,3,4,5,6,7,8,9,10]},
+{id:'bato-sauce',name:'صوص باتو',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'chicken',name:'فراخ زيادة',price:25,secs:[1,2,4,5,6,7,8,9,10]},
+{id:'meat',name:'لحمة زيادة',price:30,secs:[1,2,4,5,6,7,8,9,10]},
+{id:'veg',name:'خضار زيادة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'olives',name:'زيتون زيادة',price:10,secs:[1,2,4,5,6,7,9,10]},
+{id:'corn',name:'ذرة زيادة',price:10,secs:[1,2,4,6,7,9,10]},
+{id:'crispy',name:'بطاطس مقرمشة',price:10,secs:[1,2,3,4,5,6,7,9,10]},
+{id:'egg',name:'بيض زيادة',price:10,secs:[3,5,6,7,9,10]},
+{id:'tuna',name:'تونة زيادة',price:25,secs:[1,4,6,7,10]},
+{id:'shrimp',name:'جمبري زيادة',price:35,secs:[1,7,8,10]},
+{id:'mint',name:'نعناع زيادة',price:5,secs:[11]},
+{id:'lemon',name:'ليمون زيادة',price:5,secs:[11]},
+{id:'honey',name:'عسل زيادة',price:10,secs:[11,12]},
+{id:'chocolate-sauce',name:'صوص شوكولاتة',price:10,secs:[12]},
+{id:'caramel-sauce',name:'صوص كراميل',price:10,secs:[12]},
+{id:'ice-scoop',name:'بولة آيس كريم زيادة',price:20,secs:[12]}];
+const KEY='batoAdminOrdersV1',CUST='batoOrdersV1',PINKEY='batoAdminPinV1',CARTKEY='batoPosCartV1';
+const STATUS={received:'تم الاستلام',preparing:'بيتحضّر',out:'خرج / جاهز',done:'وصل / تم',cancelled:'اتلغى'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>((Math.round((+n||0)*100)/100).toLocaleString('ar-EG'))+' ج.م';
+function read(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,300)))}catch(e){}}
+let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',2600)}
+
+/* ---------- menu ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06FF ]/g,' ').replace(/\s+/g,' ').trim();
+MENU.forEach(it=>it._hay=norm(it.name+' '+it.en+' '+it.secAr+' '+it.search));
+const secs=[...new Map(MENU.map(x=>[x.sec,x.secAr])).entries()].sort((a,b)=>a[0]-b[0]);
+let curSec=0;
+$('#secs').innerHTML='<button type="button" data-sec="0" class="on">الكل</button>'+secs.map(([n,t])=>'<button type="button" data-sec="'+n+'">'+esc(t)+'</button>').join('');
+$('#secs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;curSec=+b.dataset.sec;
+ document.querySelectorAll('#secs button').forEach(x=>x.classList.toggle('on',x===b));renderMenu()});
+function renderMenu(){
+ const q=norm($('#search').value),toks=q?q.split(' '):[];
+ const list=MENU.filter(it=>(!curSec||it.sec===curSec)&&toks.every(t=>it._hay.includes(t)));
+ $('#count').textContent=list.length+' صنف'+(q?' — نتيجة البحث':'');
+ $('#noRes').hidden=list.length>0;
+ $('#grid').innerHTML=list.map(it=>'<button type="button" class="item" data-id="'+it.id+'"><b>'+esc(it.name)+'</b><small>'+esc(it.en)+' · '+esc(it.secAr)+'</small><span class="pr">'+it.prices.map(p=>(p[0]?p[0]+' ':'')+p[1]).join(' / ')+' ج.م</span></button>').join('');
+}
+$('#search').addEventListener('input',renderMenu);
+$('#clearSearch').onclick=()=>{$('#search').value='';renderMenu();$('#search').focus()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();showTab('pos');$('#search').focus()}
+ if(e.key==='Escape')closeModal();
+});
+
+/* ---------- cart ---------- */
+let cart=[];try{cart=JSON.parse(localStorage.getItem(CARTKEY)||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+let orderType='صالة',payMethod='كاش';
+const extraById=id=>BATO_EXTRAS.find(x=>x.id===id);
+function saveCart(){try{localStorage.setItem(CARTKEY,JSON.stringify(cart))}catch(e){}}
+function lineTotal(l){return l.num*l.qty}
+function totals(){
+ const sub=cart.reduce((a,l)=>a+lineTotal(l),0);
+ const disc=Math.min(sub,Math.max(0,+$('#fDiscount').value||0));
+ const fee=orderType==='توصيل'?Math.max(0,+$('#fFee').value||0):0;
+ return{sub,disc,fee,grand:sub-disc+fee};
+}
+function renderCart(){
+ $('#cartLines').innerHTML=cart.length?cart.map((l,i)=>{
+  const ex=(l.extras||[]).map(x=>'+ '+esc(x.name)+' ('+x.price+')').join(' · ');
+  return '<div class="line"><div class="top"><div class="nm">'+esc(l.name)+(l.size?' ('+esc(l.size)+')':'')
+   +'<small>'+money(l.num)+' للواحد'+(ex?'<br>'+ex:'')+'</small></div><b>'+money(lineTotal(l))+'</b>'
+   +'<button type="button" class="rm" data-rm="'+i+'" aria-label="امسح">✕</button></div>'
+   +'<span class="qty"><button type="button" data-dec="'+i+'">−</button><b>'+l.qty+'</b><button type="button" data-inc="'+i+'">+</button></span></div>';
+ }).join(''):'<div class="empty">الفاتورة فاضية 🥔<br>دوس على أي صنف عشان تضيفه</div>';
+ const t=totals();
+ $('#tSub').textContent=money(t.sub);
+ $('#tDiscRow').hidden=!t.disc;$('#tDisc').textContent='− '+money(t.disc);
+ $('#tFeeRow').hidden=!t.fee;$('#tFee').textContent=money(t.fee);
+ $('#tGrand').textContent=money(t.grand);
+ const paid=+$('#fPaid').value||0;
+ $('#changeOut').textContent=paid?money(Math.max(0,paid-t.grand))+(paid<t.grand?' (ناقص '+money(t.grand-paid)+')':''):'0 ج.م';
+ $('#checkoutBtn').disabled=!cart.length;$('#checkoutNoPrint').disabled=!cart.length;
+ saveCart();
+}
+$('#cartLines').addEventListener('click',e=>{
+ const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),rm=e.target.closest('[data-rm]');
+ if(inc)cart[+inc.dataset.inc].qty=Math.min(99,cart[+inc.dataset.inc].qty+1);
+ else if(dec){const l=cart[+dec.dataset.dec];l.qty--;if(l.qty<1)cart.splice(+dec.dataset.dec,1)}
+ else if(rm)cart.splice(+rm.dataset.rm,1);
+ else return;
+ renderCart();
+});
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b)})}
+seg('#typeSeg',b=>{orderType=b.dataset.type;const d=orderType==='توصيل';
+ $('#addrWrap').hidden=!d;$('#feeWrap').hidden=!d;renderCart()});
+seg('#paySeg',b=>{payMethod=b.dataset.pay;renderCart()});
+['fDiscount','fFee','fPaid'].forEach(id=>$('#'+id).addEventListener('input',renderCart));
+$('#clearCart').onclick=()=>{if(cart.length&&!confirm('تمسح الفاتورة الحالية؟'))return;resetSale()};
+function resetSale(){
+ cart=[];['fTable','fName','fPhone','fAddress','fNote','fPaid'].forEach(id=>$('#'+id).value='');
+ $('#fDiscount').value=0;$('#fFee').value=0;renderCart();
+}
+
+/* ---------- item modal: size + extras ---------- */
+let modalItem=null,modalSize='';
+function openItem(id){
+ const it=MENU.find(x=>x.id===id);if(!it)return;modalItem=it;
+ modalSize=(it.prices.find(p=>p[0]==='M')||it.prices[0])[0];
+ const extras=BATO_EXTRAS.filter(x=>x.secs.includes(it.sec));
+ $('#sheet').innerHTML='<h2>'+esc(it.name)+'</h2><div class="muted">'+esc(it.en)+' · '+esc(it.secAr)+'</div>'
+  +'<div class="sizes">'+it.prices.map(p=>'<button type="button" data-size="'+esc(p[0])+'" data-price="'+p[1]+'" class="'+(p[0]===modalSize?'on':'')+'">'+(p[0]||'عادي')+'<small>'+p[1]+' ج.م</small></button>').join('')+'</div>'
+  +(extras.length?'<h3 style="margin:6px 0 9px">زوّد على مزاجك 🥔</h3><div class="extras-grid">'
+   +extras.map(x=>'<label class="extra"><input type="checkbox" value="'+x.id+'"><span>'+esc(x.name)+'</span><b>+'+x.price+'</b></label>').join('')+'</div>':'')
+  +'<button type="button" class="btn gold paybtn" id="addBtn"></button>'
+  +'<button type="button" class="btn light paybtn" id="cancelBtn">إلغاء</button>';
+ $('#modal').classList.add('open');
+ const upd=()=>{
+  const base=+($('#sheet .sizes button.on')||{}).dataset.price||0;
+  const ex=[...document.querySelectorAll('#sheet .extra input:checked')].reduce((a,c)=>a+extraById(c.value).price,0);
+  $('#addBtn').textContent='ضيف للفاتورة · '+money(base+ex);
+ };
+ document.querySelectorAll('#sheet .sizes button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#sheet .sizes button').forEach(x=>x.classList.toggle('on',x===b));modalSize=b.dataset.size;upd()});
+ document.querySelectorAll('#sheet .extra input').forEach(c=>c.onchange=upd);
+ $('#cancelBtn').onclick=closeModal;
+ $('#addBtn').onclick=()=>{
+  const base=+$('#sheet .sizes button.on').dataset.price;
+  const exIds=[...document.querySelectorAll('#sheet .extra input:checked')].map(c=>c.value);
+  const extras=exIds.map(id=>{const x=extraById(id);return{name:x.name,price:x.price}});
+  const num=base+extras.reduce((a,x)=>a+x.price,0);
+  const key=extras.map(x=>x.name).sort().join('|');
+  const line=cart.find(l=>l.id===it.id&&l.size===modalSize&&(l.extras||[]).map(x=>x.name).sort().join('|')===key);
+  if(line)line.qty=Math.min(99,line.qty+1);
+  else cart.push({id:it.id,name:it.name,size:modalSize,qty:1,baseNum:base,num,extras});
+  closeModal();renderCart();toast('اتضاف '+it.name+' ✅');
+ };
+ upd();
+}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(+b.dataset.id)});
+
+/* ---------- orders ---------- */
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+function valid(o){return o&&typeof o.code==='string'&&Array.isArray(o.items)&&o.items.length}
+function upsert(o){
+ if(!valid(o))throw new Error('bad');
+ o.status=STATUS[o.status]?o.status:'received';o.ts=+o.ts||Date.now();
+ const all=read(KEY),i=all.findIndex(x=>x.code===o.code);
+ if(i>=0)all[i]={...all[i],...o,status:all[i].status||o.status};else all.unshift(o);
+ write(KEY,all);return o;
+}
+function importText(t){
+ const m=String(t||'').match(/[#?&]order=([A-Za-z0-9_-]+)/)||String(t||'').trim().match(/^([A-Za-z0-9_-]{20,})$/);
+ if(!m)throw new Error('bad');
+ const o=dec(m[1]);o.source=o.source||'واتساب';return upsert(o);
+}
+function orderCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+ return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function checkout(print){
+ if(!cart.length)return;
+ if(orderType==='توصيل'&&!$('#fAddress').value.trim()){toast('اكتب عنوان التوصيل');$('#fAddress').focus();return}
+ const t=totals(),paid=+$('#fPaid').value||0;
+ const o={code:orderCode(),ts:Date.now(),status:'received',source:'كاشير',type:orderType,
+  table:orderType==='صالة'?$('#fTable').value.trim():'',address:orderType==='توصيل'?$('#fAddress').value.trim():'',
+  name:$('#fName').value.trim(),phone:$('#fPhone').value.trim(),note:$('#fNote').value.trim(),
+  items:cart.map(l=>({name:l.name,size:l.size||'',qty:l.qty,baseNum:l.baseNum,num:l.num,extras:l.extras||[]})),
+  subtotal:t.sub,discount:t.disc,deliveryFee:t.fee,total:t.grand,payment:payMethod,
+  paid:paid||t.grand,change:Math.max(0,paid-t.grand)};
+ upsert(o);resetSale();renderOrders();renderReports();
+ toast('اتحفظت فاتورة '+o.code+' ✅');
+ if(print)printInvoice(o.code);
+}
+$('#checkoutBtn').onclick=()=>checkout(true);
+$('#checkoutNoPrint').onclick=()=>checkout(false);
+
+let filter='all';
+function statusLink(o){return new URL('order.html?cream=29#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='20'+d.slice(1);return d}
+function setStatus(code,st){
+ const all=read(KEY),o=all.find(x=>x.code===code);if(!o)return;
+ o.status=st;o.updatedAt=Date.now();write(KEY,all);
+ const cust=read(CUST),c=cust.find(x=>x.code===code);
+ if(c){c.status=st;c.updatedAt=o.updatedAt;write(CUST,cust)}
+ renderOrders();renderReports();
+}
+function renderOrders(){
+ const all=read(KEY);
+ const active=all.filter(o=>['received','preparing','out'].includes(o.status)).length;
+ $('#ordBadge').textContent=active?'('+active+')':'';
+ const counts={all:all.length};Object.keys(STATUS).forEach(k=>counts[k]=all.filter(o=>o.status===k).length);
+ $('#filters').innerHTML=[['all','الكل'],...Object.entries(STATUS)].map(([k,v])=>'<button type="button" data-f="'+k+'" class="'+(filter===k?'on':'')+'">'+v+' ('+(counts[k]||0)+')</button>').join('');
+ const list=all.filter(o=>filter==='all'||o.status===filter);
+ $('#orders').innerHTML=list.length?list.map(o=>{
+  const items=o.items.map(i=>'<li>'+esc(i.qty)+' × '+esc(i.name)+(i.size?' ('+esc(i.size)+')':'')+' = '+money((+i.num||0)*(+i.qty||0))
+   +((i.extras&&i.extras.length)?'<br><span class="muted">+ '+i.extras.map(x=>esc(x.name)+' ('+x.price+')').join(' + ')+'</span>':'')+'</li>').join('');
+  const meta=[o.source,o.type,o.table?'طاولة '+o.table:'',o.address||'',o.name||'',o.phone||'',o.payment?'دفع: '+o.payment:'',o.note?'ملحوظة: '+o.note:''].filter(Boolean).map(esc).join(' · ');
+  const d=phoneDigits(o.phone),link=statusLink(o);
+  const wa=d?'https://wa.me/'+d+'?text='+encodeURIComponent('طلبك في باتو BATO 🥔\nرقم الطلب: '+o.code+'\nالحالة: '+STATUS[o.status]+'\nتابع طلبك: '+link):'';
+  return '<article class="card order"><div class="row"><span class="code">'+esc(o.code)+'</span><span class="badge">'+STATUS[o.status]+'</span>'
+   +'<span class="muted">'+esc(new Date(o.ts).toLocaleString('ar-EG'))+'</span></div>'
+   +'<p class="muted">'+meta+'</p><ul class="items">'+items+'</ul><div style="font-size:19px;font-weight:900">الإجمالي: '+money(o.total)+'</div>'
+   +'<div class="statuses">'+Object.entries(STATUS).map(([k,v])=>'<button type="button" data-code="'+esc(o.code)+'" data-st="'+k+'" class="'+(o.status===k?'on':'')+'">'+v+'</button>').join('')+'</div>'
+   +'<div class="actions"><button type="button" data-print="'+esc(o.code)+'">اطبع الفاتورة 🧾</button>'
+   +(wa?'<a target="_blank" rel="noopener" href="'+wa+'">ابعت الحالة واتساب</a>':'')
+   +'<button type="button" data-copy="'+esc(link)+'">انسخ رابط الحالة</button>'
+   +'<button type="button" data-del="'+esc(o.code)+'">امسح</button></div></article>';
+ }).join(''):'<div class="card empty">مفيش طلبات هنا لسه 🥔</div>';
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderOrders()}});
+$('#orders').addEventListener('click',async e=>{
+ const st=e.target.closest('[data-st]'),pr=e.target.closest('[data-print]'),cp=e.target.closest('[data-copy]'),del=e.target.closest('[data-del]');
+ if(st)setStatus(st.dataset.code,st.dataset.st);
+ else if(pr)printInvoice(pr.dataset.print);
+ else if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.textContent='اتنسخ ✅'}catch(err){prompt('انسخ رابط الحالة',cp.dataset.copy)}}
+ else if(del&&confirm('تمسح الطلب ده من الجهاز؟')){write(KEY,read(KEY).filter(o=>o.code!==del.dataset.del));renderOrders();renderReports()}
+});
+$('#importBtn').onclick=()=>{
+ try{const o=importText($('#importText').value);$('#importMsg').textContent='وصل طلب '+o.code+' ✅ بقى فاتورة في الطلبات.';
+  $('#importText').value='';filter='all';renderOrders();renderReports();toast('وصل طلب واتساب '+o.code+' 🥔')}
+ catch(e){$('#importMsg').textContent='الرابط مش مظبوط، الصق رابط الطلب كامل.'}
+};
+
+/* ---------- invoice print (80mm) ---------- */
+function printInvoice(code){
+ const o=read(KEY).find(x=>x.code===code);if(!o)return;
+ const rows=o.items.map((i,n)=>{
+  const extras=i.extras||[],base=(+i.baseNum||(+i.num||0)-extras.reduce((a,x)=>a+(+x.price||0),0));
+  return '<tr><td><b>'+(n+1)+') '+esc(i.qty)+' × '+esc(i.name)+(i.size?' ('+esc(i.size)+')':'')+'</b><br>سعر الصنف: '+esc(base)+' ج.م'
+   +extras.map(x=>'<div class="extra">+ '+esc(x.name)+': '+esc(x.price)+' ج.م</div>').join('')
+   +'</td><td><b>'+esc((+i.num||0)*(+i.qty||0))+' ج.م</b></td></tr>';
+ }).join('');
+ const meta=[['نوع الطلب',o.type],['رقم الطاولة',o.table],['العنوان',o.address],['الاسم',o.name],['الموبايل',o.phone],['ملحوظة',o.note]]
+  .filter(x=>x[1]).map(x=>'<div>'+esc(x[0])+': '+esc(x[1])+'</div>').join('');
+ const sub=o.subtotal!=null?o.subtotal:o.items.reduce((a,i)=>a+(+i.num||0)*(+i.qty||0),0);
+ let sums='<div>المجموع: '+esc(sub)+' ج.م</div>';
+ if(o.discount)sums+='<div>خصم: − '+esc(o.discount)+' ج.م</div>';
+ if(o.deliveryFee)sums+='<div>رسوم توصيل: '+esc(o.deliveryFee)+' ج.م</div>';
+ sums+='<div class="grand">الإجمالي المستحق: '+esc(o.total)+' ج.م</div>';
+ if(o.payment)sums+='<div>الدفع: '+esc(o.payment)+'</div>';
+ if(o.paid!=null)sums+='<div>المدفوع: '+esc(o.paid)+' ج.م</div>';
+ if(o.change)sums+='<div>الباقي: '+esc(o.change)+' ج.م</div>';
+ $('#printArea').innerHTML='<h1>باتو BATO 🥔</h1><div class="center"><b>فاتورة طلب</b></div><hr>'
+  +'<div>رقم الفاتورة: <b>'+esc(o.code)+'</b></div><div>التاريخ: '+esc(new Date(o.ts).toLocaleString('ar-EG'))+'</div><div>الحالة: '+esc(STATUS[o.status]||o.status)+'</div>'+meta
+  +'<hr><table>'+rows+'</table><hr>'+sums+'<hr><div class="center">شكرًا لطلبك من باتو BATO 🥔</div>';
+ setTimeout(()=>window.print(),50);
+}
+
+/* ---------- reports ---------- */
+let repDays=0;
+function repOrders(){
+ const all=read(KEY).filter(o=>o.status!=='cancelled');
+ if(repDays<0)return all;
+ const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-repDays);
+ return all.filter(o=>o.ts>=start.getTime());
+}
+function table(el,rows){$(el).innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td></tr>').join(''):'<tr><td class="muted">مفيش بيانات لسه</td></tr>'}
+function renderReports(){
+ const list=repOrders(),sales=list.reduce((a,o)=>a+(+o.total||0),0);
+ const items=list.reduce((a,o)=>a+o.items.reduce((x,i)=>x+(+i.qty||0),0),0);
+ $('#repStats').innerHTML=[['المبيعات',money(sales)],['عدد الطلبات',list.length],
+  ['متوسط الطلب',list.length?money(sales/list.length):'0 ج.م'],['عدد الأصناف',items],
+  ['خصومات',money(list.reduce((a,o)=>a+(+o.discount||0),0))]]
+  .map(s=>'<div class="card stat"><b>'+esc(s[1])+'</b><span>'+esc(s[0])+'</span></div>').join('');
+ const by=(fn)=>{const m={};list.forEach(o=>{const k=fn(o)||'غير محدد';m[k]=(m[k]||0)+(+o.total||0)});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,money(v)])};
+ table('#repPay',by(o=>o.payment));table('#repType',by(o=>o.type));
+ const top={};list.forEach(o=>o.items.forEach(i=>{top[i.name]=(top[i.name]||0)+(+i.qty||0)}));
+ table('#repTop',Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>[k,v+' مرة']));
+}
+$('#repRange').addEventListener('click',e=>{const b=e.target.closest('[data-days]');if(!b)return;
+ repDays=+b.dataset.days;document.querySelectorAll('#repRange button').forEach(x=>x.classList.toggle('on',x===b));renderReports()});
+$('#csvBtn').onclick=()=>{
+ const rows=[['code','date','status','source','type','table','name','phone','payment','subtotal','discount','deliveryFee','total','paid','change','items']];
+ repOrders().forEach(o=>rows.push([o.code,new Date(o.ts).toISOString(),STATUS[o.status]||o.status,o.source||'',o.type||'',o.table||'',o.name||'',o.phone||'',o.payment||'',
+  o.subtotal!=null?o.subtotal:'',o.discount||0,o.deliveryFee||0,o.total,o.paid!=null?o.paid:'',o.change||0,
+  o.items.map(i=>i.qty+'x '+i.name+(i.size?' ('+i.size+')':'')).join(' | ')]));
+ const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='bato-pos-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* ---------- tabs ---------- */
+function showTab(t){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ ['pos','orders','reports'].forEach(x=>$('#tab-'+x).hidden=x!==t);
+ if(t==='orders')renderOrders();if(t==='reports')renderReports();
+ window.scrollTo({top:0});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+window.addEventListener('storage',e=>{if(e.key===KEY){renderOrders();renderReports()}});
+
+/* import a WhatsApp order link opened directly on the cashier */
+try{
+ if(location.hash.startsWith('#order=')){const o=importText(location.href);
+  history.replaceState(null,'',location.pathname+location.search);
+  setTimeout(()=>toast('وصل طلب واتساب '+o.code+' ✅'),300);}
+}catch(e){setTimeout(()=>toast('رابط الطلب مش مظبوط'),300)}
+
+/* ---------- PIN (same PIN as admin.html on this device) ---------- */
+async function pinHash(pin,salt){const data=new TextEncoder().encode(salt+':'+pin);
+ const buf=await crypto.subtle.digest('SHA-256',data);
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function pinRec(){try{return JSON.parse(localStorage.getItem(PINKEY)||'null')}catch(e){return null}}
+let changing=false;
+function showLock(){
+ const rec=pinRec(),setup=!rec||changing;
+ $('#app').hidden=true;$('#lock').style.display='flex';
+ $('#lockText').textContent=changing?'اكتب رقم سري جديد من 4 لـ 8 أرقام':setup?'أول مرة: اختار رقم سري من 4 لـ 8 أرقام للكاشير':'اكتب الرقم السري';
+ $('#pin2').hidden=!setup;$('#pinBtn').textContent=setup?'احفظ وافتح':'افتح';
+ $('#pin1').value='';$('#pin2').value='';$('#pinMsg').textContent='';setTimeout(()=>$('#pin1').focus(),50);
+}
+function unlock(){sessionStorage.setItem('batoAdminUnlocked','1');changing=false;
+ $('#lock').style.display='none';$('#app').hidden=false;
+ renderMenu();renderCart();renderOrders();renderReports();}
+$('#pinBtn').onclick=async()=>{
+ const pin=$('#pin1').value.trim(),rec=pinRec(),setup=!rec||changing;
+ if(!/^\d{4,8}$/.test(pin)){$('#pinMsg').textContent='الرقم لازم يكون من 4 لـ 8 أرقام.';return}
+ if(setup){
+  if(pin!==$('#pin2').value.trim()){$('#pinMsg').textContent='الرقمين مش زي بعض.';return}
+  const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem(PINKEY,JSON.stringify({salt,hash:await pinHash(pin,salt)}));unlock();
+ }else if(await pinHash(pin,rec.salt)===rec.hash){unlock()}
+ else{$('#pinMsg').textContent='الرقم غلط.';$('#pin1').value=''}
+};
+[$('#pin1'),$('#pin2')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinBtn').click()}));
+$('#lockBtn').onclick=()=>{sessionStorage.removeItem('batoAdminUnlocked');showLock()};
+$('#changePinBtn').onclick=()=>{changing=true;showLock()};
+if(pinRec()&&sessionStorage.getItem('batoAdminUnlocked')==='1')unlock();else showLock();
+</script>
+</body>
+</html>
