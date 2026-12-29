@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="bato-build" content="20261229-v23-light-calm-pull">
+<meta name="bato-build" content="20261229-v24-pull-not-assistant">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="bato-viewport-overflow-fix">
@@ -23,7 +23,7 @@ body.bato-splash-on{overflow:hidden!important;height:100dvh!important}
 
 <meta name="theme-color" content="#faecdf">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=10">
+<link rel="manifest" href="manifest-bato.webmanifest?v=11">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -244,8 +244,9 @@ body.dark #panel .p-logo-night{display:block!important}
    splash hides after ~2s no matter what (no waiting for a tap, no
    restarting the animation on tap - that made it long and repeating).
    Pull sound (light, calm, low volume): autoplay attempted once on open; if the browser blocks it,
-   the FIRST click anywhere in the app (even after the splash is gone)
-   plays it once. No button, no text. */
+   only a click on the splash itself or on plain background (never the
+   assistant, a button, a link, a card or any control) plays it, once.
+   Assistant/button clicks must never trigger the pull sound. No button, no text. */
 (function(){
   var played=false, attempting=false, hidden=false;
   var state={played:false,autoplay:'pending',clicked:false,hidden:false,error:''};
@@ -281,8 +282,20 @@ body.dark #panel .p-logo-night{display:block!important}
         .catch(function(e){ state.autoplay='blocked'; state.error=String(e&&e.name||e); });
     }catch(e){ state.autoplay='blocked'; state.error=String(e&&e.name||e); }
   }
-  function onFirstClick(){
+  function isSplashOrBackgroundClick(e){
+    var t=e&&e.target;
+    if(!t||t===document)return true;
+    if(t.closest&&t.closest('#splash'))return true;
+    /* Never on the assistant, its panel, or any interactive element. */
+    if(t.closest&&t.closest('#mascotBtn,#panel,#loader,button,a,input,textarea,select,label,[role="button"],[onclick],.card,.tile,.feat,.hero-slide,.offer,.bato-page,nav,header.top,.tabs,.chips'))return false;
+    /* Plain background only: page shell / view / headings / empty areas. */
+    if(t===document.documentElement||t===document.body)return true;
+    if(t.closest&&t.closest('main,section.view,.bato-pages'))return true;
+    return false;
+  }
+  function onFirstClick(e){
     if(played||attempting)return;
+    if(e&&e.type==='click'&&!isSplashOrBackgroundClick(e))return;
     attempting=true; state.clicked=true;
     /* Play the preloaded element synchronously inside the click. */
     var tried=false;

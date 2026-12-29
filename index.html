@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#faecdf">
-<link rel="manifest" href="manifest-bato.webmanifest?v=10">
+<link rel="manifest" href="manifest-bato.webmanifest?v=11">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -305,10 +305,10 @@ window.__batoAssetsReady=run();
     window.__batoInstallPrompt=null;installBtn.disabled=false;
     setInstallLabel('اتثبت التطبيق ✅');
     showNote('<b>تمام! تطبيق باتو اتثبت على موبايلك 🥔</b><br>هتلاقيه على الشاشة الرئيسية.'+
-      '<a class="install-open" href="./order.html?cream=24">اطلب من التطبيق · Order from the App</a>');
+      '<a class="install-open" href="./order.html?cream=25">اطلب من التطبيق · Order from the App</a>');
   });
   function manualSteps(){
-    var openApp='<a class="install-open" href="./order.html?cream=24">اطلب من التطبيق دلوقتي · Order Now</a>';
+    var openApp='<a class="install-open" href="./order.html?cream=25">اطلب من التطبيق دلوقتي · Order Now</a>';
     if(isIOS){showIphone();return;}
     if(isInApp){
       var chromeIntent='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
@@ -337,7 +337,7 @@ window.__batoAssetsReady=run();
     }catch(e){done('dismissed');}
   }
   installBtn.addEventListener('click',function(){
-    if(standalone){location.href='./order.html?cream=24';return;}
+    if(standalone){location.href='./order.html?cream=25';return;}
     if(isIOS){showIphone();return;}
     if(window.__batoInstallPrompt){runPrompt(window.__batoInstallPrompt);return;}
     if(isInApp||isSamsung){manualSteps();return;}
