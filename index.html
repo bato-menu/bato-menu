@@ -219,7 +219,7 @@ window.batoApplySearch=applySearch;
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
 setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
-cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=68#item-'+c.getAttribute('data-item-id')})});
+cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=69#item-'+c.getAttribute('data-item-id')})});
 </script>
 <script>
 (function(){
@@ -284,7 +284,7 @@ window.__batoAssetsReady=run();
     var __hadC=!!navigator.serviceWorker.controller,__rl=false;
     function __reloadOnce(){if(__rl||!__hadC)return;try{if(sessionStorage.getItem('batoReloadV11'))return;sessionStorage.setItem('batoReloadV11','1');}catch(e){}__rl=true;location.reload();}
     navigator.serviceWorker.addEventListener('controllerchange',__reloadOnce);
-    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=14',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
+    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=15',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
   }
   function showIphone(){iphoneBox.hidden=false;iphoneBox.scrollIntoView({behavior:'smooth',block:'center'});}
   if(iphoneBtn)iphoneBtn.addEventListener('click',showIphone);
