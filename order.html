@@ -139,7 +139,7 @@ h2.home-h{font-size:20px;margin:20px 2px 10px}
 .price b{font-size:11px;color:#8a6a42}.price span{font-size:16px;font-weight:800}
 .price.sel{border-color:var(--brown);background:#f0e2c8}
 .add{margin-top:8px;border:0;border-radius:11px;background:var(--brown);color:#fff7e8;padding:10px;font-size:14px;font-weight:700;width:100%}
-.extras{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.extras h4{margin:0 0 8px;font-size:15px}.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.extra{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px;font-size:13px;font-weight:700;cursor:pointer}.extra input{width:18px;height:18px;accent-color:#4b2d18}.extra span{flex:1}.extra b{color:var(--gold);white-space:nowrap}.extra:has(input:checked){border-color:var(--brown);background:#f0e2c8}
+.spice{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.spice h4{margin:0 0 8px;font-size:15px}.spice-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.spice label{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px;font-size:15px;font-weight:800;cursor:pointer}.spice input{width:18px;height:18px;accent-color:#b42318}.spice label:has(input:checked){border-color:#b42318;background:#fde8e0;color:#8f1d12}body.night .spice label{background:#111;color:#fff}body.night .spice label:has(input:checked){background:#3a1712;color:#fff}.extras{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.extras h4{margin:0 0 8px;font-size:15px}.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.extra{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px;font-size:13px;font-weight:700;cursor:pointer}.extra input{width:18px;height:18px;accent-color:#4b2d18}.extra span{flex:1}.extra b{color:var(--gold);white-space:nowrap}.extra:has(input:checked){border-color:var(--brown);background:#f0e2c8}
 .empty{text-align:center;padding:44px 16px;color:#8a6a42;font-size:16px}
 .cart-line{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px}
 .cart-line .info{flex:1;cursor:pointer}.cart-line b{font-size:15px}.cart-line small{display:block;color:#8a6a42}.cart-line .cart-img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;cursor:pointer;background:#f3eadb}
@@ -1591,8 +1591,12 @@ function extrasFor(it){
 const cleanExtras=(it,ids)=>{const ok=new Set(extrasFor(it).map(x=>x.id));return[...new Set(Array.isArray(ids)?ids:[])].filter(id=>ok.has(id))};
 const extrasTotal=ids=>(ids||[]).reduce((a,id)=>a+(extraById(id)?.price||0),0);
 const extrasNames=ids=>(ids||[]).map(id=>extraById(id)?.name).filter(Boolean);
+/* Spice choice: savoury food only (sections 1-10). Drinks/desserts never get it;
+   Bato Roulette is excluded because one ball is already hot by design. */
+const spiceFor=it=>!!it&&it.sec>=1&&it.sec<=10&&it.name!=='روليت باتو';
+const cleanSpice=(it,v)=>spiceFor(it)?(v==='حار'?'حار':'عادي'):'';
 let favs=new Set(_loadArr('batoFavs').filter(id=>INDEX.some(x=>x.id===id)));
-let cart=_loadArr('batoCart').map(l=>{const it=INDEX.find(x=>x.id===l.id);if(!it)return null;const pr=it.prices.find(p=>p[0]===l.size)||it.prices[0];const qty=Math.min(99,Math.max(1,parseInt(l.qty,10)||1));const extras=cleanExtras(it,l.extras);return{id:it.id,size:pr[0],baseNum:pr[1],extras,num:pr[1]+extrasTotal(extras),qty,name:it.name}}).filter(Boolean);
+let cart=_loadArr('batoCart').map(l=>{const it=INDEX.find(x=>x.id===l.id);if(!it)return null;const pr=it.prices.find(p=>p[0]===l.size)||it.prices[0];const qty=Math.min(99,Math.max(1,parseInt(l.qty,10)||1));const extras=cleanExtras(it,l.extras);return{id:it.id,size:pr[0],baseNum:pr[1],extras,spice:cleanSpice(it,l.spice),num:pr[1]+extrasTotal(extras),qty,name:it.name}}).filter(Boolean);
 const saveF=()=>{try{localStorage.setItem('batoFavs',JSON.stringify([...favs]))}catch(e){}};
 const saveC=()=>{try{localStorage.setItem('batoCart',JSON.stringify(cart))}catch(e){}};
 function paintFavs(){$$('.card').forEach(c=>{const b=c.querySelector('.fav');
@@ -1602,10 +1606,10 @@ function renderFav(){const g=$('#favGrid');g.innerHTML='';
   $('#favEmpty').style.display=favs.size?'none':'block';paintFavs()}
 function cartCount(){return cart.reduce((a,l)=>a+l.qty,0)}
 function paintBadge(){const b=$('#cartBadge');b.textContent=cartCount();b.style.display=cartCount()?'flex':'none'}
-function addToCart(id,size,num,extras){const it=INDEX.find(x=>x.id===id);if(!it)return;const pr=it.prices.find(p=>p[0]===size)||it.prices[0];size=pr[0];extras=cleanExtras(it,extras);num=pr[1]+extrasTotal(extras);
+function addToCart(id,size,num,extras,spice){const it=INDEX.find(x=>x.id===id);if(!it)return;const pr=it.prices.find(p=>p[0]===size)||it.prices[0];size=pr[0];extras=cleanExtras(it,extras);spice=cleanSpice(it,spice);num=pr[1]+extrasTotal(extras);
   const key=extras.slice().sort().join(',');
-  const line=cart.find(l=>l.id===id&&l.size===size&&(l.extras||[]).slice().sort().join(',')===key);
-  if(line)line.qty++;else cart.push({id,size,baseNum:pr[1],extras,num,qty:1,name:it.name});
+  const line=cart.find(l=>l.id===id&&l.size===size&&(l.spice||'')===spice&&(l.extras||[]).slice().sort().join(',')===key);
+  if(line)line.qty++;else cart.push({id,size,baseNum:pr[1],extras,spice,num,qty:1,name:it.name});
   saveC();paintBadge();renderCart()}
 document.addEventListener('click',e=>{
   const price=e.target.closest('.price');
@@ -1618,7 +1622,7 @@ document.addEventListener('click',e=>{
   const add=e.target.closest('.add');
   if(add){const card=add.closest('.card');const sel=card.querySelector('.price.sel')||card.querySelector('.price');
     const extras=[...card.querySelectorAll('.extra input:checked')].map(x=>x.value);
-    addToCart(+card.dataset.id,sel.dataset.size,+sel.dataset.num,extras);
+    addToCart(+card.dataset.id,sel.dataset.size,+sel.dataset.num,extras,(card.querySelector('.spice input:checked')||{}).value);
     add.textContent='اتضاف ✓';playClip('added');setTimeout(()=>{add.textContent='أضف للسلة';if(card.closest('#itemModal')&&window.batoUpdateModalTotal)window.batoUpdateModalTotal(card)},1100);return}
 });
 paintFavs();paintBadge();
@@ -1637,7 +1641,7 @@ function renderCart(){const box=$('#cartLines');box.innerHTML='';
       cimg.classList.toggle('asset-wait',src.classList.contains('asset-wait'));
       cimg.classList.toggle('asset-loaded',src.classList.contains('asset-loaded'))}
     d.querySelector('.info b').textContent=l.name;
-    const ex=extrasNames(l.extras);d.querySelector('.info small').textContent=(l.size?l.size+' · ':'')+l.num+' ج.م'+(ex.length?' · + '+ex.join(' + '):'');
+    const ex=extrasNames(l.extras);d.querySelector('.info small').textContent=(l.size?l.size+' · ':'')+l.num+' ج.م'+(l.spice?' · '+(l.spice==='حار'?'🌶️ حار':'عادي'):'')+(ex.length?' · + '+ex.join(' + '):'');
     d.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',()=>{
       l.qty+=+b.dataset.d;if(l.qty<=0)cart.splice(i,1);saveC();paintBadge();renderCart()}));
     box.appendChild(d)});
@@ -1654,7 +1658,7 @@ function batoOrders(){try{const v=JSON.parse(localStorage.getItem('batoOrdersV1'
 function batoSaveOrders(v){try{localStorage.setItem('batoOrdersV1',JSON.stringify(v.slice(0,30)))}catch(e){}}
 function batoEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function batoCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
-function batoStatusLink(o){return new URL('order.html?cream=55#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function batoStatusLink(o){return new URL('order.html?cream=56#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function renderOrderStatus(){
   const box=$('#orderStatus');if(!box)return;
   const orders=batoOrders().slice(0,3);
@@ -1688,7 +1692,7 @@ $('#sendWa').addEventListener('click',()=>{
   if(!cart.length)return;
   if(t==='على الطاولة'&&!$('#tableNo').value.trim()){$('#tableNo').focus();return}
   if(t==='توصيل'&&!$('#address').value.trim()){$('#address').focus();return}
-  let grand=0;const items=cart.map(l=>{grand+=l.num*l.qty;const extras=(l.extras||[]).map(id=>{const x=extraById(id);return{name:x.name,price:x.price}});return{code:(window.BATO_CODE_BY_NAME||{})[l.name]||'',name:l.name,size:l.size||'',qty:l.qty,baseNum:(+l.baseNum||l.num-extras.reduce((a,x)=>a+x.price,0)),num:l.num,extras}});
+  let grand=0;const items=cart.map(l=>{grand+=l.num*l.qty;const extras=(l.extras||[]).map(id=>{const x=extraById(id);return{name:x.name,price:x.price}});return{code:(window.BATO_CODE_BY_NAME||{})[l.name]||'',name:l.name,size:l.size||'',spice:l.spice||'',qty:l.qty,baseNum:(+l.baseNum||l.num-extras.reduce((a,x)=>a+x.price,0)),num:l.num,extras}});
   const order={code:batoCode(),ts:Date.now(),status:'received',type:t,
     table:$('#tableNo').value.trim(),address:$('#address').value.trim(),
     name:$('#custName').value.trim(),phone:$('#custPhone').value.trim(),
@@ -1703,6 +1707,7 @@ $('#sendWa').addEventListener('click',()=>{
   lines.push(sep,'*الأصناف*');
   items.forEach((l,i)=>{
     lines.push((i+1)+') ['+(l.code||'')+'] '+l.qty+' × '+l.name+(l.size?' ('+l.size+')':''));
+    if(l.spice)lines.push('   '+(l.spice==='حار'?'🌶️ حار':'عادي'));
     lines.push('   سعر الصنف: '+l.baseNum+' ج.م');
     (l.extras||[]).forEach(x=>lines.push('   + '+x.name+': '+x.price+' ج.م'));
     lines.push('   إجمالي السطر: '+(l.num*l.qty)+' ج.م');
@@ -1724,10 +1729,15 @@ $('#sendWa').addEventListener('click',()=>{
   document.body.appendChild(ov);
   const close=()=>{ov.style.display='none';document.getElementById('itemModalBody').innerHTML=''};
   window.batoUpdateModalTotal=card=>{const sel=card.querySelector('.price.sel')||card.querySelector('.price');const add=card.querySelector('.add');if(!sel||!add)return;const extras=[...card.querySelectorAll('.extra input:checked')].map(x=>x.value);add.textContent='أضف للسلة · '+(+sel.dataset.num+extrasTotal(extras))+' ج.م'};
-  function buildExtras(clone){const it=INDEX.find(x=>x.id===+clone.dataset.id);if(!it)return;const list=extrasFor(it);if(!list.length)return;
+  function buildExtras(clone){const it=INDEX.find(x=>x.id===+clone.dataset.id);if(!it)return;const list=extrasFor(it);
+    const add=clone.querySelector('.add');
+    if(spiceFor(it)){const sb=document.createElement('div');sb.className='spice';
+      sb.innerHTML='<h4>حار ولا عادي؟</h4><div class="spice-grid"><label><input type="radio" name="batoSpice" value="عادي" checked><span>عادي</span></label><label><input type="radio" name="batoSpice" value="حار"><span>🌶️ حار</span></label></div>';
+      if(add)add.before(sb);else clone.appendChild(sb)}
+    if(!list.length){window.batoUpdateModalTotal(clone);return}
     const box=document.createElement('div');box.className='extras';
     box.innerHTML='<h4>زوّد على مزاجك 🥔</h4><div class="extras-grid">'+list.map(x=>'<label class="extra"><input type="checkbox" value="'+x.id+'"><span>'+x.name+'</span><b>+'+x.price+'</b></label>').join('')+'</div>';
-    const add=clone.querySelector('.add');if(add)add.before(box);else clone.appendChild(box);
+    if(add)add.before(box);else clone.appendChild(box);
     box.addEventListener('change',()=>window.batoUpdateModalTotal(clone));window.batoUpdateModalTotal(clone)}
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.id==='itemModalClose')close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -2432,7 +2442,7 @@ document.addEventListener('click',function(e){
    return ex?ex.id:null;
   }).filter(Boolean);
   var qty=Math.min(99,Math.max(1,parseInt(l.qty,10)||1));
-  for(var i=0;i<qty;i++)addToCart(it.id,l.size||'',0,extras);
+  for(var i=0;i<qty;i++)addToCart(it.id,l.size||'',0,extras,l.spice);
   added++;
  });
  if(typeof show==='function')show('cart');
