@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#faecdf">
-<link rel="manifest" href="manifest-bato.webmanifest?v=19">
+<link rel="manifest" href="manifest-bato.webmanifest?v=20">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -219,7 +219,7 @@ window.batoApplySearch=applySearch;
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
 setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
-cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=58#item-'+c.getAttribute('data-item-id')})});
+cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=59#item-'+c.getAttribute('data-item-id')})});
 </script>
 <script>
 (function(){
