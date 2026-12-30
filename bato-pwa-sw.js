@@ -3,12 +3,12 @@ try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}
 // cache names purge every old BATO shell/assets cache on the phone; HTML,
 // manifest and the worker itself are always network no-store; the new worker
 // skips waiting, claims clients and tells pages to reload exactly once.
-const CACHE = 'bato-pwa-v55-20261230';
+const CACHE = 'bato-pwa-v60-20261230';
 const ASSETS = 'bato-assets-v2';
-const SHELL = ['./index.html?v=13', './order.html?cream=60', './manifest-bato.webmanifest?v=20', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './admin.html', './pos.html'];
+const SHELL = ['./index.html?v=13', './order.html?cream=64', './manifest-bato.webmanifest?v=21', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './admin.html', './pos.html', './order-light.html?cream=64'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => Promise.allSettled(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (res.ok) return cache.put(url, res); }))))
+    .then(cache => Promise.all(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (!res.ok) throw new Error(url); return cache.put(url, res); }))))
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', event => {
     .then(keys => Promise.all(keys.filter(k => k.startsWith('bato-') && k !== CACHE && k !== ASSETS).map(k => caches.delete(k))))
     .then(() => self.clients.claim())
     .then(() => self.clients.matchAll({type: 'window', includeUncontrolled: true}))
-    .then(clients => clients.forEach(c => { try { c.postMessage({type: 'BATO_UPDATED_V10'}); } catch (e) {} })));
+    .then(clients => clients.forEach(c => { try { c.postMessage({type: 'BATO_UPDATED_V10', version: CACHE}); } catch (e) {} })));
 });
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
@@ -29,10 +29,10 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.zip')) {
     event.respondWith(caches.open(ASSETS).then(async cache => {
-      const hit = await cache.match(req);
-      if (hit) return hit;
+      const retry = url.searchParams.has('r');
+      if (!retry) { const hit = await cache.match(req); if (hit) return hit; }
       const res = await fetch(req, {cache: 'no-store'});
-      if (res.ok) cache.put(req, res.clone()).catch(() => {});
+      if (res.ok && !retry) { const copy = res.clone(); cache.keys().then(keys => Promise.all(keys.filter(k => new URL(k.url).pathname === url.pathname && k.url !== req.url).map(k => cache.delete(k)))).then(() => cache.put(req, copy)).catch(() => {}); }
       return res;
     }));
     return;

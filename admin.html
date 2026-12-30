@@ -63,24 +63,24 @@ const STATUS={received:'تم الاستلام',preparing:'بيتحضّر',out:'�
 const $=s=>document.querySelector(s);
 let filter='all';
 function read(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,100)))}catch(e){}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,300)));return true}catch(e){return false}}
 function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function valid(o){return o&&typeof o.code==='string'&&Array.isArray(o.items)&&o.items.length}
+function valid(o){return o&&typeof o==='object'&&/^BATO-\d{6}-[A-Z0-9]{4,6}$/.test(o.code)&&Array.isArray(o.items)&&o.items.length&&o.items.every(i=>i&&typeof i==='object'&&typeof i.name==='string'&&isFinite(+i.num)&&isFinite(+i.qty)&&(+i.qty)>=1&&(+i.qty)<=99&&(i.extras==null||(Array.isArray(i.extras)&&i.extras.every(x=>x&&typeof x==='object'&&typeof x.name==='string'&&isFinite(+x.price)))))}
 function upsert(o){
   if(!valid(o))throw new Error('bad');
-  o.status=STATUS[o.status]?o.status:'received';o.ts=+o.ts||Date.now();
+  o.status=STATUS[o.status]?o.status:'received';o.ts=+o.ts||Date.now();o.total=o.items.reduce((a,i)=>a+(+i.num||0)*(+i.qty||0),0);
   const all=read(KEY),i=all.findIndex(x=>x.code===o.code);
-  if(i>=0)all[i]={...all[i],...o,status:all[i].status||o.status};else all.unshift(o);
-  write(KEY,all);return o;
+  if(i>=0){if(JSON.stringify(all[i].items)!==JSON.stringify(o.items)||all[i].total!==o.total)throw new Error('dup');all[i]={...all[i],...o,status:all[i].status||o.status}}else all.unshift(o);
+  if(!write(KEY,all))throw new Error('storage');return o;
 }
 function importText(t){
   const m=String(t||'').match(/[#?&]order=([A-Za-z0-9_-]+)/)||String(t||'').trim().match(/^([A-Za-z0-9_-]{20,})$/);
   if(!m)throw new Error('bad');
   return upsert(dec(m[1]));
 }
-function statusLink(o){return new URL('order.html?cream=60#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
-function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='20'+d.slice(1);return d}
+function statusLink(o){return new URL('order.html?cream=64#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('20')&&d[2]==='0')d='20'+d.slice(3);else if(d.startsWith('01')&&d.length===11)d='20'+d.slice(1);return d.length>=10&&d.length<=15?d:''}
 function setStatus(code,st){
   const all=read(KEY),o=all.find(x=>x.code===code);if(!o)return;
   o.status=st;o.updatedAt=Date.now();write(KEY,all);
@@ -126,7 +126,7 @@ function printInvoice(code){
     .filter(x=>x[1]).map(x=>'<div>'+esc(x[0])+': '+esc(x[1])+'</div>').join('');
   $('#printArea').innerHTML='<h1>باتو BATO 🥔</h1><div class="center"><b>فاتورة طلب</b></div><hr>'
     +'<div>رقم الفاتورة: <b>'+esc(o.code)+'</b></div><div>التاريخ: '+esc(new Date(o.ts).toLocaleString('ar-EG'))+'</div><div>الحالة: '+esc(STATUS[o.status]||o.status)+'</div>'+meta
-    +'<hr><table>'+rows+'</table><hr><div class="grand">الإجمالي المستحق: '+esc(o.total)+' ج.م</div><hr><div class="center">شكرًا لطلبك من باتو BATO 🥔</div>';
+    +'<hr><table>'+rows+'</table><hr>'+(o.discount?'<div>خصم: − '+esc(o.discount)+' ج.م</div>':'')+(o.deliveryFee?'<div>رسوم توصيل: '+esc(o.deliveryFee)+' ج.م</div>':'')+'<div class="grand">الإجمالي المستحق: '+esc(o.total)+' ج.م</div>'+(o.payment?'<div>الدفع: '+esc(o.payment)+'</div>':'')+(o.paid!=null?'<div>المدفوع: '+esc(o.paid)+' ج.م</div>':'')+(o.change?'<div>الباقي: '+esc(o.change)+' ج.م</div>':'')+'<hr><div class="center">شكرًا لطلبك من باتو BATO 🥔</div>';
   setTimeout(()=>window.print(),50);
 }
 $('#importBtn').onclick=()=>{try{const o=importText($('#importText').value);$('#msg').textContent='وصل طلب '+o.code+' ✅';$('#importText').value='';render()}catch(e){$('#msg').textContent='الرابط مش مظبوط، الصق رابط الطلب كامل.'}};
