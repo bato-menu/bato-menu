@@ -29,7 +29,7 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "باتو BATO",
-  "start_url": "./order.html?cream=64",
+  "start_url": "./order.html?cream=65",
   "theme_color": "#faecdf",
   "prefer_related_applications": false,
   "display_override": [
