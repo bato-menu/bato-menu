@@ -499,7 +499,7 @@ function buildSecs(){
     var b=document.createElement('button');b.type='button';b.className='brot-sec';b.setAttribute('data-sec',s.id);
     if(MODE==='index'){b.innerHTML='<div class="brot-flag flag flag-'+s.id+'" role="img" aria-label="'+esc(s.name)+'"></div><b>'+esc(s.name)+'</b>';}
     else{b.innerHTML='<img alt=""><b>'+esc(s.name)+'</b>';
-    var im=b.querySelector('img');im.alt=s.name;
+    var im=b.querySelector('img');im.alt=s.name;im.className=(s.id>=9?'exact':'');im.className=(s.id>=9?'exact':'');
     if(s.flag)im.setAttribute('data-asset',s.flag);
     if(s.flagCard)syncImg(im,s.flagCard);}
     b.addEventListener('click',function(){setSec(s.id)});
@@ -548,7 +548,7 @@ function paintDetail(){
   root.style.setProperty('--btint',col[0]);root.style.setProperty('--bdeep',col[1]);
   var so=brotSecObj(it.sec);
   var fl=document.getElementById('brotFlag');
-  if(so){if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
+  if(so){fl.className=(it.sec>=9?'exact':'');if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
   document.getElementById('brotCtry').textContent=(BROT_COUNTRY[it.sec]||'')+' — '+secName(it.sec);
   document.getElementById('brotName').textContent=it.name;
   document.getElementById('brotEn').textContent=it.en||'';
@@ -2950,7 +2950,8 @@ var PHOTOS={
  veg:{src:'bato-build-veg.jpg?v=90',cap:'كومبير خضار مشكل'},
  chickenRanch:{src:'bato-build-chicken-ranch.jpg?v=90',cap:'كومبير فراخ رانش'},
  chickenBbq:{src:'bato-build-chicken-bbq.jpg?v=90',cap:'كومبير فراخ باربكيو'}};
-Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src});
+Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src});['chicken','fajita','shish','strips','meat','kofta','sausage','hotdog','shrimp','tuna','mozzarella','mushroom','corn','olives','veg'].forEach(function(k){var im=new Image();im.src='bato-layer-'+k+'-blend.webp?v=93'});
+ ['chicken','fajita','shish','strips','meat','kofta','sausage','hotdog','shrimp','tuna','mozzarella','mushroom','corn','olives','veg'].forEach(function(k){var im=new Image();im.src='bato-layer-'+k+'-blend.webp?v=93'});
 Object.keys(PHOTOS).forEach(function(k){PHOTOS[k].key=k});
 function currentPhoto(){
  var has=function(id){return !!state.picked[id]};
@@ -2964,7 +2965,7 @@ var SAUCE_COLORS={'cheese-sauce':'#f7b731','ranch-sauce':'#fffaf0','bbq-sauce':'
 function drizzleHTML(x){
  return '<svg class="bbuild-drizzle" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path stroke="'+SAUCE_COLORS[x.id]+'" d="M18 38 Q68 8 118 38 T218 38 T288 32 M24 84 Q74 54 124 84 T224 84 T284 78 M36 130 Q86 100 136 130 T236 130 T282 124"/></svg>';
 }
-function toppingZones(n){if(n===1)return[[23,15,54]];if(n===2)return[[12,17,50],[38,13,50]];if(n===3)return[[4,20,44],[28,11,44],[52,20,44]];var z=[];for(var i=0;i<n;i++)z.push([6+24*(i%3),8+17*Math.floor(i/3),42]);return z}
+function toppingZones(n){if(n===1)return[[23,15,54]];if(n===2)return[[8,16,46],[46,14,46]];if(n===3)return[[2,18,40],[30,10,40],[58,18,40]];var z=[];for(var i=0;i<n;i++)z.push([6+24*(i%3),8+17*Math.floor(i/3),42]);return z}
 function setVisual(){
  var st=$('bbuildStage'),img=$('bbuildImg');if(!st||!img)return;
  st.dataset.size=state.size.k;
@@ -2974,7 +2975,7 @@ function setVisual(){
  var cap=tops.length?('كومبير '+tops.map(function(x){return x.n}).join(' و ')):'كومبير فاضي — زبدة وموزاريلا بس';
  $('bbuildCaption').textContent=cap+(state.heat==='حار'?' 🌶 حار':'');
  img.alt=cap;
- var BUILD_MODE='photo'; /* photo = one clean photo (rollback) | blend = feathered layers over the kumpir */
+ var BUILD_MODE=(tops.length>=2?'blend':'photo'); /* photo = one clean photo (rollback) | blend = feathered layers over the kumpir */
  if(BUILD_MODE==='photo'){
    var ph=currentPhoto();
    if(img.getAttribute('data-photo')!==ph.key){img.classList.add('fading');img.setAttribute('data-photo',ph.key);img.src=ph.src;setTimeout(function(){img.classList.remove('fading')},280)}
@@ -2982,7 +2983,7 @@ function setVisual(){
  }else{
    if(img.getAttribute('data-photo')!=='base'){img.setAttribute('data-photo','base');img.src=PHOTOS.base.src}
    var zones=toppingZones(tops.length);
-   $('bbuildLayers').innerHTML=tops.map(function(x,i){var z=zones[i];return '<img class="bbuild-topping" data-topping="'+x.id+'" src="bato-layer-'+x.id+'-blend.webp?v=92" alt="" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;z-index:'+(2+i)+'">'}).join('')+
+   $('bbuildLayers').innerHTML=tops.map(function(x,i){var z=zones[i];return '<img class="bbuild-topping" data-topping="'+x.id+'" src="bato-layer-'+x.id+'-blend.webp?v=93" alt="" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;z-index:'+(2+i)+'">'}).join('')+
     list.filter(function(x){return SAUCE_COLORS[x.id]}).map(function(x){return drizzleHTML(x)}).join('');
  }
  $('bbuildTags').innerHTML=list.map(function(x){return '<span>'+x.n+'</span>'}).join('')+
@@ -3038,5 +3039,23 @@ render();
 })();
 </script>
 
+<style id="bato-flags-fill-build-fix">
+/* Mohamed: flag fills its box, no white/cream around it */
+.brot-sec img{width:36px!important;height:36px!important;max-width:none!important;object-fit:cover!important;border-radius:50%!important;display:block;margin:0 auto 3px!important;background:transparent!important;filter:none!important}
+.brot-sec img.exact{width:auto!important;height:38px!important;object-fit:contain!important;border-radius:0!important}
+.brot-flagrow img{width:46px!important;height:46px!important;max-width:none!important;object-fit:cover!important;border-radius:50%!important;background:transparent!important;filter:none!important}
+.brot-flagrow img.exact{width:auto!important;height:52px!important;object-fit:contain!important;border-radius:0!important}
+img.flag{object-fit:cover!important;border-radius:50%!important;background:transparent!important}
+.tile .flag{width:42px!important;height:42px!important}
+.sec-head img.flag{width:52px!important;height:52px!important}
+img.flag.exact-flag{object-fit:contain!important;border-radius:0!important;background:transparent!important}
+.sec-head img.flag.exact-flag{width:58px!important;height:auto!important}
+/* smart Bato never covers size L */
+#mascotBtn{width:52px!important;left:2px!important}
+.bbuild-sizes{padding-left:66px!important}
+/* toppings sit on the kumpir, feathered, no strips */
+.bbuild-topping{transform:rotate(-4deg)!important}
+@keyframes bbuildTopIn{0%{transform:translateY(-40px) scale(.85) rotate(-4deg);opacity:0}100%{transform:translateY(0) scale(1) rotate(-4deg);opacity:1}}
+</style>
 </body>
 </html>
