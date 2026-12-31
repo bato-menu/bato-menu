@@ -8,7 +8,7 @@ const ASSETS = 'bato-assets-v2';
 const SHELL = ['./index.html?v=13', './order.html?cream=83', './manifest-bato.webmanifest?v=21', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './admin.html', './pos.html', './order-light.html?cream=83', './bato-story-01.webp?v=78', './bato-story-02.webp?v=78', './bato-story-03.webp?v=78', './bato-story-04.webp?v=78', './bato-story-05.webp?v=78', './bato-story-06.webp?v=78', './bato-story-07.webp?v=78', './bato-story-08.webp?v=78', './bato-logo-cream-noshadow.webp?v=78', './bato-smart.webp?v=78'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => Promise.all(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (!res.ok) throw new Error(url); return cache.put(url, res); }))))
+    .then(cache => Promise.allSettled(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (!res.ok) throw new Error(url); return cache.put(url, res); }))))
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
@@ -32,12 +32,20 @@ self.addEventListener('fetch', event => {
       const retry = url.searchParams.has('r');
       if (!retry) { const hit = await cache.match(req); if (hit) return hit; }
       const res = await fetch(req, {cache: 'no-store'});
-      if (res.ok && !retry) { const copy = res.clone(); cache.keys().then(keys => Promise.all(keys.filter(k => new URL(k.url).pathname === url.pathname && k.url !== req.url).map(k => cache.delete(k)))).then(() => cache.put(req, copy)).catch(() => {}); }
+      if (res.ok) { const copy = res.clone(); const storeReq = retry ? new Request(url.origin + url.pathname + '?v=' + (url.searchParams.get('v') || '')) : req; cache.keys().then(keys => Promise.all(keys.filter(k => new URL(k.url).pathname === url.pathname && k.url !== req.url).map(k => cache.delete(k)))).then(() => cache.put(storeReq, copy)).catch(() => {}); }
       return res;
     }));
     return;
   }
   const fresh = req.mode === 'navigate' || /\.(html|webmanifest|js)$/.test(url.pathname);
+  const versioned = !fresh && (url.searchParams.has('v') || url.searchParams.has('cream'));
+  if (versioned) {
+    event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
+      return res;
+    })));
+    return;
+  }
   event.respondWith(
     fetch(req, fresh ? {cache: 'no-store'} : {cache: 'no-cache'}).then(res => {
       if (res.ok && !fresh) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
