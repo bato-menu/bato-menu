@@ -378,8 +378,8 @@ body.dark #panel .p-logo-night{display:block!important}
 <div class="tiles" id="tiles"><button type="button" class="tile" data-go="sec-1"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i009.webp" alt="علم تركيا"><b>الكومبير التركي</b><span dir="ltr">KUMPIR</span><small>20 صنف</small></button><button type="button" class="tile" data-go="sec-2"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i010.webp" alt="علم بلجيكا"><b>بطاطس مقلية</b><span dir="ltr">FRIED</span><small>13 صنف</small></button><button type="button" class="tile" data-go="sec-3"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i011.webp" alt="علم إسبانيا"><b>بطاطس إسباني</b><span dir="ltr">SPANISH</span><small>8 صنف</small></button><button type="button" class="tile" data-go="sec-4"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i012.webp" alt="علم أمريكا"><b>بطاطس محملة</b><span dir="ltr">LOADED</span><small>8 صنف</small></button><button type="button" class="tile" data-go="sec-5"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i013.webp" alt="علم مصر"><b>عيش البطاطس</b><span dir="ltr">POTATO BREAD</span><small>12 صنف</small></button><button type="button" class="tile" data-go="sec-6"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i014.webp" alt="علم سوريا"><b>ساندويتش بطاطس</b><span dir="ltr">SANDWICH</span><small>8 صنف</small></button><button type="button" class="tile" data-go="sec-7"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i015.webp" alt="علم إنجلترا"><b>مخبوزة ومهروسة</b><span dir="ltr">BAKED &amp; MASHED</span><small>16 صنف</small></button><button type="button" class="tile" data-go="sec-8"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag asset-wait" data-asset="img/i016.webp" alt="علم فرنسا"><b>شوربة البطاطس</b><span dir="ltr">SOUP</span><small>8 صنف</small></button><button type="button" class="tile" data-go="sec-9"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag exact-flag asset-wait" data-asset="img/i017.webp" alt="علم وجبات باتو"><b>وجبات باتو</b><span dir="ltr">MEALS</span><small>11 صنف</small></button><button type="button" class="tile" data-go="sec-10"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag exact-flag asset-wait" data-asset="img/i018.webp" alt="علم أسرار باتو"><b>أسرار باتو</b><span dir="ltr">BATO SECRETS</span><small>28 صنف</small></button><button type="button" class="tile" data-go="sec-11"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag exact-flag asset-wait" data-asset="img/i019.webp" alt="علم مشروبات باتو"><b>مشروبات باتو</b><span dir="ltr">DRINKS</span><small>42 صنف</small></button><button type="button" class="tile" data-go="sec-12"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" class="flag exact-flag asset-wait" data-asset="img/i020.webp" alt="علم حلويات باتو"><b>حلويات باتو</b><span dir="ltr">DESSERTS</span><small>12 صنف</small></button></div>
 <p class="count" id="count"></p>
 <p class="empty" id="noRes" style="display:none">مفيش صنف بالاسم ده</p>
-<!-- bato rotating menu cream82 : menu page only -->
-<style id="bato-rot-cream82-css">
+<!-- bato rotating menu cream83 smoothie style : menu page only -->
+<style id="bato-rot-cream83-css">
 #view-menu .tiles,#view-menu .msec,#view-menu .bato-filters{display:none!important}
 .brot{margin:6px 0 18px;padding:10px 0 4px}
 .brot h2{text-align:center;font-size:21px;margin:4px 0 2px;color:var(--brown,#4b2d18)}
@@ -422,23 +422,87 @@ body.dark .brot-sec,body.dark .brot-pr,body.dark .brot-grid label{background:#1c
 body.dark .brot-sec.on,body.dark .brot-pr.on{border-color:#d9a441}
 body.dark .brot-slide img{border-color:#2a1a0e;background:#1c120a}
 body.dark .brot-add{background:#d9a441;color:#1c120a}
+
+/* cream83 smoothie style: big price up top, big flag, tinted bg, extras sheet after add */
+.brot{--btint:#f3d9b8;--bdeep:#b5792e;background:linear-gradient(180deg,var(--btint) 0%,#faecdf 62%,#faecdf 100%);border-radius:26px;padding:8px 14px 18px;transition:background .6s}
+body.dark .brot{background:linear-gradient(180deg,#241407 0%,#000 62%,#000 100%)}
+.brot-flagrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.brot-flagrow img{height:44px;width:auto;max-width:84px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(90,50,15,.3))}
+.brot-ctry{font-weight:800;font-size:15px;background:rgba(255,255,255,.85);padding:5px 12px;border-radius:999px;color:#4a2a18}
+body.dark .brot-ctry{background:#1c120a;color:#f7f0e1}
+.brot-detail{text-align:right;max-width:560px}
+.brot-name{font-size:34px;line-height:1.2;margin-top:8px}
+.brot-en{font-size:14px;letter-spacing:1.5px;color:#8a6a42;font-weight:700;text-transform:uppercase}
+.brot-pricerow{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.brot-bigprice{font-size:52px;font-weight:900;color:var(--bdeep);line-height:1;transition:color .5s}
+.brot-bigprice small{font-size:18px;font-weight:800}
+.brot-sizelab{background:var(--bdeep);color:#fff;font-weight:900;border-radius:10px;padding:3px 12px;font-size:16px;transition:background .5s}
+.brot-stage{height:330px;margin-top:2px}
+.brot-slide{width:min(272px,74vw);margin-left:calc(min(272px,74vw)/-2);top:14px}
+.brot-slide img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:8px solid #fff;box-shadow:0 22px 44px rgba(90,50,15,.35)}
+.brot-desc{text-align:center;font-size:15px;color:#6d4a2a;min-height:22px;margin:4px 8px 0}
+body.dark .brot-desc{color:#d8c3a5}
+.brot-counter{text-align:center;font-size:13px;font-weight:800;color:#8a6a42;margin-top:6px}
+.brot-prices{gap:10px;margin-top:12px}
+.brot-pr{flex:1;max-width:118px;border-radius:16px;padding:9px 0;font-size:14px}
+.brot-pr small{font-size:17px;opacity:1;font-weight:900}
+.brot-pr span{font-weight:800;color:var(--bdeep)}
+.brot-pr.on{border-color:var(--bdeep);background:#fff;box-shadow:0 6px 16px rgba(90,50,15,.2)}
+body.dark .brot-pr.on{background:#241407}
+.brot-add{display:block;width:100%;border-radius:20px;padding:17px;font-size:21px;background:var(--bdeep);color:#fff;box-shadow:0 12px 26px rgba(90,50,15,.35);transition:background .5s}
+body.dark .brot-add{background:var(--bdeep);color:#fff}
+.brot-hint{text-align:center;font-size:13px;color:#8a6a42;margin-top:8px;font-weight:700}
+.brot-sheetwrap{position:fixed;inset:0;background:rgba(40,20,8,.45);display:none;z-index:120}
+.brot-sheetwrap.open{display:block}
+.brot-sheet{position:absolute;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:#fffaf2;color:#4a2a18;border-radius:26px 26px 0 0;padding:18px 18px 22px;max-height:86vh;overflow-y:auto;animation:brotUp .35s cubic-bezier(.22,.9,.3,1)}
+body.dark .brot-sheet{background:#140b04;color:#f7f0e1}
+@keyframes brotUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.brot-sh-head{display:flex;gap:12px;align-items:center}
+.brot-sh-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 14px rgba(90,50,15,.25)}
+.brot-sh-head h3{margin:0;font-size:20px}
+.brot-sh-head p{margin:2px 0 0;color:#8a6a42;font-weight:700;font-size:14px}
+.brot-sheet h4{margin:16px 0 8px;font-size:16px}
+.brot-spicebtns{display:flex;gap:10px}
+.brot-spicebtns button{flex:1;padding:12px;border-radius:14px;border:2px solid #e3cba6;background:#fff;font-family:inherit;font-size:16px;font-weight:800;color:#4a2a18;cursor:pointer}
+body.dark .brot-spicebtns button{background:#1c120a;color:#f7f0e1;border-color:#4a3520}
+.brot-spicebtns button.on{border-color:#c0392b;background:#fdf0ec;color:#c0392b}
+.brot-ex{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid #f0dfc6;border-radius:14px;padding:11px 14px;margin-bottom:8px;cursor:pointer}
+body.dark .brot-ex{background:#1c120a;border-color:#4a3520}
+.brot-ex b{font-size:15px}
+.brot-ex .p{font-weight:900;color:var(--bdeep)}
+.brot-ex input{width:22px;height:22px;accent-color:var(--bdeep)}
+.brot-confirm{display:block;width:100%;margin-top:14px;border:0;border-radius:18px;padding:16px;font-size:19px;font-weight:900;font-family:inherit;color:#fff;background:var(--bdeep);cursor:pointer}
+.brot-cancel{display:block;width:100%;margin-top:8px;border:0;background:none;padding:10px;font-size:15px;font-weight:800;font-family:inherit;color:#8a6a42;cursor:pointer}
 </style>
 <div class="brot" id="brot" aria-label="المنيو اللي بيلف">
 <h2>المنيو اللي بيلف 🥔</h2>
 <p class="brot-sub">لفّ المنيو كله بإصبعك — أو اختار بلد 🥔</p>
 <div class="brot-secs" id="brotSecs"></div>
-<div class="brot-stage" id="brotStage"></div>
 <div class="brot-detail">
+<div class="brot-flagrow"><img id="brotFlag" alt=""><span class="brot-ctry" id="brotCtry"></span></div>
 <p class="brot-name"><span id="brotName"></span> <button type="button" class="brot-fav" id="brotFav" aria-label="المفضلة">♡</button></p>
 <p class="brot-en" dir="ltr" id="brotEn"></p>
+<div class="brot-pricerow"><div class="brot-bigprice"><span id="brotBigPrice"></span> <small>جنيه</small></div><span class="brot-sizelab" id="brotSizeLab"></span></div>
+</div>
+<div class="brot-stage" id="brotStage"></div>
+<div class="brot-detail">
 <p class="brot-desc" id="brotDesc"></p>
+<div class="brot-counter" id="brotCounter"></div>
 <div class="brot-prices" id="brotPrices" dir="ltr"></div>
-<div class="brot-spice" id="brotSpice"></div>
-<div class="brot-extras" id="brotExtras"></div>
-<button type="button" class="brot-add" id="brotAdd">ضيف للسلة</button>
+<button type="button" class="brot-add" id="brotAdd">إضافة +</button>
+<p class="brot-hint" id="brotHint">اسحب يمين وشمال تبدّل الصنف — وبعد ما تضيف تظهر الإضافات</p>
 </div>
+<div class="brot-sheetwrap" id="brotSheetWrap"><div class="brot-sheet">
+<div class="brot-sh-head"><img id="brotShImg" alt=""><div><h3 id="brotShName"></h3><p id="brotShMeta"></p></div></div>
+<div id="brotSpiceBox"><h4>حار ولا عادي؟</h4><div class="brot-spicebtns">
+<button type="button" data-sp="عادي" class="on">عادي</button>
+<button type="button" data-sp="حار">حار 🌶</button></div></div>
+<h4>إضافات الصنف</h4><div id="brotSheetExtras"></div>
+<button type="button" class="brot-confirm" id="brotConfirm"></button>
+<button type="button" class="brot-cancel" id="brotCancel">رجوع للمنيو</button>
+</div></div>
 </div>
-<script id="bato-rot-cream82-js">
+<script id="bato-rot-cream83-js">
 function __batoRotInit(){
 'use strict';
 var MODE='app'; /* app | index */
@@ -475,6 +539,18 @@ if(!sections.length){root.style.display='none';return}
 itemsBySec[0]=[];sections.forEach(function(s){itemsBySec[0]=itemsBySec[0].concat(itemsBySec[s.id])});
 var curSec=0,pos=0,items=itemsBySec[0],selSize=null,slides=[],lastTouch=0,lastMarkedSec=null,searching=false;
 function secName(id){var f=sections.filter(function(x){return x.id===id})[0];return f?f.name:''}
+/* cream83 smoothie style colors + country labels (same as approved preview) */
+var BROT_COLORS={1:['#f6d7ae','#c0392b'],2:['#f7e3ac','#b5792e'],3:['#f8d9a8','#c0392b'],4:['#d7e4f5','#2e5aa8'],5:['#d9ecd2','#2e7d4f'],6:['#d8e8dc','#2e7d4f'],7:['#f3d3d3','#a83232'],8:['#dbe3f2','#3a5a9c'],9:['#f3d9b8','#b5792e'],10:['#e8d9f2','#7a4a9c'],11:['#d2ecf2','#1a7a8c'],12:['#f8dce8','#b84a7a']};
+var BROT_COUNTRY={1:'تركيا • Turkey',2:'بلجيكا • Belgium',3:'إسبانيا • Spain',4:'أمريكا • America',5:'مصر • Egypt',6:'سوريا • Syria',7:'إنجلترا • England',8:'فرنسا • France',9:'باتو • BATO',10:'باتو • BATO',11:'باتو • BATO',12:'باتو • BATO'};
+function brotDrinkColor(it){var t=it.name;
+ if(/بلو|سكاي/.test(t))return['#cfe6f8','#1a6ab8'];
+ if(/ماتشا/.test(t))return['#dcecc8','#5a8c2e'];
+ if(/شيري|كرز|فراولة|بطيخ/.test(t))return['#f8d2d2','#c0392b'];
+ if(/مانجو|تانجرين|برتقال|باشن/.test(t))return['#fbe3c2','#d97a1a'];
+ if(/ليمون|نعناع|موهيتو/.test(t))return['#dff2d2','#3a9c4a'];
+ if(/موكا|قهوة|كرك|شاي/.test(t))return['#ecdcc8','#8a5a2e'];
+ return BROT_COLORS[11];}
+function brotSecObj(id){return sections.filter(function(x){return x.id===id})[0]}
 /* cream82: one continuous rotation — when a country finishes, the next country follows */
 function secStart(id){if(!id)return 0;for(var i=0;i<itemsBySec[0].length;i++)if(itemsBySec[0][i].sec===id)return i;return 0}
 var SPICE_EXCLUDE=['روليت باتو','وجبة باتو سموزي','كيكة باتو السرية','بطاطساية الكنافة','بطاطساية الشوكولاتة الحادقة'];
@@ -540,7 +616,7 @@ function paint(){
     var a=Math.abs(off);
     if(a>3.2){d.style.display='none';return}
     d.style.display='';
-    var x=off*-150 /* cream82: flip toward the flag direction */,sc=Math.max(.55,1-a*.17),y=a*a*16,rot=off*7;
+    var x=off*-215 /* cream83: preview spacing, flip toward the flag direction */,sc=Math.max(.5,1-a*.19),y=a*a*16,rot=off*7;
     d.style.transform='translateX('+x+'px) translateY('+y+'px) scale('+sc+') rotate('+rot+'deg)';
     d.style.opacity=String(Math.max(0,1-a*.32));
     d.style.zIndex=String(100-Math.round(a*10));
@@ -553,12 +629,17 @@ function curItem(){return items[curIdx()]}
 var lastDetailId=null;
 function paintDetail(){
   var it=curItem();if(!it)return;
-  var keepExtras=[],keepSpice=null;
-  if(lastDetailId===it.id){keepExtras=[].map.call(root.querySelectorAll('.brot-extra:checked'),function(x){return x.value});var ks=root.querySelector('input[name="brotSpice"]:checked');keepSpice=ks?ks.value:null;}
   lastDetailId=it.id;
+  var col=(it.sec===11)?brotDrinkColor(it):(BROT_COLORS[it.sec]||BROT_COLORS[9]);
+  root.style.setProperty('--btint',col[0]);root.style.setProperty('--bdeep',col[1]);
+  var so=brotSecObj(it.sec);
+  var fl=document.getElementById('brotFlag');
+  if(so){if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
+  document.getElementById('brotCtry').textContent=(BROT_COUNTRY[it.sec]||'')+' — '+secName(it.sec);
   document.getElementById('brotName').textContent=it.name;
-  document.getElementById('brotEn').textContent=(it.en||'')+(secName(it.sec)?' · '+secName(it.sec):'');
+  document.getElementById('brotEn').textContent=it.en||'';
   document.getElementById('brotDesc').textContent=it.desc||'';
+  document.getElementById('brotCounter').textContent=(curIdx()+1)+' / '+items.length+'  •  اسحب تبدّل الصنف';
   var fav=document.getElementById('brotFav');
   if(MODE==='app'&&it.card){var cf=it.card.querySelector('.fav');fav.textContent=cf?cf.textContent:'♡';fav.style.display=''}
   else fav.style.display='none';
@@ -566,25 +647,19 @@ function paintDetail(){
   if(!it.prices.some(function(p){return p[0]===selSize}))selSize=(it.prices[1]||it.prices[0]||[])[0];
   it.prices.forEach(function(p){
     var b=document.createElement('button');b.type='button';b.className='brot-pr'+(p[0]===selSize?' on':'');
-    b.innerHTML='<small>'+esc(p[0])+'</small>'+p[1];
+    b.innerHTML='<small>'+esc(p[0]||'واحد')+'</small><span>'+p[1]+' جنيه</span>';
     b.addEventListener('click',function(){selSize=p[0];paintDetail()});
     pr.appendChild(b);
   });
-  var spiceEl=document.getElementById('brotSpice'),exEl=document.getElementById('brotExtras');
-  spiceEl.innerHTML='';exEl.innerHTML='';
-  if(MODE==='app'){
-    if(it.sec>=1&&it.sec<=10&&SPICE_EXCLUDE.indexOf(it.name)<0){
-      spiceEl.innerHTML='<h4>حار ولا عادي؟</h4><div class="brot-grid"><label><input type="radio" name="brotSpice" value="عادي"'+(keepSpice==='حار'?'':' checked')+'> عادي</label><label><input type="radio" name="brotSpice" value="حار"'+(keepSpice==='حار'?' checked':'')+'> 🌶️ حار</label></div>';
-    }
-    var list=[];try{list=(typeof extrasFor==='function')?extrasFor(it):[]}catch(e){}
-    if(list&&list.length){
-      exEl.innerHTML='<h4>زوّد على مزاجك 🥔</h4><div class="brot-grid">'+list.map(function(x){
-        return '<label><input type="checkbox" class="brot-extra" value="'+esc(x.id)+'"'+(keepExtras.indexOf(x.id)>=0?' checked':'')+'> '+esc(x.name)+' <b>+'+x.price+'</b></label>';
-      }).join('')+'</div>';
-    }
-  }
+  var cur=(it.prices.filter(function(p){return p[0]===selSize})[0]||it.prices[0]||[]);
+  document.getElementById('brotBigPrice').textContent=cur[1];
+  var lab=document.getElementById('brotSizeLab');
+  lab.textContent=cur[0]?('حجم '+cur[0]):'سعر واحد';lab.style.display=cur[0]?'':'none';
+  document.getElementById('brotHint').textContent=(it.sec===11||it.sec===12)
+    ?'اسحب يمين وشمال تبدّل الصنف — المشروبات والحلويات من غير إضافات'
+    :'اسحب يمين وشمال تبدّل الصنف — وبعد ما تضيف تظهر الإضافات';
   var add=document.getElementById('brotAdd');
-  add.textContent=(MODE==='app')?'ضيف للسلة':'اطلب من التطبيق';
+  add.textContent=(MODE==='app')?'إضافة +':'اطلب من التطبيق';
 }
 function setSec(id){
   ['search','searchInput'].forEach(function(i){var e=document.getElementById(i);if(e&&e.value){e.value='';if(window.batoApplySearch)try{window.batoApplySearch()}catch(err){}if(typeof filter==='function')try{filter('')}catch(err){}}});
@@ -623,7 +698,7 @@ stage.addEventListener('pointermove',function(e){
   var dx=e.clientX-drag.x;
   if(Math.abs(dx)>4)drag.moved=true;
   var now=performance.now(),dt=Math.max(1,now-lastT);
-  var newPos=drag.pos+dx/150;
+  var newPos=drag.pos+dx/215;
   vel=(newPos-pos)/dt*16;lastT=now;pos=newPos;paint();
 });
 function endDrag(){
@@ -637,6 +712,57 @@ document.getElementById('brotFav').addEventListener('click',function(){
   var cf=it.card.querySelector('.fav');if(cf)cf.click();
   setTimeout(paintDetail,60);
 });
+var brotSheetSpice='عادي';
+function brotSheetTotal(it){
+  var sum=(it.prices.filter(function(p){return p[0]===selSize})[0]||it.prices[0]||[])[1]||0;
+  root.querySelectorAll('.brot-sheet-extra:checked').forEach(function(x){sum+=+x.getAttribute('data-price')});
+  return sum;
+}
+function brotUpdConfirm(it){document.getElementById('brotConfirm').textContent='تأكيد الإضافة للسلة • '+brotSheetTotal(it)+' جنيه'}
+function brotDoAdd(it,extras,spice){
+  var price=(it.prices.filter(function(p){return p[0]===selSize})[0]||it.prices[0]||[])[1]||0;
+  if(typeof addToCart==='function')addToCart(it.id,selSize,price,extras,spice||'');
+  var add=document.getElementById('brotAdd'),old=add.textContent;
+  add.textContent='اتضاف ✓ شوف السلة';
+  if(typeof playClip==='function')try{playClip('added')}catch(e){}
+  setTimeout(function(){add.textContent=old},1600);
+}
+function brotOpenSheet(it){
+  brotSheetSpice='عادي';
+  root.querySelectorAll('.brot-spicebtns button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sp')==='عادي')});
+  var showSpice=(it.sec>=1&&it.sec<=10&&SPICE_EXCLUDE.indexOf(it.name)<0);
+  document.getElementById('brotSpiceBox').style.display=showSpice?'':'none';
+  var im=document.getElementById('brotShImg');im.alt=it.name;
+  if(it.asset)im.setAttribute('data-asset',it.asset);syncImg(im,it.card);
+  if(window.__batoLoadAssets)try{window.__batoLoadAssets()}catch(e){}
+  document.getElementById('brotShName').textContent=it.name;
+  var cur=(it.prices.filter(function(p){return p[0]===selSize})[0]||it.prices[0]||[]);
+  document.getElementById('brotShMeta').textContent=(cur[0]?('حجم '+cur[0]+' • '):'')+cur[1]+' جنيه — اختار إضافاتك';
+  var list=[];try{list=(typeof extrasFor==='function')?extrasFor(it):[]}catch(e){}
+  var ex=document.getElementById('brotSheetExtras');ex.innerHTML='';
+  (list||[]).forEach(function(x){
+    var l=document.createElement('label');l.className='brot-ex';
+    l.innerHTML='<b>'+esc(x.name)+'</b><span class="p">+'+x.price+'</span><input type="checkbox" class="brot-sheet-extra" data-price="'+x.price+'" value="'+esc(x.id)+'">';
+    l.querySelector('input').addEventListener('change',function(){brotUpdConfirm(it)});
+    ex.appendChild(l);
+  });
+  brotUpdConfirm(it);
+  document.getElementById('brotSheetWrap').classList.add('open');
+}
+root.querySelectorAll('.brot-spicebtns button').forEach(function(b){
+  b.addEventListener('click',function(){brotSheetSpice=b.getAttribute('data-sp');
+    root.querySelectorAll('.brot-spicebtns button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on')});
+});
+document.getElementById('brotCancel').addEventListener('click',function(){document.getElementById('brotSheetWrap').classList.remove('open')});
+document.getElementById('brotSheetWrap').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+document.getElementById('brotConfirm').addEventListener('click',function(){
+  var it=curItem();if(!it)return;
+  var extras=[].map.call(root.querySelectorAll('.brot-sheet-extra:checked'),function(x){return x.value});
+  var showSpice=(it.sec>=1&&it.sec<=10&&SPICE_EXCLUDE.indexOf(it.name)<0);
+  document.getElementById('brotSheetWrap').classList.remove('open');
+  brotDoAdd(it,extras,showSpice?brotSheetSpice:'');
+});
 document.getElementById('brotAdd').addEventListener('click',function(){
   var it=curItem();if(!it)return;
   if(MODE!=='app'){
@@ -646,14 +772,8 @@ document.getElementById('brotAdd').addEventListener('click',function(){
     return;
   }
   if(window.__batoIsSoldOut&&window.__batoIsSoldOut(it.id)){var ab=document.getElementById('brotAdd');ab.textContent='غير متاح دلوقتي';setTimeout(paintDetail,1600);return;}
-  var price=(it.prices.find(function(p){return p[0]===selSize})||it.prices[0]||[])[1]||0;
-  var extras=[].map.call(root.querySelectorAll('.brot-extra:checked'),function(x){return x.value});
-  var sp=root.querySelector('input[name="brotSpice"]:checked');
-  if(typeof addToCart==='function')addToCart(it.id,selSize,price,extras,sp?sp.value:'');
-  var add=document.getElementById('brotAdd'),old=add.textContent;
-  add.textContent='اتضاف ✓ شوف السلة';
-  if(typeof playClip==='function')try{playClip('added')}catch(e){}
-  setTimeout(function(){add.textContent=old},1600);
+  if(it.sec===11||it.sec===12){brotDoAdd(it,[],'');return;} /* drinks & desserts: no extras, straight to cart */
+  brotOpenSheet(it);
 });
 /* cream82: menu is rotating only — search results rotate too, no list */
 function searchCarousel(q){
@@ -2047,7 +2167,7 @@ function batoOrders(){try{const v=JSON.parse(localStorage.getItem('batoOrdersV1'
 function batoSaveOrders(v){try{localStorage.setItem('batoOrdersV1',JSON.stringify(v.slice(0,30)))}catch(e){}}
 function batoEnc(o){const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function batoCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'BATO-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
-function batoStatusLink(o){return new URL('order.html?cream=82#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function batoStatusLink(o){return new URL('order.html?cream=83#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function renderOrderStatus(){
   const box=$('#orderStatus');if(!box)return;
   const orders=batoOrders().slice(0,3);
