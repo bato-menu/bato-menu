@@ -2223,6 +2223,22 @@ let curAudio=null,voiceQueue=[],voiceTimer=null,voiceSeq=0;
    assets zip finishes loading loses the tap's playback permission, so the
    category clips were silently rejected. */
 const voiceAudio=new Audio();voiceAudio.preload='auto';voiceAudio.playsInline=true;
+/* Second persistent element dedicated to the 1.4MB item-names clip, so
+   alternating intro -> item names never reloads/re-decodes either file. */
+const itemsAudio=new Audio();itemsAudio.preload='auto';itemsAudio.playsInline=true;
+const warmAudio={};
+document.addEventListener('bato-voice-ready',function(e){
+  try{
+    const name=e.detail;let key=null;
+    Object.keys(VOICE).forEach(function(k){if(VOICE[k]===name)key=k});
+    if(!key)return;
+    if(key==='items'){if(itemsAudio.src!==VOICE.items){itemsAudio.src=VOICE.items;itemsAudio.load()}return}
+    /* Warm/decode the common short clips in the background once ready. */
+    if(['greeting','hello','found','foundIntro','listening','added','notfound'].indexOf(key)>=0||key.indexOf('cat')===0){
+      if(!warmAudio[key]){const a=new Audio();a.preload='auto';a.src=VOICE[key];a.load();warmAudio[key]=a}
+    }
+  }catch(err){}
+});
 let audioUnlocked=false,pendingVoicePlay=null;
 const SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function unlockVoice(){
@@ -2231,6 +2247,7 @@ function unlockVoice(){
     if(pendingVoicePlay){const f=pendingVoicePlay;pendingVoicePlay=null;f();return}
     if(audioUnlocked)return;
     voiceAudio.muted=false;voiceAudio.volume=1;voiceAudio.src=SILENT_WAV;
+    try{if(!itemsAudio.src||itemsAudio.src.indexOf('data:audio/wav')===0){itemsAudio.muted=false;itemsAudio.volume=1;itemsAudio.src=SILENT_WAV;const ip=itemsAudio.play();if(ip&&ip.then)ip.then(()=>{if(itemsAudio.src.indexOf('data:audio/wav')===0){itemsAudio.pause();try{itemsAudio.currentTime=0}catch(e){}}}).catch(()=>{})}}catch(e){}
     const p=voiceAudio.play();
     if(p&&p.then)p.then(()=>{
       if(voiceAudio.src.indexOf('data:audio/wav')===0){voiceAudio.pause();try{voiceAudio.currentTime=0}catch(e){}}
@@ -2240,7 +2257,7 @@ function unlockVoice(){
 }
 document.addEventListener('pointerdown',function(){unlockVoice();},true);
 document.addEventListener('touchstart',function(){unlockVoice();},{capture:true,passive:true});
-function stopVoice(){voiceSeq++;voiceQueue=[];pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;try{voiceAudio.onended=null;voiceAudio.onerror=null;voiceAudio.onloadedmetadata=null;voiceAudio.pause()}catch(e){}curAudio=null}
+function stopVoice(){voiceSeq++;voiceQueue=[];pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;try{voiceAudio.onended=null;voiceAudio.onerror=null;voiceAudio.onloadedmetadata=null;voiceAudio.pause()}catch(e){}try{itemsAudio.onended=null;itemsAudio.onerror=null;itemsAudio.onloadedmetadata=null;itemsAudio.pause()}catch(e){}curAudio=null}
 function voiceFallback(item){
   if(item.fallbackUsed)return null;
   const fb=item.clip==='items'?'found':(item.clip==='greeting'?'hello':'foundIntro');
@@ -2265,16 +2282,20 @@ function playVoiceQueue(seq){
       if(fb){voiceQueue.unshift(fb);playVoiceQueue(seq);return}
       if(item.waited>48){playVoiceQueue(seq);return}
     }
-    voiceQueue.unshift(item);voiceTimer=setTimeout(()=>playVoiceQueue(seq),250);return;
+    if(window.__batoLoadVoice)window.__batoLoadVoice();
+    voiceQueue.unshift(item);
+    const retry=()=>{document.removeEventListener('bato-voice-ready',retry);if(seq!==voiceSeq)return;if(voiceTimer)clearTimeout(voiceTimer);playVoiceQueue(seq)};
+    document.addEventListener('bato-voice-ready',retry);
+    voiceTimer=setTimeout(()=>{document.removeEventListener('bato-voice-ready',retry);playVoiceQueue(seq)},1000);return;
   }
   let done=false;
-  const next=()=>{if(done||seq!==voiceSeq)return;done=true;pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);try{voiceAudio.pause()}catch(e){}playVoiceQueue(seq)};
+  const next=()=>{if(done||seq!==voiceSeq)return;done=true;pendingVoicePlay=null;if(voiceTimer)clearTimeout(voiceTimer);try{voiceAudio.pause()}catch(e){}try{itemsAudio.pause()}catch(e){}playVoiceQueue(seq)};
   const fail=()=>{if(done||seq!==voiceSeq)return;
     const fb=voiceFallback(item);
     if(fb){done=true;if(voiceTimer)clearTimeout(voiceTimer);voiceQueue.unshift(fb);playVoiceQueue(seq)}
     else next()};
   try{
-    const audio=voiceAudio;curAudio=audio;audio.muted=false;audio.preload='auto';
+    const audio=item.clip==='items'?itemsAudio:voiceAudio;curAudio=audio;audio.muted=false;audio.preload='auto';
     audio.onended=next;audio.onerror=fail;audio.onstalled=()=>{if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=setTimeout(fail,6000)};
     const attempt=()=>{
       if(done||seq!==voiceSeq)return;
@@ -2304,6 +2325,7 @@ function playVoiceQueue(seq){
 function queueVoice(items){stopVoice();voiceQueue=items.slice();playVoiceQueue(voiceSeq)}
 function playClip(n){if(window.__batoLoadVoice)window.__batoLoadVoice();queueVoice([{clip:n}])}
 function speak(_text,clip,ids){
+  if(window.__batoLoadVoice)window.__batoLoadVoice();
   const items=[{clip:clip||'found'}];
   (ids||[]).forEach(id=>{if(id===174||id===175||id===176||id===177||id===178||id===179)return;const t=VOICE_ITEM_TIMES[id];if(t)items.push({clip:'items',start:t[0],duration:t[1]})});
   queueVoice(items);
@@ -2498,6 +2520,7 @@ function applyOne(name,url){
     im.src=url;n++;
   });
   try{if(typeof VOICE!=='undefined')Object.keys(VOICE).forEach(function(k){if(VOICE[k]===name)VOICE[k]=url})}catch(e){}
+  if(name.indexOf('voice-')>=0){try{document.dispatchEvent(new CustomEvent('bato-voice-ready',{detail:name}))}catch(e){}}
   return n;
 }
 async function inflate(bytes){
@@ -2558,10 +2581,11 @@ async function fetchZip(file,attempt){
     if(window.caches){try{cache=await caches.open('bato-assets-v2');if(!attempt)r=await cache.match(canon)}catch(e){}}
     if(!r){
       r=await fetch(url,{cache:attempt?'no-store':'force-cache',signal:ctrl?ctrl.signal:undefined});
-      if(r.ok&&cache){try{await cache.put(canon,r.clone())}catch(e){}}
     }
     if(!r.ok)throw new Error(file+' HTTP '+r.status);
+    var cacheClone=null;if(cache&&!attempt){try{cacheClone=r.clone()}catch(e){}}
     var buf=await r.arrayBuffer();
+    if(cacheClone){try{cache.put(canon,cacheClone).catch(function(){})}catch(e){}}
     var head=new Uint8Array(buf.slice(0,4));
     if(buf.byteLength<10000||head[0]!==0x50||head[1]!==0x4b)throw new Error(file+' not a zip ('+buf.byteLength+'b)');
     return buf;
@@ -2576,6 +2600,9 @@ async function loadZip(file,maxAttempts){
   throw lastErr;
 }
 window.__batoLoadVoice=function(){if(window.__batoVoiceStarted)return;window.__batoVoiceStarted=true;loadZip('assets-voice.zip',3).catch(function(){window.__batoVoiceStarted=false;});};
+(function(){try{var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;}catch(e){}
+  var pre=function(){window.__batoLoadVoice()};
+  if('requestIdleCallback' in window)requestIdleCallback(pre,{timeout:4000});else setTimeout(pre,3000);})();
 var mainDone=false,running=false;
 async function run(){
   if(running||mainDone)return;running=true;status(true);
@@ -2599,7 +2626,7 @@ window.__batoAssetsReady=new Promise(function(res){window.__batoAssetsResolve=re
   function kick(){if(kicked)return;kicked=true;run().then(function(){if(window.__batoAssetsResolve)window.__batoAssetsResolve(window.__batoAssets);});}
   window.__batoLoadAssets=kick;
   ['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,kick,{once:true,passive:true});});
-  document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#mascotBtn')){kick();var t=setInterval(function(){if(window.__batoLoadVoice){clearInterval(t);window.__batoLoadVoice();}},300);setTimeout(function(){clearInterval(t);},15000);}},true);
+  document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#mascotBtn')){window.__batoLoadVoice();kick();}},true);
   if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:9000});else setTimeout(kick,6000);
 })();
 </script>
@@ -3105,6 +3132,64 @@ img.flag,img.flag.exact-flag{width:auto!important;height:52px!important;max-widt
 /* toppings sit on the kumpir, feathered, no strips */
 .bbuild-topping{transform:rotate(-4deg)!important}
 @keyframes bbuildTopIn{0%{transform:translateY(-40px) scale(.85) rotate(-4deg);opacity:0}100%{transform:translateY(0) scale(1) rotate(-4deg);opacity:1}}
+</style>
+<style id="bato-menu-one-screen-flags-final">
+/* Mohamed 2026-12-31: menu one organized screen, flags correct with no white around */
+#view-menu.on{height:calc(100dvh - 126px)!important;min-height:0!important;overflow:hidden!important}
+#view-menu .brot{grid-template-rows:auto auto minmax(0,1fr) auto!important;padding:6px 10px 8px!important}
+.brot>.brot-secs{padding:14px 2px 3px!important;gap:8px!important;align-items:start!important}
+.brot-sec{min-width:60px!important;padding:0 2px 2px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.brot-sec img:not(.exact){width:54px!important;height:36px!important;aspect-ratio:3/2!important;object-fit:cover!important;border-radius:6px!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;margin:0 auto 4px!important;display:block!important}
+.brot-sec img.exact{width:auto!important;height:40px!important;object-fit:contain!important;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;margin:0 auto 2px!important;display:block!important}
+.brot-sec b{font-size:10.5px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important}
+.brot-flagrow{align-items:center!important;gap:9px!important;margin-top:1px!important}
+.brot-flagrow img:not(.exact){width:60px!important;height:40px!important;aspect-ratio:3/2!important;object-fit:cover!important;border-radius:6px!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;flex:0 0 auto!important}
+.brot-flagrow img.exact{width:auto!important;height:44px!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;flex:0 0 auto!important}
+img.flag:not(.exact-flag),.tile img.flag:not(.exact-flag),.sec-head img.flag:not(.exact-flag){width:72px!important;height:48px!important;aspect-ratio:3/2!important;object-fit:cover!important;border-radius:7px!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+img.flag.exact-flag,.tile img.flag.exact-flag,.sec-head img.flag.exact-flag{width:auto!important;height:56px!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+.brot-stage{min-height:0!important;height:auto!important;overflow:hidden!important}
+.brot-slide{width:min(220px,54vw,27dvh)!important;margin-left:calc(min(220px,54vw,27dvh)/-2)!important;top:4px!important}
+.brot>.brot-detail:last-of-type{flex:0 0 auto}
+@media (max-height:760px){
+ #view-menu.on{height:calc(100dvh - 118px)!important;min-height:0!important}
+ .brot-slide{width:min(178px,48vw,23dvh)!important;margin-left:calc(min(178px,48vw,23dvh)/-2)!important}
+ .brot-sec img:not(.exact){width:48px!important;height:32px!important}
+ .brot-sec img.exact{height:36px!important}
+ .brot-flagrow img:not(.exact){width:54px!important;height:36px!important}
+ .brot-flagrow img.exact{height:40px!important}
+}
+</style>
+<style id="bato-menu-text-flags-polish">
+/* Mohamed 2026-12-31: polish the words first, and the flags with them — organized, no overlap */
+.brot>h2{font-size:16px!important;padding:9px 12px!important;line-height:1.3!important;border-radius:16px!important}
+.brot>.brot-secs{gap:6px!important;padding:14px 2px 4px!important}
+.brot-sec{flex:0 0 68px!important;width:68px!important;min-width:68px!important;padding:0 3px 2px!important}
+.brot-sec img:not(.exact){width:54px!important;height:36px!important;margin:0 auto 5px!important}
+.brot-sec img.exact{height:38px!important;margin:0 auto 3px!important}
+.brot-sec b{font-size:11px!important;font-weight:800!important;line-height:1.35!important;min-height:30px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;text-align:center!important;white-space:normal!important;word-break:keep-all!important}
+.brot-flagrow{gap:10px!important;margin-top:4px!important}
+.brot-ctry{font-size:13.5px!important;font-weight:800!important;line-height:1.4!important;padding:5px 13px!important;border-radius:999px!important;background:rgba(255,253,246,.94)!important;border:1px solid rgba(181,121,46,.35)!important;color:#4a2a18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:calc(100% - 74px)!important}
+body.dark .brot-ctry{background:#1c120a!important;color:#f7f0e1!important}
+.brot-name{font-size:28px!important;line-height:1.4!important;margin-top:4px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.brot-fav{font-size:20px!important;padding:0 2px!important;vertical-align:baseline!important}
+.brot-en{font-size:12px!important;letter-spacing:1.6px!important;line-height:1.5!important;margin:1px 0 2px!important}
+.brot-pricerow{align-items:center!important;gap:12px!important;margin-top:2px!important}
+.brot-bigprice{font-size:36px!important;line-height:1.15!important}
+.brot-bigprice small{font-size:14px!important;font-weight:800!important}
+.brot-sizelab{font-size:13px!important;font-weight:900!important;line-height:1.4!important;padding:3px 12px!important;border-radius:999px!important}
+.brot-desc{font-size:13.5px!important;line-height:1.55!important;text-align:center!important;margin:2px 10px 0!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.brot-counter{font-size:11px!important;line-height:1.5!important;margin-top:3px!important;letter-spacing:.3px}
+.brot-prices{gap:9px!important;margin-top:6px!important;margin-bottom:8px!important}
+.brot-pr{padding:7px 0 6px!important;border-radius:14px!important;line-height:1.35!important}
+.brot-pr small{font-size:13px!important;font-weight:900!important;letter-spacing:1px!important;line-height:1.3!important}
+.brot-pr span{font-size:15px!important;font-weight:900!important;line-height:1.35!important}
+.brot-add{font-size:19px!important;line-height:1.4!important;padding:13px!important;border-radius:17px!important}
+.brot-hint{font-size:11.5px!important;line-height:1.55!important;margin-top:6px!important;text-align:center!important;white-space:normal!important;overflow:visible!important}
+@media (max-height:760px){
+ .brot-name{font-size:24px!important}
+ .brot-bigprice{font-size:31px!important}
+ .brot-sec b{min-height:28px!important}
+}
 </style>
 </body>
 </html>
