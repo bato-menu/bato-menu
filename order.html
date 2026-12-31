@@ -446,7 +446,7 @@ if(MODE==='app'){
 sections=sections.filter(function(s){return itemsBySec[s.id]&&itemsBySec[s.id].length});
 if(!sections.length){root.style.display='none';return}
 itemsBySec[0]=[];sections.forEach(function(s){itemsBySec[0]=itemsBySec[0].concat(itemsBySec[s.id])});
-var curSec=0,pos=0,items=itemsBySec[0],selSize=null,slides=[],lastTouch=0,lastMarkedSec=null,searching=false,holdId=null;
+var curSec=0,pos=0,items=itemsBySec[0],selSize=null,slides=[],lastTouch=0,lastMarkedSec=null,searching=false,holdId=null,lastSearchQ=null;
 function holdCurrent(){var it=items[curIdx()];holdId=it?it.id:null;lastTouch=Date.now()}
 function releaseHold(){holdId=null}
 function secName(id){var f=sections.filter(function(x){return x.id===id})[0];return f?f.name:''}
@@ -540,7 +540,7 @@ function curItem(){return items[curIdx()]}
 var lastDetailId=null;
 function paintDetail(){
   var it=curItem();
-  if(!it){lastDetailId=null;['brotName','brotEn','brotDesc','brotCtry','brotCounter'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=''});var bp=document.getElementById('brotBigPrice');if(bp)bp.textContent='';var pr0=document.getElementById('brotPrices');if(pr0)pr0.innerHTML='';var ad0=document.getElementById('brotAdd');if(ad0)ad0.style.display='none';var ht=document.getElementById('brotHint');if(ht)ht.textContent='مفيش صنف بالاسم ده — جرّب كلمة تانية';return;}
+  if(!it){lastDetailId=null;['brotName','brotEn','brotDesc','brotCtry','brotCounter'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=''});var bp=document.getElementById('brotBigPrice');if(bp)bp.textContent='';var pr0=document.getElementById('brotPrices');if(pr0)pr0.innerHTML='';var ad0=document.getElementById('brotAdd');if(ad0)ad0.style.display='none';var ht=document.getElementById('brotHint');if(ht)ht.textContent='';return;}
   var ad1=document.getElementById('brotAdd');if(ad1)ad1.style.display='';
   lastDetailId=it.id;
   var col=(it.sec===11)?brotDrinkColor(it):(BROT_COLORS[it.sec]||BROT_COLORS[9]);
@@ -574,7 +574,7 @@ function paintDetail(){
   add.textContent=soldOut?'نفد':((MODE==='app')?'إضافة +':'اطلب من التطبيق');
 }
 function setSec(id){
-  var se=document.getElementById('search');if(se&&se.value){se.value='';if(typeof filter==='function')try{filter('')}catch(err){}}
+  var se=document.getElementById('search');if(se&&se.value){se.value='';lastSearchQ='';if(typeof filter==='function')try{filter('')}catch(err){}}
   releaseHold();searching=false;curSec=id||(sections[0]&&sections[0].id)||0;items=itemsBySec[0];pos=secStart(id);selSize=null;lastDetailId=null;
   buildSecs();buildSlides();paintDetail();
   if(window.__batoLoadAssets)try{window.__batoLoadAssets()}catch(e){}
@@ -702,7 +702,7 @@ function searchCarousel(q){
   pos=q?0:secStart(curSec);selSize=null;lastDetailId=null;buildSlides();paintDetail();if(q)holdCurrent();else releaseHold();
   if(window.__batoLoadAssets)try{window.__batoLoadAssets()}catch(e){}
 }
-(function(){var inp=document.getElementById('search');if(inp)inp.addEventListener('input',function(){searchCarousel(inp.value)});})();
+(function(){var inp=document.getElementById('search');if(!inp)return;function run(){var v=inp.value.trim();if(v===lastSearchQ)return;lastSearchQ=v;searchCarousel(v)}['input','search','keyup','change','paste','compositionend'].forEach(function(ev){inp.addEventListener(ev,run)});setInterval(run,300);})();
 /* keep slide images in sync once assets resolve */
 setInterval(function(){
   if(root.offsetParent===null)return;
@@ -720,7 +720,7 @@ setInterval(function(){
   if(r.bottom<80||r.top>innerHeight-80)return;
   animateTo(Math.round(pos)+1);
 },3600);
-window.__batoRot={goToId:function(id){var i=-1;itemsBySec[0].forEach(function(it,k){if(String(it.id)===String(id))i=k});if(i<0)return false;var _se=document.getElementById('search');if(_se)_se.value='';searching=false;curSec=itemsBySec[0][i].sec;items=itemsBySec[0];pos=i;selSize=null;lastDetailId=null;buildSecs();buildSlides();paintDetail();holdCurrent();root.scrollIntoView({behavior:'smooth',block:'start'});return true},searchCarousel:searchCarousel,setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length},holdId:function(){return holdId},curId:function(){var it=curItem();return it?it.id:null}};
+window.__batoRot={goToId:function(id){var i=-1;itemsBySec[0].forEach(function(it,k){if(String(it.id)===String(id))i=k});if(i<0)return false;var _se=document.getElementById('search');if(_se)_se.value='';lastSearchQ='';searching=false;curSec=itemsBySec[0][i].sec;items=itemsBySec[0];pos=i;selSize=null;lastDetailId=null;buildSecs();buildSlides();paintDetail();holdCurrent();root.scrollIntoView({behavior:'smooth',block:'start'});return true},searchCarousel:searchCarousel,setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length},holdId:function(){return holdId},curId:function(){var it=curItem();return it?it.id:null}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__batoRotInit);else __batoRotInit();
 </script>
@@ -1908,14 +1908,14 @@ const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمب�
 function batoNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim()}
 function batoTokens(s){return batoNorm(s).split(' ').filter(Boolean).map(w=>{w=BATO_SYN[w]||w;w=w.replace(/^بال/,'').replace(/^ال/,'');return BATO_SYN[w]||w})}
 function batoLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function batoTokenScore(q,t){if(q===t)return 100;if(q.length>=3&&t.startsWith(q))return 70;if(t.length>=4&&q.startsWith(t))return 60;if(q.length>=4&&t.includes(q))return 50;if(q.length>=4&&q[0]===t[0]){const max=q.length<=6?1:2;if(batoLev(q,t)<=max)return 30}return 0}
+function batoTokenScore(q,t){if(q===t)return 100;if(q.length<3)return t.startsWith(q)?80:(t.includes(q)?40:0);if(t.startsWith(q))return 70;if(t.length>=4&&q.startsWith(t))return 60;if(q.length>=4&&t.includes(q))return 50;if(q.length>=4&&q[0]===t[0]){const max=q.length<=6?1:2;if(batoLev(q,t)<=max)return 30}return 0}
 function batoTokenHit(q,t){return batoTokenScore(q,t)>0}
 /* One search logic for the counter AND the rotating menu: name/English/desc
    (inside it.search) + code only — never card button text or prices.
    Partial codes (K1, FR0) match nothing; only a full code matches its item.
    Rank: exact name > name starts > name contains > exact token > prefix >
    contains > fuzzy (fuzzy only for words of 4+ letters, same first letter). */
-function batoSearchScore(query,hay,name){const raw=(query||'').trim();if(!raw)return 1;const codeQ=raw.toUpperCase().replace(/[\s-]/g,'');const codeM=codeQ.match(/^(K|FR|SP|LD|PB|SW|BK|SU|ML|SC|DR|DS)(\d{0,2})$/);const hs=batoTokens(hay);
+function batoSearchScore(query,hay,name){const raw=(query||'').trim();if(!raw)return 1;const codeQ=raw.toUpperCase().replace(/[\s-]/g,'');const codeM=codeQ.match(/^(K|FR|SP|LD|PB|SW|BK|SU|ML|SC|DR|DS)(\d{1,2})$/);const hs=batoTokens(hay);
  if(codeM){const code=hs.find(t=>/^(k|fr|sp|ld|pb|sw|bk|su|ml|sc|dr|ds)\d{2}$/.test(t));return(code&&codeQ.length>=3&&code.toUpperCase()===codeQ)?1000:0}
  const qs=batoTokens(raw);if(!qs.length)return 0;if(qs.some(q=>q==='كريب'||q==='crepe'||q==='crepes'))return 0;let score=0; /* crepe not on menu: no fuzzy to ice cream */
  for(const q of qs){let best=0;for(const t of hs)best=Math.max(best,batoTokenScore(q,t));if(!best)return 0;score+=best}
@@ -1927,7 +1927,7 @@ window.batoSearchScore=batoSearchScore;window.batoSearchHit=batoSearchHit;
 
 const _searchCards=$$('#view-menu .card');_searchCards.forEach(c=>{const it=INDEX.find(x=>x.id===+c.dataset.id);c._hay=it?(it.name+' '+it.en+' '+it.search+' '+((window.BATO_CODES||{})[it.id]||'')):(c.dataset.search||'');c._itemName=it?it.name:''});
 let _lastQ=null;
-function filter(q){q=(q||'').trim();_lastQ=q;let n=0;_searchCards.forEach(c=>{const ok=batoSearchHit(q,c._hay,c._itemName);c.style.display=ok?'':'none';if(ok)n++});$$('.msec').forEach(sec=>{sec.style.display=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'});$('#view-menu').classList.toggle('searching',!!q);$('#count').textContent=q?(n?'لقينا '+n+' صنف':'مفيش صنف بالاسم ده'):'186 صنف · 12 قسم';$('#noRes').style.display=n?'none':'block'}
+function filter(q){q=(q||'').trim();_lastQ=q;let n=0;_searchCards.forEach(c=>{const ok=batoSearchHit(q,c._hay,c._itemName);c.style.display=ok?'':'none';if(ok)n++});$$('.msec').forEach(sec=>{sec.style.display=[...sec.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'});$('#view-menu').classList.toggle('searching',!!q);$('#count').textContent=q?(n?'لقينا '+n+' صنف':''):'186 صنف · 12 قسم';$('#noRes').style.display=(q&&!n)?'block':'none'}
 ['input','search','keyup','change','paste','compositionend'].forEach(ev=>$('#search').addEventListener(ev,e=>filter(e.target.value)));
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();filter(e.target.value);e.target.blur()}});
 setInterval(()=>{const v=$('#search').value.trim();if(v!==_lastQ)filter(v)},300);
