@@ -2019,7 +2019,7 @@ const _loadArr=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return 
 /* Item extras: prices are proposals for Mohamed to approve/change. */
 const BATO_EXTRAS=[
 {id:'chicken',name:'فراخ زيادة',price:15},{id:'meat',name:'لحمة زيادة',price:20},
-{id:'sausage',name:'سجق زيادة',price:15},{id:'tuna',name:'تونة زيادة',price:15},
+{id:'sausage',name:'سجق زيادة',price:15},{id:'fajita',name:'فاهيتا زيادة',price:15},{id:'shish',name:'شيش طاووق زيادة',price:15},{id:'strips',name:'ستربس زيادة',price:15},{id:'kofta',name:'كفتة زيادة',price:20},{id:'hotdog',name:'هوت دوج زيادة',price:15},{id:'tuna',name:'تونة زيادة',price:15},
 {id:'shrimp',name:'جمبري زيادة',price:25},{id:'egg',name:'بيض زيادة',price:5},
 {id:'mushroom',name:'مشروم زيادة',price:10},{id:'mozzarella',name:'موزاريلا زيادة',price:10},
 {id:'cheddar',name:'شيدر زيادة',price:10},{id:'cheese-sauce',name:'صوص جبنة',price:5},
@@ -2045,6 +2045,7 @@ function extrasFor(it){
  if(it.name==='فيشيسواز')return []; /* cold soup: no extras */
  const buildBase=sec===1;
  if(buildBase||has('فراخ','شيش','ستربس','استربس','فاهيتا'))add('chicken');
+ if(buildBase){add('fajita');add('shish');add('strips');add('kofta');add('hotdog')}
  if(buildBase||has('لحمة','كفتة','برجر'))add('meat');
  if(buildBase||has('سجق','هوت دوج'))add('sausage');
  if(buildBase||has('تونة'))add('tuna');
@@ -2071,7 +2072,7 @@ function extrasFor(it){
    10:['mozzarella','crispy','cheese-sauce']}[sec]||['veg','garlic-sauce','mozzarella'];
   fb.forEach(add);
  }
- return out.slice(0,buildBase?18:8).map(extraById);
+ return out.slice(0,buildBase?24:8).map(extraById);
 }
 const cleanExtras=(it,ids)=>{const ok=new Set(extrasFor(it).map(x=>x.id));return[...new Set(Array.isArray(ids)?ids:[])].filter(id=>ok.has(id))};
 const extrasTotal=ids=>(ids||[]).reduce((a,id)=>{const e=extraById(id);return a+(e?e.price:0)},0);
@@ -2927,37 +2928,15 @@ document.addEventListener('click',function(e){
 #bbuildLayers{position:absolute;inset:0;z-index:2;pointer-events:none}
 .bbuild-layer{position:absolute;inset:16% 10% 20%;border-radius:50%;opacity:.85;animation:bbuildLayerIn .55s cubic-bezier(.2,1.4,.4,1)}
 @keyframes bbuildLayerIn{0%{transform:translateY(-46px) scale(.82);opacity:0}100%{transform:translateY(0) scale(1);opacity:.85}}
+.bbuild-topping{position:absolute;height:auto;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(42,23,9,.35));animation:bbuildLayerIn .55s cubic-bezier(.2,1.4,.4,1)}
 .bbuild-layer.sauce{inset:20% 13% 26%;opacity:.62;background-size:44px 30px}
 .layer-cheese-sauce{background-image:radial-gradient(ellipse 30px 12px at 50% 50%,#f7b731 62%,transparent 64%)}
 .layer-ranch-sauce{background-image:radial-gradient(ellipse 30px 12px at 50% 50%,#fffaf0 62%,transparent 64%)}
 .layer-bbq-sauce{background-image:radial-gradient(ellipse 30px 12px at 50% 50%,#5a2a12 62%,transparent 64%)}
 .layer-garlic-sauce{background-image:radial-gradient(ellipse 30px 12px at 50% 50%,#ffffff 62%,transparent 64%)}
 .layer-bato-sauce{background-image:radial-gradient(ellipse 30px 12px at 50% 50%,#f08a4b 62%,transparent 64%)}
-.bbuild-layer.chunk{background-size:52px 40px}
-.layer-chicken{background-image:radial-gradient(ellipse 24px 14px at 50% 50%,#d99a55 58%,#a96a2e 60%,transparent 63%)}
-.layer-meat{background-image:radial-gradient(circle 13px at 50% 50%,#7a3b22 60%,#55250f 62%,transparent 65%)}
-.layer-shrimp{background-image:radial-gradient(ellipse 22px 13px at 50% 50%,#f6a07e 55%,#e56b45 58%,transparent 62%)}
-.layer-tuna{background-image:radial-gradient(ellipse 24px 13px at 50% 50%,#cbb79f 58%,#a68d6d 60%,transparent 63%)}
-.layer-mozzarella{background-image:radial-gradient(ellipse 34px 16px at 50% 50%,#fff3d6 62%,transparent 65%);opacity:.75}
-.layer-mushroom{background-image:radial-gradient(ellipse 22px 14px at 50% 50%,#b79b7d 55%,#8a6f52 58%,transparent 62%)}
-.bbuild-layer.dot{background-size:34px 30px}
-.layer-corn{background-image:radial-gradient(circle 7px at 50% 50%,#ffd23f 62%,#e0a800 64%,transparent 67%)}
-.layer-olives{background-image:radial-gradient(circle 11px at 50% 50%,transparent 34%,#33301f 36%,#33301f 56%,transparent 58%)}
-.layer-veg{background-image:radial-gradient(circle 8px at 50% 50%,#3f9e4d 60%,transparent 63%),radial-gradient(circle 7px at 78% 72%,#e23b2e 60%,transparent 63%);background-size:46px 38px}
 
 /* cream82 Carte-style: additions visibly fall onto the kumpir, sauce is drawn on, price delta floats */
-.bbuild-piece{position:absolute;width:36px;height:25px;border-radius:46% 54% 52% 48%;box-shadow:0 4px 9px rgba(42,23,9,.45),inset 0 -5px 8px rgba(42,23,9,.28),inset 0 4px 6px rgba(255,255,255,.35);animation:bbuildPiece .72s cubic-bezier(.2,1.35,.4,1) both;z-index:3;pointer-events:none}
-@keyframes bbuildPiece{0%{transform:translate(-50%,-280px) rotate(-42deg) scale(1.3);opacity:0}45%{opacity:1}72%{transform:translate(-50%,-34%) rotate(7deg) scale(.94)}100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);opacity:1}}
-.bbuild-piece.small{width:19px;height:19px;border-radius:50%}
-.piece-chicken{background:linear-gradient(145deg,#e0aa63,#a96a2e)}
-.piece-meat{background:radial-gradient(circle at 38% 32%,#8a4a2c,#55250f 72%)}
-.piece-shrimp{background:linear-gradient(145deg,#ffb08e,#e56b45)}
-.piece-tuna{background:linear-gradient(145deg,#dcc7ab,#a68d6d)}
-.piece-mozzarella{background:linear-gradient(145deg,#fff8e2,#f3d894)}
-.piece-mushroom{background:linear-gradient(145deg,#c3a582,#8a6f52)}
-.piece-corn{background:radial-gradient(circle at 38% 32%,#ffe27a,#e0a800 75%)}
-.piece-olives{background:radial-gradient(circle,transparent 34%,#33301f 37%,#33301f 58%,transparent 61%)}
-.piece-veg{background:radial-gradient(circle at 35% 35%,#57b765,#2e7d3a 75%)}
 .bbuild-drizzle{position:absolute;inset:13% 7% 17%;width:86%;height:70%;z-index:3;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(42,23,9,.35))}
 .bbuild-drizzle path{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.92;stroke-dasharray:900;stroke-dashoffset:900;animation:bbuildDraw .85s ease forwards}
 @keyframes bbuildDraw{to{stroke-dashoffset:0}}
@@ -3027,7 +3006,7 @@ document.getElementById('bstoryOrder').addEventListener('click',function(){if(ty
 (function(){"use strict";
 var root=document.getElementById('bbuild');if(!root)return;
 var SIZES=[{k:'S',label:'صغير',price:25},{k:'M',label:'وسط',price:50},{k:'L',label:'كبير',price:75}];
-var FILLINGS=[{id:'chicken',n:'فراخ مشوية',p:15},{id:'meat',n:'لحمة متعصجة',p:20},{id:'shrimp',n:'جمبري بالتوم',p:25},{id:'tuna',n:'تونة',p:15},{id:'mozzarella',n:'موزاريلا زيادة',p:10},{id:'mushroom',n:'مشروم كريمي',p:10}];
+var FILLINGS=[{id:'chicken',n:'فراخ مشوية',p:15},{id:'fajita',n:'فاهيتا فراخ',p:15},{id:'shish',n:'شيش طاووق',p:15},{id:'strips',n:'ستربس فراخ',p:15},{id:'meat',n:'لحمة متعصجة',p:20},{id:'kofta',n:'كفتة مشوية',p:20},{id:'sausage',n:'سجق',p:15},{id:'hotdog',n:'هوت دوج',p:15},{id:'shrimp',n:'جمبري بالتوم',p:25},{id:'tuna',n:'تونة',p:15},{id:'mozzarella',n:'موزاريلا زيادة',p:10},{id:'mushroom',n:'مشروم كريمي',p:10}];
 var SAUCES=[{id:'cheese-sauce',n:'صوص الجبنة',p:5},{id:'ranch-sauce',n:'رانش',p:5},{id:'bbq-sauce',n:'باربكيو',p:5},{id:'garlic-sauce',n:'ثومية',p:5},{id:'bato-sauce',n:'صوص باتو السري',p:5},{id:'corn',n:'ذرة',p:5},{id:'olives',n:'زيتون',p:5},{id:'veg',n:'خضار مشكل',p:5}];
 var ALL=FILLINGS.concat(SAUCES),state={size:SIZES[1],picked:{},order:[],heat:'عادي'},priceTimer=null,packTimers=[],packing=false;
 function $(id){return document.getElementById(id)}
@@ -3049,76 +3028,52 @@ function render(){
 /* cream82: direct photo files (not the assets zip) so the picture always
    changes the moment an addition is tapped, even before/without the zip. */
 var PHOTOS={
- base:{src:'bato-build-base.jpg?v=89',cap:'كومبير فاضي — زبدة وموزاريلا بس'},
- veggie:{src:'bato-build-veggie.jpg?v=80',cap:'كومبير خضار'},
- cheese:{src:'bato-build-cheese.jpg?v=80',cap:'كومبير ميكس جبن'},
- mushroom:{src:'bato-build-mushroom.jpg?v=80',cap:'كومبير مشروم كريمي'},
- chickenRanch:{src:'bato-build-chicken-ranch.jpg?v=80',cap:'كومبير فراخ رانش'},
- chickenBbq:{src:'bato-build-chicken-bbq.jpg?v=80',cap:'كومبير فراخ باربكيو'},
- chickenMix:{src:'bato-build-chicken-mix.jpg?v=80',cap:'كومبير ميكس فراخ'},
- meat:{src:'bato-build-meat.jpg?v=80',cap:'كومبير لحمة متعصجة'},
- shrimp:{src:'bato-build-shrimp.jpg?v=80',cap:'كومبير جمبري'},
- tuna:{src:'bato-build-tuna.jpg?v=80',cap:'كومبير تونة'},
- royal:{src:'bato-build-royal.jpg?v=80',cap:'كومبير باتو رويال'}};
+ base:{src:'bato-build-base.jpg?v=90',cap:'كومبير فاضي — زبدة وموزاريلا بس'},
+ chicken:{src:'bato-build-chicken.jpg?v=90',cap:'كومبير فراخ مشوية'},
+ fajita:{src:'bato-build-fajita.jpg?v=90',cap:'كومبير فاهيتا فراخ'},
+ shish:{src:'bato-build-shish.jpg?v=90',cap:'كومبير شيش طاووق'},
+ strips:{src:'bato-build-strips.jpg?v=90',cap:'كومبير ستربس فراخ'},
+ meat:{src:'bato-build-meat.jpg?v=90',cap:'كومبير لحمة متعصجة'},
+ kofta:{src:'bato-build-kofta.jpg?v=90',cap:'كومبير كفتة مشوية'},
+ sausage:{src:'bato-build-sausage.jpg?v=90',cap:'كومبير سجق'},
+ hotdog:{src:'bato-build-hotdog.jpg?v=90',cap:'كومبير هوت دوج'},
+ shrimp:{src:'bato-build-shrimp.jpg?v=90',cap:'كومبير جمبري'},
+ tuna:{src:'bato-build-tuna.jpg?v=90',cap:'كومبير تونة'},
+ mozzarella:{src:'bato-build-mozzarella.jpg?v=90',cap:'كومبير موزاريلا زيادة'},
+ mushroom:{src:'bato-build-mushroom.jpg?v=90',cap:'كومبير مشروم كريمي'},
+ corn:{src:'bato-build-corn.jpg?v=90',cap:'كومبير ذرة'},
+ olives:{src:'bato-build-olives.jpg?v=90',cap:'كومبير زيتون'},
+ veg:{src:'bato-build-veg.jpg?v=90',cap:'كومبير خضار مشكل'},
+ chickenRanch:{src:'bato-build-chicken-ranch.jpg?v=90',cap:'كومبير فراخ رانش'},
+ chickenBbq:{src:'bato-build-chicken-bbq.jpg?v=90',cap:'كومبير فراخ باربكيو'}};
 Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src});
 Object.keys(PHOTOS).forEach(function(k){PHOTOS[k].key=k});
 function currentPhoto(){
  var has=function(id){return !!state.picked[id]};
- var last=state.order.filter(has).slice(-1)[0];
- if(last==='shrimp')return PHOTOS.shrimp;
- if(last==='meat')return PHOTOS.meat;
- if(last==='tuna')return PHOTOS.tuna;
- if(last==='chicken')return has('bbq-sauce')?PHOTOS.chickenBbq:(has('ranch-sauce')?PHOTOS.chickenRanch:PHOTOS.chickenMix);
- if(last==='mushroom')return PHOTOS.mushroom;
- if(last==='mozzarella'||last==='cheese-sauce')return PHOTOS.cheese;
- if(last==='veg'||last==='corn'||last==='olives')return PHOTOS.veggie;
- if(has('shrimp'))return PHOTOS.shrimp;
- if(has('meat'))return PHOTOS.meat;
- if(has('tuna'))return PHOTOS.tuna;
- if(has('chicken'))return has('bbq-sauce')?PHOTOS.chickenBbq:(has('ranch-sauce')?PHOTOS.chickenRanch:PHOTOS.chickenMix);
- if(has('mushroom'))return PHOTOS.mushroom;
- if(has('mozzarella')||has('cheese-sauce'))return PHOTOS.cheese;
- if(has('veg')||has('corn')||has('olives'))return PHOTOS.veggie;
+ for(var i=state.order.length-1;i>=0;i--){var id=state.order[i];if(!has(id))continue;
+  if(id==='chicken'&&has('bbq-sauce'))return PHOTOS.chickenBbq;
+  if(id==='chicken'&&has('ranch-sauce'))return PHOTOS.chickenRanch;
+  if(PHOTOS[id])return PHOTOS[id];}
  return PHOTOS.base;
 }
-var LAYER_KIND={chicken:'chunk',meat:'chunk',shrimp:'chunk',tuna:'chunk',mozzarella:'chunk',mushroom:'chunk',
- 'cheese-sauce':'sauce','ranch-sauce':'sauce','bbq-sauce':'sauce','garlic-sauce':'sauce','bato-sauce':'sauce',
- corn:'dot',olives:'dot',veg:'dot'};
 var SAUCE_COLORS={'cheese-sauce':'#f7b731','ranch-sauce':'#fffaf0','bbq-sauce':'#5a2a12','garlic-sauce':'#ffffff','bato-sauce':'#f08a4b'};
-function seedRand(seed){var x=seed;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648}}
-function piecesHTML(x){
- var seed=7;for(var i=0;i<x.id.length;i++)seed+=x.id.charCodeAt(i)*(i+3);
- var rnd=seedRand(seed),small=(x.id==='corn'||x.id==='olives'||x.id==='veg'),n=small?9:6,out='';
- for(var j=0;j<n;j++){
-  var left=24+rnd()*52,top=30+rnd()*38,rot=Math.round(rnd()*70-35);
-  out+='<span class="bbuild-piece'+(small?' small':'')+' piece-'+x.id+'" style="left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'%;--r:'+rot+'deg;animation-delay:'+(j*70)+'ms"></span>';
- }
- return out;
-}
 function drizzleHTML(x){
  return '<svg class="bbuild-drizzle" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path stroke="'+SAUCE_COLORS[x.id]+'" d="M18 38 Q68 8 118 38 T218 38 T288 32 M24 84 Q74 54 124 84 T224 84 T284 78 M36 130 Q86 100 136 130 T236 130 T282 124"/></svg>';
 }
+function toppingZones(n){if(n===1)return[[20,16,60]];if(n===2)return[[13,18,45],[43,18,45]];if(n===3)return[[7,21,40],[30,12,40],[53,21,40]];var z=[];for(var i=0;i<n;i++)z.push([8+27*(i%3),8+20*Math.floor(i/3),38]);return z}
 function setVisual(){
  var st=$('bbuildStage'),img=$('bbuildImg');if(!st||!img)return;
  st.dataset.size=state.size.k;
  st.classList.toggle('hot',state.heat==='حار');
- var ph=currentPhoto();
- $('bbuildCaption').textContent=ph.cap+(state.heat==='حار'?' 🌶 حار':'');
- img.alt=ph.cap;
- if(img.getAttribute('data-photo')!==ph.key){
-  img.setAttribute('data-photo',ph.key);
-  img.classList.add('fading');
-  var swap=function(){if(img.getAttribute('data-photo')===ph.key)img.src=ph.src;
-   img.onload=function(){img.classList.remove('fading')};
-   img.onerror=function(){img.classList.remove('fading')};
-   setTimeout(function(){img.classList.remove('fading')},400)};
-  setTimeout(swap,140);
- }
  var list=picked();
- $('bbuildLayers').innerHTML=list.map(function(x){
-  if(SAUCE_COLORS[x.id])return '<div class="bbuild-layer sauce layer-'+x.id+'"></div>'+drizzleHTML(x);
-  return piecesHTML(x);
- }).join('');
+ var tops=list.filter(function(x){return !SAUCE_COLORS[x.id]});
+ var cap=tops.length?('كومبير '+tops.map(function(x){return x.n}).join(' و ')):'كومبير فاضي — زبدة وموزاريلا بس';
+ $('bbuildCaption').textContent=cap+(state.heat==='حار'?' 🌶 حار':'');
+ img.alt=cap;
+ if(img.getAttribute('data-photo')!=='base'){img.setAttribute('data-photo','base');img.src=PHOTOS.base.src}
+ var zones=toppingZones(tops.length);
+ $('bbuildLayers').innerHTML=tops.map(function(x,i){var z=zones[i];return '<img class="bbuild-topping" data-topping="'+x.id+'" src="bato-layer-'+x.id+'.webp?v=91" alt="" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;z-index:'+(2+i)+'">'}).join('')+
+  list.filter(function(x){return SAUCE_COLORS[x.id]}).map(function(x){return drizzleHTML(x)}).join('');
  $('bbuildTags').innerHTML=list.map(function(x){return '<span>'+x.n+'</span>'}).join('')+
   (state.heat==='حار'?'<span class="hot-tag">🌶 حار</span>':'');
 }
