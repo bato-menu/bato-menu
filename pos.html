@@ -213,7 +213,7 @@ const BATO_EXTRAS=[
 {id:'shrimp',name:'جمبري زيادة',price:25},{id:'egg',name:'بيض زيادة',price:5},
 {id:'mushroom',name:'مشروم زيادة',price:10},{id:'mozzarella',name:'موزاريلا زيادة',price:10},
 {id:'cheddar',name:'شيدر زيادة',price:10},{id:'cheese-sauce',name:'صوص جبنة',price:5},
-{id:'bato-sauce',name:'صوص باتو',price:5},{id:'garlic-sauce',name:'ثومية زيادة',price:5},
+{id:'bato-sauce',name:'صوص باتو',price:5},{id:'ranch-sauce',name:'صوص رانش',price:5},{id:'bbq-sauce',name:'صوص باربكيو',price:5},{id:'garlic-sauce',name:'ثومية زيادة',price:5},
 {id:'tomato-sauce',name:'صوص طماطم',price:5},{id:'veg',name:'خضار زيادة',price:5},
 {id:'olives',name:'زيتون زيادة',price:5},{id:'corn',name:'ذرة زيادة',price:5},
 {id:'crispy',name:'بطاطس مقرمشة',price:5},{id:'pickles',name:'مخلل زيادة',price:5},
@@ -247,9 +247,10 @@ function extrasFor(it){
  if(buildBase||has('مشروم'))add('mushroom');
  if(has('موزاريلا','جبنة','شيدر')||buildBase)add('mozzarella');
  if(has('شيدر','ميكس جبن'))add('cheddar');
- if(has('صوص جبنة')||[4,7,9,10].includes(sec))add('cheese-sauce');
- if(has('صوص سري','صوص باتو')||sec===6)add('bato-sauce');
- if(has('ثومية','ثوم','توم'))add('garlic-sauce');
+ if(has('صوص جبنة')||sec===1||[4,7,9,10].includes(sec))add('cheese-sauce');
+ if(has('صوص سري','صوص باتو')||sec===1||sec===6)add('bato-sauce');
+ if(has('ثومية','ثوم','توم')||sec===1)add('garlic-sauce');
+ if(sec===1){add('ranch-sauce');add('bbq-sauce')}
  if(has('طماطم'))add('tomato-sauce');
  if(has('خضار','فلفل','بسلة','جزر','مشروم')||sec===1)add('veg');
  if(has('زيتون')||sec===1)add('olives');
@@ -264,7 +265,7 @@ function extrasFor(it){
    10:['mozzarella','crispy','cheese-sauce']}[sec]||['veg','garlic-sauce','mozzarella'];
   fb.forEach(add);
  }
- return out.slice(0,buildBase?14:8).map(extraById);
+ return out.slice(0,buildBase?18:8).map(extraById);
 }
 const KEY='batoAdminOrdersV1',CUST='batoOrdersV1',PINKEY='batoAdminPinV1',CARTKEY='batoPosCartV1',HELDKEY='batoPosHeldV1';
 const STATUS={received:'تم الاستلام',preparing:'بيتحضّر',out:'خرج / جاهز',done:'وصل / تم',cancelled:'اتلغى'};
@@ -474,7 +475,7 @@ $('#checkoutBtn').onclick=()=>checkout(true);
 $('#checkoutNoPrint').onclick=()=>checkout(false);
 
 let filter='all';
-function statusLink(o){return new URL('order.html?cream=73#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function statusLink(o){return new URL('order.html?cream=75#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('20')&&d[2]==='0')d='20'+d.slice(3);else if(d.startsWith('01')&&d.length===11)d='20'+d.slice(1);return d.length>=10&&d.length<=15?d:''}
 function setStatus(code,st){
  const all=readOrders(),o=all.find(x=>x.code===code);if(!o)return;
