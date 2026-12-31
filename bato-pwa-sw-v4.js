@@ -3,9 +3,9 @@ try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}
 // cache names purge every old BATO shell/assets cache on the phone; HTML,
 // manifest and the worker itself are always network no-store; the new worker
 // skips waiting, claims clients and tells pages to reload exactly once.
-const CACHE = 'bato-pwa-v81-20261231';
+const CACHE = 'bato-pwa-v82-20261231';
 const ASSETS = 'bato-assets-v2';
-const SHELL = ['./index.html?v=13', './order.html?cream=81', './manifest-bato.webmanifest?v=21', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './admin.html', './pos.html', './order-light.html?cream=81', './bato-story-01.webp?v=78', './bato-story-02.webp?v=78', './bato-story-03.webp?v=78', './bato-story-04.webp?v=78', './bato-story-05.webp?v=78', './bato-story-06.webp?v=78', './bato-story-07.webp?v=78', './bato-story-08.webp?v=78', './bato-logo-cream-noshadow.webp?v=78', './bato-smart.webp?v=78'];
+const SHELL = ['./index.html?v=13', './order.html?cream=82', './manifest-bato.webmanifest?v=21', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './admin.html', './pos.html', './order-light.html?cream=82', './bato-story-01.webp?v=78', './bato-story-02.webp?v=78', './bato-story-03.webp?v=78', './bato-story-04.webp?v=78', './bato-story-05.webp?v=78', './bato-story-06.webp?v=78', './bato-story-07.webp?v=78', './bato-story-08.webp?v=78', './bato-logo-cream-noshadow.webp?v=78', './bato-smart.webp?v=78'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
     .then(cache => Promise.all(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (!res.ok) throw new Error(url); return cache.put(url, res); }))))

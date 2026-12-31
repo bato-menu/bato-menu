@@ -183,8 +183,8 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 <section class="index"><h2>أقسام المنيو</h2><p class="en-sub" dir="ltr">MENU SECTIONS</p>
 <div class="tiles"><a class="tile" href="#sec-1"><div class="flag flag-1" role="img" aria-label="علم تركيا"></div><b>الكومبير التركي</b><span dir="ltr">KUMPIR</span><small>20 صنف</small></a><a class="tile" href="#sec-2"><div class="flag flag-2" role="img" aria-label="علم بلجيكا"></div><b>بطاطس مقلية</b><span dir="ltr">FRIED</span><small>13 صنف</small></a><a class="tile" href="#sec-3"><div class="flag flag-3" role="img" aria-label="علم إسبانيا"></div><b>بطاطس إسباني</b><span dir="ltr">SPANISH</span><small>8 صنف</small></a><a class="tile" href="#sec-4"><div class="flag flag-4" role="img" aria-label="علم أمريكا"></div><b>بطاطس محملة</b><span dir="ltr">LOADED</span><small>8 صنف</small></a><a class="tile" href="#sec-5"><div class="flag flag-5" role="img" aria-label="علم مصر"></div><b>عيش البطاطس</b><span dir="ltr">POTATO BREAD</span><small>12 صنف</small></a><a class="tile" href="#sec-6"><div class="flag flag-6" role="img" aria-label="علم سوريا"></div><b>ساندويتش بطاطس</b><span dir="ltr">SANDWICH</span><small>8 صنف</small></a><a class="tile" href="#sec-7"><div class="flag flag-7" role="img" aria-label="علم إنجلترا"></div><b>مخبوزة ومهروسة</b><span dir="ltr">BAKED &amp; MASHED</span><small>16 صنف</small></a><a class="tile" href="#sec-8"><div class="flag flag-8" role="img" aria-label="علم فرنسا"></div><b>شوربة البطاطس</b><span dir="ltr">SOUP</span><small>8 صنف</small></a><a class="tile" href="#sec-9"><div class="flag flag-9 exact-flag" role="img" aria-label="علم وجبات باتو"></div><b>وجبات باتو</b><span dir="ltr">MEALS</span><small>11 صنف</small></a><a class="tile" href="#sec-10"><div class="flag flag-10 exact-flag" role="img" aria-label="علم أسرار باتو"></div><b>أسرار باتو</b><span dir="ltr">BATO SECRETS</span><small>28 صنف</small></a><a class="tile" href="#sec-11"><div class="flag flag-11 exact-flag" role="img" aria-label="علم مشروبات باتو"></div><b>مشروبات باتو</b><span dir="ltr">DRINKS</span><small>42 صنف</small></a><a class="tile" href="#sec-12"><div class="flag flag-12 exact-flag" role="img" aria-label="علم حلويات باتو"></div><b>حلويات باتو</b><span dir="ltr">DESSERTS</span><small>12 صنف</small></a></div></section>
 <p class="count" id="count"></p>
-<!-- bato rotating menu cream81 : menu page only -->
-<style id="bato-rot-cream81-css">
+<!-- bato rotating menu cream82 : menu page only -->
+<style id="bato-rot-cream82-css">
 main .index,main .menu-section{display:none!important}
 .brot{margin:6px 0 18px;padding:10px 0 4px}
 .brot h2{text-align:center;font-size:21px;margin:4px 0 2px;color:var(--brown,#4b2d18)}
@@ -199,9 +199,9 @@ main .index,main .menu-section{display:none!important}
 .brot-secs{padding-top:16px}
 .brot-sec{position:relative;transition:border-color .25s,box-shadow .25s,background .25s,transform .25s}
 .brot-sec.here{border-color:#b5792e;background:#f7e3bd;box-shadow:0 6px 18px rgba(120,70,20,.35);transform:translateY(-3px) scale(1.05)}
-.brot-sec.here::after{content:'✓';position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:22px;height:22px;display:grid;place-items:center;background:#b5792e;color:#fff7e8;font-size:13px;font-weight:900;line-height:1;border-radius:50%;box-shadow:0 3px 8px rgba(120,70,20,.35)}
+.brot-sec.here::after{content:'✓';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:25px;height:25px;display:grid;place-items:center;background:#0095f6;color:#fff;font-size:13px;font-weight:900;line-height:1;clip-path:polygon(50% 0%,61% 8%,74% 4%,79% 16%,92% 18%,91% 31%,100% 39%,94% 50%,100% 61%,91% 69%,92% 82%,79% 84%,74% 96%,61% 92%,50% 100%,39% 92%,26% 96%,21% 84%,8% 82%,9% 69%,0% 61%,6% 50%,0% 39%,9% 31%,8% 18%,21% 16%,26% 4%,39% 8%);filter:drop-shadow(0 3px 5px rgba(0,90,160,.4))}
 body.dark .brot-sec.here{background:#3a2410;border-color:#d9a441}
-body.dark .brot-sec.here::after{background:#d9a441;color:#1c120a}
+body.dark .brot-sec.here::after{background:#0095f6;color:#fff}
 .brot-stage{position:relative;height:330px;touch-action:pan-y;overflow:hidden;cursor:grab}
 .brot-stage:active{cursor:grabbing}
 .brot-slide{position:absolute;top:16px;left:50%;width:208px;margin-left:-104px;text-align:center;will-change:transform,opacity}
@@ -243,7 +243,7 @@ body.dark .brot-add{background:#d9a441;color:#1c120a}
 <button type="button" class="brot-add" id="brotAdd">ضيف للسلة</button>
 </div>
 </div>
-<script id="bato-rot-cream81-js">
+<script id="bato-rot-cream82-js">
 function __batoRotInit(){
 'use strict';
 var MODE='index'; /* app | index */
@@ -280,7 +280,7 @@ if(!sections.length){root.style.display='none';return}
 itemsBySec[0]=[];sections.forEach(function(s){itemsBySec[0]=itemsBySec[0].concat(itemsBySec[s.id])});
 var curSec=0,pos=0,items=itemsBySec[0],selSize=null,slides=[],lastTouch=0,lastMarkedSec=null,searching=false;
 function secName(id){var f=sections.filter(function(x){return x.id===id})[0];return f?f.name:''}
-/* cream81: one continuous rotation — when a country finishes, the next country follows */
+/* cream82: one continuous rotation — when a country finishes, the next country follows */
 function secStart(id){if(!id)return 0;for(var i=0;i<itemsBySec[0].length;i++)if(itemsBySec[0][i].sec===id)return i;return 0}
 var SPICE_EXCLUDE=['روليت باتو','وجبة باتو سموزي','كيكة باتو السرية','بطاطساية الكنافة','بطاطساية الشوكولاتة الحادقة'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -289,7 +289,7 @@ function syncImg(im,card){
   if(src&&src.indexOf('data:image/gif')!==0){if(im.getAttribute('src')!==src)im.src=src;return}
   var a=imgAsset(card); if(a&&im.getAttribute('data-asset')!==a)im.setAttribute('data-asset',a);
 }
-/* cream81: mark the section of the item currently in front while rotating (e.g. Belgium) */
+/* cream82: mark the section of the item currently in front while rotating (e.g. Belgium) */
 function markCurrentSec(){
   if(!items.length)return;
   var it=items[curIdx()];if(!it)return;
@@ -345,7 +345,7 @@ function paint(){
     var a=Math.abs(off);
     if(a>3.2){d.style.display='none';return}
     d.style.display='';
-    var x=off*150,sc=Math.max(.55,1-a*.17),y=a*a*16,rot=off*-7;
+    var x=off*-150 /* cream82: flip toward the flag direction */,sc=Math.max(.55,1-a*.17),y=a*a*16,rot=off*7;
     d.style.transform='translateX('+x+'px) translateY('+y+'px) scale('+sc+') rotate('+rot+'deg)';
     d.style.opacity=String(Math.max(0,1-a*.32));
     d.style.zIndex=String(100-Math.round(a*10));
@@ -428,7 +428,7 @@ stage.addEventListener('pointermove',function(e){
   var dx=e.clientX-drag.x;
   if(Math.abs(dx)>4)drag.moved=true;
   var now=performance.now(),dt=Math.max(1,now-lastT);
-  var newPos=drag.pos-dx/150;
+  var newPos=drag.pos+dx/150;
   vel=(newPos-pos)/dt*16;lastT=now;pos=newPos;paint();
 });
 function endDrag(){
@@ -460,7 +460,7 @@ document.getElementById('brotAdd').addEventListener('click',function(){
   if(typeof playClip==='function')try{playClip('added')}catch(e){}
   setTimeout(function(){add.textContent=old},1600);
 });
-/* cream81: menu is rotating only — search results rotate too, no list */
+/* cream82: menu is rotating only — search results rotate too, no list */
 function searchCarousel(q){
   q=(q||'').trim();root.style.display='';searching=!!q;
   if(!q){items=itemsBySec[0];}
@@ -539,7 +539,7 @@ window.batoApplySearch=applySearch;
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
 setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
-cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=81#item-'+c.getAttribute('data-item-id')})});
+cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=82#item-'+c.getAttribute('data-item-id')})});
 </script>
 <script>
 (function(){
