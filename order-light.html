@@ -474,7 +474,7 @@ body.dark .brot-ctry-ar{color:#f7f0e1}
 <div class="brot-flagrow"><span class="brot-ctry" id="brotCtry"></span></div>
 <p class="brot-en" dir="ltr" id="brotEn"></p>
 <p class="brot-name"><span id="brotName"></span> <button type="button" class="brot-fav" id="brotFav" aria-label="المفضلة">♡</button></p>
-<div class="brot-pricerow"><div class="brot-bigprice"><span id="brotBigPrice"></span> <small>جنيه</small></div><span class="brot-sizelab" id="brotSizeLab"></span></div>
+<div class="brot-pricerow"><span class="brot-sizelab" id="brotSizeLab"></span></div>
 </div>
 <div class="brot-stage" id="brotStage"></div>
 <div class="brot-detail">
@@ -647,7 +647,6 @@ function paintDetail(){
     pr.appendChild(b);
   });
   var cur=(it.prices.filter(function(p){return p[0]===selSize})[0]||it.prices[0]||[]);
-  document.getElementById('brotBigPrice').textContent=cur[1];
   var lab=document.getElementById('brotSizeLab');
   lab.textContent=cur[0]?('حجم '+cur[0]):'سعر واحد';lab.style.display=cur[0]?'':'none';
   var soldOut=!!(window.__batoIsSoldOut&&window.__batoIsSoldOut(it.id));
