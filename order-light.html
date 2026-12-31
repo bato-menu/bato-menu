@@ -471,7 +471,7 @@ body.dark .brot-ctry-ar{color:#f7f0e1}
 <h2><span class="brot-t-en" dir="ltr">Menu 🥔</span><span class="brot-t-ar">المنيو</span></h2>
 <div class="brot-secs" id="brotSecs"></div>
 <div class="brot-detail">
-<div class="brot-flagrow"><img id="brotFlag" alt=""><span class="brot-ctry" id="brotCtry"></span></div>
+<div class="brot-flagrow"><span class="brot-ctry" id="brotCtry"></span></div>
 <p class="brot-en" dir="ltr" id="brotEn"></p>
 <p class="brot-name"><span id="brotName"></span> <button type="button" class="brot-fav" id="brotFav" aria-label="المفضلة">♡</button></p>
 <div class="brot-pricerow"><div class="brot-bigprice"><span id="brotBigPrice"></span> <small>جنيه</small></div><span class="brot-sizelab" id="brotSizeLab"></span></div>
@@ -482,7 +482,6 @@ body.dark .brot-ctry-ar{color:#f7f0e1}
 <div class="brot-counter" id="brotCounter"></div>
 <div class="brot-prices" id="brotPrices" dir="ltr"></div>
 <button type="button" class="brot-add" id="brotAdd">إضافة +</button>
-<p class="brot-hint" id="brotHint">اسحب يمين وشمال تبدّل الصنف — وبعد ما تضيف تظهر الإضافات</p>
 </div>
 <div class="brot-sheetwrap" id="brotSheetWrap"><div class="brot-sheet">
 <div class="brot-sh-head"><img id="brotShImg" alt=""><div><h3 id="brotShName"></h3><p id="brotShMeta"></p></div></div>
@@ -630,12 +629,12 @@ function paintDetail(){
   root.style.setProperty('--btint',col[0]);root.style.setProperty('--bdeep',col[1]);
   var so=brotSecObj(it.sec);
   var fl=document.getElementById('brotFlag');
-  if(so){fl.className=(it.sec>=9?'exact':'');if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
+  if(so&&fl){fl.className=(it.sec>=9?'exact':'');if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
   var _ct=BROT_COUNTRY[it.sec]||['',''];document.getElementById('brotCtry').innerHTML='<span class="brot-ctry-en" dir="ltr">'+esc(_ct[0])+(so&&so.en?' · '+esc(so.en):'')+'</span><span class="brot-ctry-ar">'+esc(_ct[1])+' · '+esc(secName(it.sec))+'</span>';
   document.getElementById('brotName').textContent=it.name;
   document.getElementById('brotEn').textContent=it.en||'';
   document.getElementById('brotDesc').textContent=it.desc||'';
-  document.getElementById('brotCounter').textContent=(curIdx()+1)+' / '+items.length+'  •  اسحب تبدّل الصنف';
+  document.getElementById('brotCounter').textContent=(curIdx()+1)+' / '+items.length;
   var fav=document.getElementById('brotFav');
   if(MODE==='app'&&it.card&&it.sec<=10){var cf=it.card.querySelector('.fav');fav.textContent=cf?cf.textContent:'♡';fav.style.display=''}
   else fav.style.display='none';
@@ -652,9 +651,7 @@ function paintDetail(){
   var lab=document.getElementById('brotSizeLab');
   lab.textContent=cur[0]?('حجم '+cur[0]):'سعر واحد';lab.style.display=cur[0]?'':'none';
   var soldOut=!!(window.__batoIsSoldOut&&window.__batoIsSoldOut(it.id));
-  document.getElementById('brotHint').textContent=soldOut?'الصنف ده نفد دلوقتي — جرّب صنف تاني':((it.sec===11||it.sec===12)
-    ?'اسحب يمين وشمال تبدّل الصنف — المشروبات والحلويات من غير إضافات'
-    :'اسحب يمين وشمال تبدّل الصنف — وبعد ما تضيف تظهر الإضافات');
+  var _ht=document.getElementById('brotHint');if(_ht)_ht.textContent=soldOut?'الصنف ده نفد دلوقتي':'';
   var add=document.getElementById('brotAdd');
   add.disabled=soldOut;add.style.opacity=soldOut?'.55':'';
   add.textContent=soldOut?'نفد':((MODE==='app')?'إضافة +':'اطلب من التطبيق');
@@ -3224,6 +3221,68 @@ body.dark .brot-ctry{background:#1c120a!important;color:#f7f0e1!important}
  .brot-bigprice{font-size:31px!important}
  .brot-sec b{min-height:28px!important}
 }
+</style>
+<style id="bato-menu-english-big">
+/* Mohamed: where is the English? make English clearly big above Arabic */
+.brot>h2{gap:2px!important;padding:8px 18px!important}
+.brot-t-en{font-size:25px!important;font-weight:900!important;letter-spacing:2.5px!important;line-height:1.15!important}
+.brot-t-ar{font-size:16px!important;font-weight:800!important;line-height:1.3!important}
+.brot>.brot-secs{gap:8px!important;padding:16px 4px 2px!important}
+.brot-sec{flex:0 0 80px!important;width:80px!important;min-width:80px!important;gap:4px!important}
+.brot-sec-en{font-size:13px!important;font-weight:900!important;letter-spacing:1px!important;line-height:1.25!important;color:var(--secdeep,#6d3f1c)!important;white-space:normal!important}
+.brot-sec b{font-size:12px!important;min-height:32px!important;line-height:1.35!important}
+.brot-ctry{display:flex!important;flex-direction:column!important;gap:2px!important;background:none!important;border:0!important;padding:0!important;white-space:normal!important;overflow:visible!important;max-width:none!important}
+.brot-ctry-en{font-size:17px!important;font-weight:900!important;letter-spacing:2px!important;line-height:1.25!important;color:var(--bdeep)!important;text-align:right!important}
+.brot-ctry-ar{font-size:16px!important;font-weight:900!important;line-height:1.35!important}
+.brot-en{font-size:20px!important;font-weight:900!important;letter-spacing:2.5px!important;line-height:1.3!important;margin:9px 0 2px!important;color:var(--bdeep)!important;text-transform:uppercase!important}
+.brot-name{font-size:30px!important;line-height:1.3!important;margin:0 0 3px!important}
+.brot-slide{width:min(212px,52vw,26dvh)!important;margin-left:calc(min(212px,52vw,26dvh)/-2)!important}
+body.dark .brot-sec-en{color:#e8c98a!important}
+@media (max-height:760px){
+ .brot-t-en{font-size:22px!important}.brot-t-ar{font-size:15px!important}
+ .brot-sec-en{font-size:12px!important}.brot-ctry-en{font-size:15px!important}
+ .brot-en{font-size:17px!important;margin-top:6px!important}.brot-name{font-size:25px!important}
+ .brot-slide{width:min(172px,46vw,22dvh)!important;margin-left:calc(min(172px,46vw,22dvh)/-2)!important}
+}
+
+/* Mohamed: lengthen the flags downward, taller and clearer */
+.brot-sec img:not(.exact){width:72px!important;height:54px!important;object-fit:cover!important;border-radius:7px!important}
+.brot-sec img.exact{height:54px!important}
+.brot-flagrow img:not(.exact){width:72px!important;height:54px!important;object-fit:cover!important;border-radius:7px!important}
+.brot-flagrow img.exact{height:54px!important}
+.brot>.brot-secs{padding-top:18px!important}
+.brot-slide{width:min(200px,50vw,24dvh)!important;margin-left:calc(min(200px,50vw,24dvh)/-2)!important}
+@media (max-height:760px){
+ .brot-sec img:not(.exact){width:64px!important;height:48px!important}
+ .brot-sec img.exact{height:48px!important}
+ .brot-flagrow img:not(.exact){width:64px!important;height:48px!important}
+ .brot-flagrow img.exact{height:48px!important}
+ .brot-slide{width:min(164px,44vw,21dvh)!important;margin-left:calc(min(164px,44vw,21dvh)/-2)!important}
+}
+</style>
+<style id="bato-flags-top-only">
+/* Mohamed 2026-12-31: flags on top only, no duplicate flag beside section name */
+.brot-flagrow{justify-content:center!important;margin:2px 0 0!important}
+.brot-ctry{align-items:center!important}
+.brot-ctry-en,.brot-ctry-ar{text-align:center!important}
+.brot-sec img:not(.exact){width:72px!important;height:48px!important;aspect-ratio:3/2!important;object-fit:cover!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+.brot-sec img.exact{height:52px!important;object-fit:contain!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+@media (max-height:760px){.brot-sec img:not(.exact){width:64px!important;height:43px!important}.brot-sec img.exact{height:46px!important}}
+</style>
+<style id="bato-menu-flags-top-fix">
+/* Mohamed phone screenshot: flags top only, complete, text complete, mascot covers nothing, no swipe hint */
+#view-menu .brot{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+.brot>h2{grid-column:1!important;justify-self:center!important}
+.brot>.brot-secs{grid-column:1!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:16px 14px 4px!important;scroll-padding-inline:14px!important;gap:10px!important;box-sizing:border-box!important}
+.brot-sec{flex:0 0 84px!important;width:84px!important;min-width:84px!important;padding:0 4px 2px!important;box-sizing:border-box!important;overflow:visible!important}
+.brot-sec img:not(.exact){width:66px!important;height:44px!important;aspect-ratio:3/2!important;object-fit:cover!important}
+.brot-sec img.exact{height:48px!important;max-width:76px!important;object-fit:contain!important}
+.brot-sec-en{font-size:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;width:100%!important}
+.brot-sec b{font-size:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;width:100%!important;min-height:34px!important}
+.brot-hint{display:none!important}
+#mascotBtn{width:46px!important;height:46px!important;left:4px!important;bottom:88px!important}
+.brot-add{width:calc(100% - 56px)!important;margin-left:56px!important;box-sizing:border-box!important}
+@media (max-height:760px){.brot-sec{flex-basis:78px!important;width:78px!important;min-width:78px!important}.brot-sec img:not(.exact){width:60px!important;height:40px!important}.brot-sec img.exact{height:44px!important}}
 </style>
 </body>
 </html>
