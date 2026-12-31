@@ -183,8 +183,9 @@ footer .foot-logo{width:min(330px,80vw);margin:0 auto}
 <section class="index"><h2>أقسام المنيو</h2><p class="en-sub" dir="ltr">MENU SECTIONS</p>
 <div class="tiles"><a class="tile" href="#sec-1"><div class="flag flag-1" role="img" aria-label="علم تركيا"></div><b>الكومبير التركي</b><span dir="ltr">KUMPIR</span><small>20 صنف</small></a><a class="tile" href="#sec-2"><div class="flag flag-2" role="img" aria-label="علم بلجيكا"></div><b>بطاطس مقلية</b><span dir="ltr">FRIED</span><small>13 صنف</small></a><a class="tile" href="#sec-3"><div class="flag flag-3" role="img" aria-label="علم إسبانيا"></div><b>بطاطس إسباني</b><span dir="ltr">SPANISH</span><small>8 صنف</small></a><a class="tile" href="#sec-4"><div class="flag flag-4" role="img" aria-label="علم أمريكا"></div><b>بطاطس محملة</b><span dir="ltr">LOADED</span><small>8 صنف</small></a><a class="tile" href="#sec-5"><div class="flag flag-5" role="img" aria-label="علم مصر"></div><b>عيش البطاطس</b><span dir="ltr">POTATO BREAD</span><small>12 صنف</small></a><a class="tile" href="#sec-6"><div class="flag flag-6" role="img" aria-label="علم سوريا"></div><b>ساندويتش بطاطس</b><span dir="ltr">SANDWICH</span><small>8 صنف</small></a><a class="tile" href="#sec-7"><div class="flag flag-7" role="img" aria-label="علم إنجلترا"></div><b>مخبوزة ومهروسة</b><span dir="ltr">BAKED &amp; MASHED</span><small>16 صنف</small></a><a class="tile" href="#sec-8"><div class="flag flag-8" role="img" aria-label="علم فرنسا"></div><b>شوربة البطاطس</b><span dir="ltr">SOUP</span><small>8 صنف</small></a><a class="tile" href="#sec-9"><div class="flag flag-9 exact-flag" role="img" aria-label="علم وجبات باتو"></div><b>وجبات باتو</b><span dir="ltr">MEALS</span><small>11 صنف</small></a><a class="tile" href="#sec-10"><div class="flag flag-10 exact-flag" role="img" aria-label="علم أسرار باتو"></div><b>أسرار باتو</b><span dir="ltr">BATO SECRETS</span><small>28 صنف</small></a><a class="tile" href="#sec-11"><div class="flag flag-11 exact-flag" role="img" aria-label="علم مشروبات باتو"></div><b>مشروبات باتو</b><span dir="ltr">DRINKS</span><small>42 صنف</small></a><a class="tile" href="#sec-12"><div class="flag flag-12 exact-flag" role="img" aria-label="علم حلويات باتو"></div><b>حلويات باتو</b><span dir="ltr">DESSERTS</span><small>12 صنف</small></a></div></section>
 <p class="count" id="count"></p>
-<!-- bato rotating menu cream77 : menu page only -->
-<style id="bato-rot-cream77-css">
+<!-- bato rotating menu cream78 : menu page only -->
+<style id="bato-rot-cream78-css">
+main .index,main .menu-section{display:none!important}
 .brot{margin:6px 0 18px;padding:10px 0 4px}
 .brot h2{text-align:center;font-size:21px;margin:4px 0 2px;color:var(--brown,#4b2d18)}
 .brot .brot-sub{text-align:center;font-size:13px;opacity:.75;margin:0 0 6px}
@@ -236,7 +237,7 @@ body.dark .brot-add{background:#d9a441;color:#1c120a}
 <button type="button" class="brot-add" id="brotAdd">ضيف للسلة</button>
 </div>
 </div>
-<script id="bato-rot-cream77-js">
+<script id="bato-rot-cream78-js">
 function __batoRotInit(){
 'use strict';
 var MODE='index'; /* app | index */
@@ -362,12 +363,14 @@ function paintDetail(){
   add.textContent=(MODE==='app')?'ضيف للسلة':'اطلب من التطبيق';
 }
 function setSec(id){
+  ['search','searchInput'].forEach(function(i){var e=document.getElementById(i);if(e&&e.value){e.value='';if(window.batoApplySearch)try{window.batoApplySearch()}catch(err){}if(typeof filter==='function')try{filter('')}catch(err){}}});
   curSec=id;items=itemsBySec[id];pos=0;selSize=null;
   buildSecs();buildSlides();paintDetail();
   if(window.__batoLoadAssets)try{window.__batoLoadAssets()}catch(e){}
 }
 var anim=null;
 function animateTo(target){
+  if(!items.length)return;
   if(anim)cancelAnimationFrame(anim);
   var n=items.length;
   /* choose nearest equivalent target for wrap */
@@ -428,11 +431,27 @@ document.getElementById('brotAdd').addEventListener('click',function(){
   if(typeof playClip==='function')try{playClip('added')}catch(e){}
   setTimeout(function(){add.textContent=old},1600);
 });
-/* hide while searching (app + index search boxes) */
+/* cream78: menu is rotating only — search results rotate too, no list */
+function searchCarousel(q){
+  q=(q||'').trim();root.style.display='';
+  if(!q){items=itemsBySec[curSec];}
+  else{
+    var codeQ=q.toUpperCase().replace(/[\s-]/g,'');
+    var isCode=/^(K|FR|SP|LD|PB|SW|BK|SU|ML|SC|DR|DS)\d{2}$/.test(codeQ);
+    items=itemsBySec[0].filter(function(it){
+      if(isCode)return (window.BATO_CODES||{})[it.id]===codeQ;
+      var hay=it.name+' '+(it.en||'')+' '+(it.desc||'')+' '+(it.search||'')+' '+((window.BATO_CODES||{})[it.id]||'');
+      return (typeof window.batoSearchHit==='function')?window.batoSearchHit(q,hay):hay.toLowerCase().indexOf(q.toLowerCase())>=0;
+    });
+  }
+  pos=0;selSize=null;lastDetailId=null;buildSlides();paintDetail();
+  if(window.__batoLoadAssets)try{window.__batoLoadAssets()}catch(e){}
+}
 ['search','searchInput'].forEach(function(id){
   var inp=document.getElementById(id);if(!inp)return;
-  inp.addEventListener('input',function(){root.style.display=inp.value.trim()?'none':''});
+  inp.addEventListener('input',function(){searchCarousel(inp.value)});
 });
+var __cb=document.getElementById('clearBtn');if(__cb)__cb.addEventListener('click',function(){searchCarousel('')});
 /* keep slide images in sync once assets resolve */
 setInterval(function(){
   if(root.offsetParent===null)return;
@@ -444,13 +463,13 @@ setInterval(function(){
 },1500);
 buildSecs();buildSlides();paintDetail();
 setInterval(function(){
-  if(drag||Date.now()-lastTouch<9000)return;
+  if(!items.length||drag||Date.now()-lastTouch<9000)return;
   if(root.offsetParent===null)return;
   var r=stage.getBoundingClientRect();
   if(r.bottom<80||r.top>innerHeight-80)return;
   animateTo(Math.round(pos)+1);
 },3600);
-window.__batoRot={setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length}};
+window.__batoRot={goToId:function(id){var i=-1;itemsBySec[0].forEach(function(it,k){if(String(it.id)===String(id))i=k});if(i<0)return false;['search','searchInput'].forEach(function(x){var e=document.getElementById(x);if(e)e.value=''});curSec=0;items=itemsBySec[0];pos=i;selSize=null;lastDetailId=null;buildSecs();buildSlides();paintDetail();root.scrollIntoView({behavior:'smooth',block:'start'});return true},searchCarousel:searchCarousel,setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__batoRotInit);else __batoRotInit();
 </script>
@@ -491,7 +510,7 @@ window.batoApplySearch=applySearch;
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
 setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
-cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=77#item-'+c.getAttribute('data-item-id')})});
+cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=78#item-'+c.getAttribute('data-item-id')})});
 </script>
 <script>
 (function(){

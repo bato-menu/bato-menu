@@ -79,7 +79,7 @@ function importText(t){
   if(!m)throw new Error('bad');
   return upsert(dec(m[1]));
 }
-function statusLink(o){return new URL('order.html?cream=77#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
+function statusLink(o){return new URL('order.html?cream=78#status='+encodeURIComponent(o.code)+':'+o.status,location.href).href}
 function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('20')&&d[2]==='0')d='20'+d.slice(3);else if(d.startsWith('01')&&d.length===11)d='20'+d.slice(1);return d.length>=10&&d.length<=15?d:''}
 function setStatus(code,st){
   const all=read(KEY),o=all.find(x=>x.code===code);if(!o)return;
