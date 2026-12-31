@@ -457,10 +457,21 @@ body.dark .brot-ex{background:#1c120a;border-color:#4a3520}
 .brot-slide{width:min(238px,57vw);margin-left:calc(min(238px,57vw)/-2);top:12px}
 #mascotBtn{width:58px;left:3px;bottom:92px}
 nav.bottom{z-index:90}
+/* Mohamed: title and section flags on one luxury row */
+.brot{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
+.brot>h2{grid-column:1;white-space:nowrap;font-size:19px;font-weight:900;letter-spacing:.2px;margin:0;padding:10px 12px;color:#fff7e8;background:linear-gradient(145deg,#5a3419,#3d2110);border:1px solid rgba(217,164,65,.55);border-radius:18px;box-shadow:0 10px 24px rgba(74,42,24,.28),inset 0 1px 0 rgba(255,247,232,.22)}
+.brot>.brot-secs{grid-column:2;min-width:0;padding:15px 4px 8px;gap:7px}
+.brot>.brot-detail,.brot>.brot-stage{grid-column:1/-1}
+.brot-sec{min-width:66px;padding:7px 7px 6px;border-radius:18px;background:linear-gradient(160deg,rgba(255,253,246,.96),rgba(250,236,223,.9));border:1px solid rgba(181,121,46,.28);box-shadow:0 7px 18px rgba(90,50,15,.13),inset 0 1px 0 #fff}
+.brot-sec img,.brot-sec .brot-flag{height:30px;margin-bottom:3px;filter:drop-shadow(0 3px 5px rgba(90,50,15,.22))}
+.brot-sec b{font-size:11px;color:#4a2a18}
+.brot-sec.here{border-color:#d9a441;background:linear-gradient(160deg,#fff7e8,#f3d9ae);box-shadow:0 10px 24px rgba(150,95,25,.3),inset 0 1px 0 #fff}
+body.dark .brot>h2{background:linear-gradient(145deg,#2a1a0e,#140b04);border-color:rgba(217,164,65,.65);color:#f7f0e1}
+body.dark .brot-sec{background:linear-gradient(160deg,#241407,#170d05);border-color:rgba(217,164,65,.3)}
+body.dark .brot-sec b{color:#f7f0e1}
 </style>
-<div class="brot" id="brot" aria-label="المنيو اللي بيلف">
-<h2>المنيو اللي بيلف 🥔</h2>
-<p class="brot-sub">لفّ المنيو كله بإصبعك — أو اختار بلد 🥔</p>
+<div class="brot" id="brot" aria-label="المنيو">
+<h2>المنيو · Menu 🥔</h2>
 <div class="brot-secs" id="brotSecs"></div>
 <div class="brot-detail">
 <div class="brot-flagrow"><img id="brotFlag" alt=""><span class="brot-ctry" id="brotCtry"></span></div>
