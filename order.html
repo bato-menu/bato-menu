@@ -307,7 +307,7 @@ body.dark #panel .p-logo-night{display:block!important}
 
 <section id="bbuild" aria-label="ابنِ الكومبير بتاعك">
  <div class="bbuild-head"><h2>ابنِ الكومبير بتاعك 🥔</h2><p>اختار الحجم والحشو والصوص — والسعر يتحرك معاك</p></div>
- <div class="bbuild-stage" id="bbuildStage" data-size="M"><img id="bbuildImg" class="bbuild-main" data-photo="classic" src="bato-build-classic.jpg?v=80" alt="كومبير كلاسيك" decoding="async"><div id="bbuildLayers" aria-hidden="true"></div><div class="bbuild-caption" id="bbuildCaption">كومبير كلاسيك</div><div id="bbuildTags" aria-hidden="true"></div><div class="bbuild-price" id="bbuildPriceBox"><span id="bbuildPrice">50</span> <small>جنيه</small></div></div>
+ <div class="bbuild-stage" id="bbuildStage" data-size="M"><img id="bbuildImg" class="bbuild-main" data-photo="base" src="bato-build-base.jpg?v=89" alt="كومبير فاضي بزبدة وموزاريلا بس" decoding="async"><div id="bbuildLayers" aria-hidden="true"></div><div class="bbuild-caption" id="bbuildCaption">كومبير فاضي — زبدة وموزاريلا بس</div><div id="bbuildTags" aria-hidden="true"></div><div class="bbuild-price" id="bbuildPriceBox"><span id="bbuildPrice">50</span> <small>جنيه</small></div></div>
  <h3>١ — الحجم</h3><div class="bbuild-sizes" id="bbuildSizes"></div>
  <h3>٢ — الحشو</h3><div class="bbuild-chips" id="bbuildFillings"></div>
  <h3>٣ — الصوص والوش</h3><div class="bbuild-chips" id="bbuildSauces"></div>
@@ -450,6 +450,13 @@ body.dark .brot-ex{background:#1c120a;border-color:#4a3520}
 .brot-ex input{width:22px;height:22px;accent-color:var(--bdeep)}
 .brot-confirm{display:block;width:100%;margin-top:14px;border:0;border-radius:18px;padding:16px;font-size:19px;font-weight:900;font-family:inherit;color:#fff;background:var(--bdeep);cursor:pointer}
 .brot-cancel{display:block;width:100%;margin-top:8px;border:0;background:none;padding:10px;font-size:15px;font-weight:800;font-family:inherit;color:#8a6a42;cursor:pointer}
+/* cream88: side items visible, nothing covers bottom bar or size buttons (Mohamed phone) */
+.brot{position:relative;z-index:0;isolation:isolate;padding-inline:6px}
+#view-menu{padding-bottom:118px}
+.brot-stage{height:292px;z-index:0}
+.brot-slide{width:min(238px,57vw);margin-left:calc(min(238px,57vw)/-2);top:12px}
+#mascotBtn{width:58px;left:3px;bottom:92px}
+nav.bottom{z-index:90}
 </style>
 <div class="brot" id="brot" aria-label="المنيو اللي بيلف">
 <h2>المنيو اللي بيلف 🥔</h2>
@@ -595,9 +602,9 @@ function paint(){
     var a=Math.abs(off);
     if(a>3.2){d.style.display='none';return}
     d.style.display='';
-    var x=off*-215 /* cream83: preview spacing, flip toward the flag direction */,sc=Math.max(.5,1-a*.19),y=a*a*16,rot=off*7;
+    var gap=Math.min(168,Math.max(118,stage.clientWidth*.42));var x=off*-gap /* cream88: sides stay on screen */,sc=Math.max(.55,1-a*.16),y=a*a*14,rot=off*6;
     d.style.transform='translateX('+x+'px) translateY('+y+'px) scale('+sc+') rotate('+rot+'deg)';
-    d.style.opacity=String(Math.max(0,1-a*.32));
+    d.style.opacity=String(Math.max(0,1-a*.24));
     d.style.zIndex=String(100-Math.round(a*10));
     if(a<2.6)syncImg(d.querySelector('img'),items[i].card);
   });
@@ -3022,7 +3029,7 @@ var root=document.getElementById('bbuild');if(!root)return;
 var SIZES=[{k:'S',label:'صغير',price:25},{k:'M',label:'وسط',price:50},{k:'L',label:'كبير',price:75}];
 var FILLINGS=[{id:'chicken',n:'فراخ مشوية',p:15},{id:'meat',n:'لحمة متعصجة',p:20},{id:'shrimp',n:'جمبري بالتوم',p:25},{id:'tuna',n:'تونة',p:15},{id:'mozzarella',n:'موزاريلا زيادة',p:10},{id:'mushroom',n:'مشروم كريمي',p:10}];
 var SAUCES=[{id:'cheese-sauce',n:'صوص الجبنة',p:5},{id:'ranch-sauce',n:'رانش',p:5},{id:'bbq-sauce',n:'باربكيو',p:5},{id:'garlic-sauce',n:'ثومية',p:5},{id:'bato-sauce',n:'صوص باتو السري',p:5},{id:'corn',n:'ذرة',p:5},{id:'olives',n:'زيتون',p:5},{id:'veg',n:'خضار مشكل',p:5}];
-var ALL=FILLINGS.concat(SAUCES),state={size:SIZES[1],picked:{},heat:'عادي'},priceTimer=null,packTimers=[],packing=false;
+var ALL=FILLINGS.concat(SAUCES),state={size:SIZES[1],picked:{},order:[],heat:'عادي'},priceTimer=null,packTimers=[],packing=false;
 function $(id){return document.getElementById(id)}
 function picked(){return ALL.filter(function(x){return state.picked[x.id]})}
 function total(){return state.size.price+picked().reduce(function(a,x){return a+x.p},0)}
@@ -3030,7 +3037,7 @@ function bump(){var st=$('bbuildStage');st.classList.add('bump');setTimeout(func
 function animatePrice(to){var el=$('bbuildPrice'),from=parseInt(el.textContent,10)||0,t0=null;if(priceTimer)cancelAnimationFrame(priceTimer);
  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/450);el.textContent=Math.round(from+(to-from)*p);if(p<1)priceTimer=requestAnimationFrame(step)}
  priceTimer=requestAnimationFrame(step)}
-function summaryHTML(){var names=picked();return '<div>كومبير كلاسيك '+state.size.k+' ('+state.size.label+') — '+state.size.price+' جنيه</div>'+
+function summaryHTML(){var names=picked();return '<div>كومبير فاضي بزبدة وموزاريلا '+state.size.k+' ('+state.size.label+') — '+state.size.price+' جنيه</div>'+
  (names.length?names.map(function(x){return '<div>+ '+x.n+' — '+x.p+' جنيه</div>'}).join(''):'<div>لسه ما اخترتش حشو ولا صوص</div>')+
  '<div>'+state.heat+'</div><div class="tot"><span>الإجمالي</span><span>'+total()+' جنيه</span></div>'}
 function render(){
@@ -3042,7 +3049,7 @@ function render(){
 /* cream82: direct photo files (not the assets zip) so the picture always
    changes the moment an addition is tapped, even before/without the zip. */
 var PHOTOS={
- classic:{src:'bato-build-classic.jpg?v=80',cap:'كومبير كلاسيك'},
+ base:{src:'bato-build-base.jpg?v=89',cap:'كومبير فاضي — زبدة وموزاريلا بس'},
  veggie:{src:'bato-build-veggie.jpg?v=80',cap:'كومبير خضار'},
  cheese:{src:'bato-build-cheese.jpg?v=80',cap:'كومبير ميكس جبن'},
  mushroom:{src:'bato-build-mushroom.jpg?v=80',cap:'كومبير مشروم كريمي'},
@@ -3057,8 +3064,14 @@ Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src}
 Object.keys(PHOTOS).forEach(function(k){PHOTOS[k].key=k});
 function currentPhoto(){
  var has=function(id){return !!state.picked[id]};
- var proteins=['chicken','meat','shrimp','tuna'].filter(has);
- if(proteins.length>1)return PHOTOS.royal;
+ var last=state.order.filter(has).slice(-1)[0];
+ if(last==='shrimp')return PHOTOS.shrimp;
+ if(last==='meat')return PHOTOS.meat;
+ if(last==='tuna')return PHOTOS.tuna;
+ if(last==='chicken')return has('bbq-sauce')?PHOTOS.chickenBbq:(has('ranch-sauce')?PHOTOS.chickenRanch:PHOTOS.chickenMix);
+ if(last==='mushroom')return PHOTOS.mushroom;
+ if(last==='mozzarella'||last==='cheese-sauce')return PHOTOS.cheese;
+ if(last==='veg'||last==='corn'||last==='olives')return PHOTOS.veggie;
  if(has('shrimp'))return PHOTOS.shrimp;
  if(has('meat'))return PHOTOS.meat;
  if(has('tuna'))return PHOTOS.tuna;
@@ -3066,7 +3079,7 @@ function currentPhoto(){
  if(has('mushroom'))return PHOTOS.mushroom;
  if(has('mozzarella')||has('cheese-sauce'))return PHOTOS.cheese;
  if(has('veg')||has('corn')||has('olives'))return PHOTOS.veggie;
- return PHOTOS.classic;
+ return PHOTOS.base;
 }
 var LAYER_KIND={chicken:'chunk',meat:'chunk',shrimp:'chunk',tuna:'chunk',mozzarella:'chunk',mushroom:'chunk',
  'cheese-sauce':'sauce','ranch-sauce':'sauce','bbq-sauce':'sauce','garlic-sauce':'sauce','bato-sauce':'sauce',
@@ -3125,7 +3138,7 @@ root.addEventListener('click',function(e){
  var sz=e.target.closest('[data-size]'),ex=e.target.closest('[data-extra]'),heat=e.target.closest('[data-heat]');
  if(sz){var _old=total();state.size=SIZES.filter(function(s){return s.k===sz.dataset.size})[0];bump();render();priceDelta(total()-_old);return}
  if(ex){var x=ALL.filter(function(y){return y.id===ex.dataset.extra})[0];
-  var _old2=total();if(state.picked[x.id])delete state.picked[x.id];else{state.picked[x.id]=true;dropBadge(x.n);bump()}render();priceDelta(total()-_old2);return}
+  var _old2=total();if(state.picked[x.id]){delete state.picked[x.id];state.order=state.order.filter(function(id){return id!==x.id})}else{state.picked[x.id]=true;state.order.push(x.id);dropBadge(x.n);bump()}render();priceDelta(total()-_old2);return}
  if(heat){state.heat=heat.dataset.heat;[].forEach.call(root.querySelectorAll('[data-heat]'),function(b){b.classList.toggle('on',b===heat)});render()}
 });
 function playPack(){
