@@ -3087,5 +3087,12 @@ img.flag,img.flag.exact-flag{width:auto!important;height:52px!important;max-widt
 #mascotBtn{width:46px!important;height:46px!important;left:4px!important;bottom:88px!important}
 .brot-add{width:calc(100% - 56px)!important;margin-left:56px!important;box-sizing:border-box!important}
 </style>
-</body>
+<style id="bato-flags-no-white-fill">
+/* Mohamed 2026-12-31: no white around flags in the app; flag fills its place edge to edge, no card/frame */
+.brot-sec img:not(.exact){width:57px!important;height:38px!important;max-width:none!important;object-fit:cover!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;padding:0!important}
+.brot-flagrow img:not(.exact){width:78px!important;height:52px!important;max-width:none!important;object-fit:cover!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;padding:0!important}
+img.flag:not(.exact-flag){width:78px!important;height:52px!important;max-width:none!important;object-fit:cover!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;padding:0!important}
+.sec-head img.flag:not(.exact-flag){width:84px!important;height:56px!important}
+</style>
+<style id="bato-usa-flag-official-ratio">/* USA flag official 1.9 ratio, wider box so it is not cropped/squashed */img.flag[data-asset="img/i012.webp"]{width:99px!important;height:52px!important}.sec-head img.flag[data-asset="img/i012.webp"]{width:106px!important;height:56px!important}.brot-sec img{max-width:80px!important}.brot-flagrow img{max-width:110px!important}</style></body>
 </html>
