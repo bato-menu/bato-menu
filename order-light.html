@@ -222,7 +222,7 @@ body.dark #panel .p-logo-night{display:block!important}
 
 <section id="bbuild" aria-label="ابنِ الكومبير بتاعك">
  <div class="bbuild-head"><h2>ابنِ الكومبير بتاعك 🥔</h2><p>اختار الحجم والحشو والصوص — والسعر يتحرك معاك</p></div>
- <div class="bbuild-stage" id="bbuildStage" data-size="M"><img id="bbuildImg" class="bbuild-main" data-photo="base" src="bato-build-base.jpg?v=89" alt="كومبير فاضي بزبدة وموزاريلا بس" decoding="async"><div id="bbuildLayers" aria-hidden="true"></div><div class="bbuild-caption" id="bbuildCaption">كومبير فاضي — زبدة وموزاريلا بس</div><div id="bbuildTags" aria-hidden="true"></div><div class="bbuild-price" id="bbuildPriceBox"><span id="bbuildPrice">50</span> <small>جنيه</small></div></div>
+ <div class="bbuild-stage" id="bbuildStage" data-size="M"><img id="bbuildImg" class="bbuild-main" data-photo="base" src="bato-build-base.jpg?v=106" alt="كومبير فاضي بزبدة وموزاريلا بس" decoding="async"><div id="bbuildLayers" aria-hidden="true"></div><div class="bbuild-caption" id="bbuildCaption">كومبير فاضي — زبدة وموزاريلا بس</div><div id="bbuildTags" aria-hidden="true"></div><div class="bbuild-price" id="bbuildPriceBox"><span id="bbuildPrice">50</span> <small>جنيه</small></div></div>
  <h3>١ — الحجم</h3><div class="bbuild-sizes" id="bbuildSizes"></div>
  <h3>٢ — الحشو</h3><div class="bbuild-chips" id="bbuildFillings"></div>
  <h3>٣ — الصوص والوش</h3><div class="bbuild-chips" id="bbuildSauces"></div>
@@ -2852,6 +2852,7 @@ document.addEventListener('click',function(e){
 .bbuild-stage.hot{box-shadow:0 12px 28px rgba(74,44,23,.25),inset 0 0 0 4px rgba(214,48,32,.75),inset 0 -46px 70px rgba(214,48,32,.35)}
 .bbuild-caption{position:absolute;top:12px;inset-inline-end:12px;background:rgba(42,23,9,.82);color:#faecdf;border:1.5px solid #c9973f;border-radius:999px;padding:7px 14px;font-weight:900;font-size:15px;z-index:5;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bbuildLayers{position:absolute;inset:0;z-index:2;pointer-events:none}
+#bbuildLayers.many{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 85' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.9'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='50' cy='38.3' rx='42' ry='25.5' fill='white' filter='url(%23b)' transform='rotate(-17 50 38.3)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 85' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.9'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='50' cy='38.3' rx='42' ry='25.5' fill='white' filter='url(%23b)' transform='rotate(-17 50 38.3)'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .bbuild-layer{position:absolute;inset:16% 10% 20%;border-radius:50%;opacity:.85;animation:bbuildLayerIn .55s cubic-bezier(.2,1.4,.4,1)}
 @keyframes bbuildLayerIn{0%{transform:translateY(-46px) scale(.82);opacity:0}100%{transform:translateY(0) scale(1);opacity:.85}}
 .bbuild-topping{position:absolute;height:auto;object-fit:contain;transform:rotate(-13deg);filter:drop-shadow(0 4px 5px rgba(42,23,9,.28));animation:bbuildTopIn .55s cubic-bezier(.2,1.4,.4,1)}
@@ -2955,26 +2956,28 @@ function render(){
 /* cream82: direct photo files (not the assets zip) so the picture always
    changes the moment an addition is tapped, even before/without the zip. */
 var PHOTOS={
- base:{src:'bato-build-base.jpg?v=90',cap:'كومبير فاضي — زبدة وموزاريلا بس'},
- chicken:{src:'bato-build-chicken.jpg?v=90',cap:'كومبير فراخ مشوية'},
- fajita:{src:'bato-build-fajita.jpg?v=90',cap:'كومبير فاهيتا فراخ'},
- shish:{src:'bato-build-shish.jpg?v=90',cap:'كومبير شيش طاووق'},
- strips:{src:'bato-build-strips.jpg?v=90',cap:'كومبير ستربس فراخ'},
- meat:{src:'bato-build-meat.jpg?v=90',cap:'كومبير لحمة متعصجة'},
- kofta:{src:'bato-build-kofta.jpg?v=90',cap:'كومبير كفتة مشوية'},
- sausage:{src:'bato-build-sausage.jpg?v=90',cap:'كومبير سجق'},
- hotdog:{src:'bato-build-hotdog.jpg?v=90',cap:'كومبير هوت دوج'},
- shrimp:{src:'bato-build-shrimp.jpg?v=90',cap:'كومبير جمبري'},
- tuna:{src:'bato-build-tuna.jpg?v=90',cap:'كومبير تونة'},
- mozzarella:{src:'bato-build-mozzarella.jpg?v=90',cap:'كومبير موزاريلا زيادة'},
- mushroom:{src:'bato-build-mushroom.jpg?v=90',cap:'كومبير مشروم كريمي'},
- corn:{src:'bato-build-corn.jpg?v=90',cap:'كومبير ذرة'},
- olives:{src:'bato-build-olives.jpg?v=90',cap:'كومبير زيتون'},
- veg:{src:'bato-build-veg.jpg?v=90',cap:'كومبير خضار مشكل'},
- chickenRanch:{src:'bato-build-chicken-ranch.jpg?v=90',cap:'كومبير فراخ رانش'},
- chickenBbq:{src:'bato-build-chicken-bbq.jpg?v=90',cap:'كومبير فراخ باربكيو'}};
-Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src});['chicken','fajita','shish','strips','meat','kofta','sausage','hotdog','shrimp','tuna','mozzarella','mushroom','corn','olives','veg'].forEach(function(k){var im=new Image();im.src='bato-layer-'+k+'-blend.webp?v=93'});
- ['chicken','fajita','shish','strips','meat','kofta','sausage','hotdog','shrimp','tuna','mozzarella','mushroom','corn','olives','veg'].forEach(function(k){var im=new Image();im.src='bato-layer-'+k+'-blend.webp?v=93'});
+ base:{src:'bato-build-base.jpg?v=106',cap:'كومبير فاضي — زبدة وموزاريلا بس'},
+ chicken:{src:'bato-build-chicken.jpg?v=106',cap:'كومبير فراخ مشوية'},
+ fajita:{src:'bato-build-fajita.jpg?v=106',cap:'كومبير فاهيتا فراخ'},
+ shish:{src:'bato-build-shish.jpg?v=106',cap:'كومبير شيش طاووق'},
+ strips:{src:'bato-build-strips.jpg?v=106',cap:'كومبير ستربس فراخ'},
+ meat:{src:'bato-build-meat.jpg?v=106',cap:'كومبير لحمة متعصجة'},
+ kofta:{src:'bato-build-kofta.jpg?v=106',cap:'كومبير كفتة مشوية'},
+ sausage:{src:'bato-build-sausage.jpg?v=106',cap:'كومبير سجق'},
+ hotdog:{src:'bato-build-hotdog.jpg?v=106',cap:'كومبير هوت دوج'},
+ shrimp:{src:'bato-build-shrimp.jpg?v=106',cap:'كومبير جمبري'},
+ tuna:{src:'bato-build-tuna.jpg?v=106',cap:'كومبير تونة'},
+ mozzarella:{src:'bato-build-mozzarella.jpg?v=106',cap:'كومبير موزاريلا زيادة'},
+ mushroom:{src:'bato-build-mushroom.jpg?v=106',cap:'كومبير مشروم كريمي'},
+ corn:{src:'bato-build-corn.jpg?v=106',cap:'كومبير ذرة'},
+ olives:{src:'bato-build-olives.jpg?v=106',cap:'كومبير زيتون'},
+ veg:{src:'bato-build-veg.jpg?v=106',cap:'كومبير خضار مشكل'},
+ chickenRanch:{src:'bato-build-chicken-ranch.jpg?v=106',cap:'كومبير فراخ رانش'},
+ chickenBbq:{src:'bato-build-chicken-bbq.jpg?v=106',cap:'كومبير فراخ باربكيو'},
+ comboChickenFajita:{src:'bato-build-combo-chicken-fajita.jpg?v=106',cap:'كومبير فراخ مشوية و فاهيتا فراخ'},
+ comboMeatShrimpCorn:{src:'bato-build-combo-meat-shrimp-corn.jpg?v=106',cap:'كومبير لحمة متعصجة و جمبري بالتوم و ذرة'},
+ comboAll:{src:'bato-build-combo-all.jpg?v=106',cap:'كومبير كل الحشوات'}};
+Object.keys(PHOTOS).forEach(function(k){var im=new Image();im.src=PHOTOS[k].src});['chicken','fajita','shish','strips','meat','kofta','sausage','hotdog','shrimp','tuna','mozzarella','mushroom','corn','olives','veg'].forEach(function(k){var im=new Image();im.src='bato-layer-'+k+'-blend.webp?v=106'});
 Object.keys(PHOTOS).forEach(function(k){PHOTOS[k].key=k});
 function currentPhoto(){
  var has=function(id){return !!state.picked[id]};
@@ -2988,7 +2991,14 @@ var SAUCE_COLORS={'cheese-sauce':'#f7b731','ranch-sauce':'#fffaf0','bbq-sauce':'
 function drizzleHTML(x){
  return '<svg class="bbuild-drizzle" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path stroke="'+SAUCE_COLORS[x.id]+'" d="M18 38 Q68 8 118 38 T218 38 T288 32 M24 84 Q74 54 124 84 T224 84 T284 78 M36 130 Q86 100 136 130 T236 130 T282 124"/></svg>';
 }
-function toppingZones(n){if(n===1)return[[23,15,54]];if(n===2)return[[8,16,46],[46,14,46]];if(n===3)return[[2,18,40],[30,10,40],[58,18,40]];var z=[];for(var i=0;i<n;i++)z.push([6+24*(i%3),8+17*Math.floor(i/3),42]);return z}
+function toppingZones(n){/* feathered scoops of the real filling photos, heaped on the kumpir */
+ if(n===1)return[[42,12,52]];
+ if(n===2)return[[24,6,48],[52,24,48]];
+ if(n===3)return[[8,18,44],[34,6,44],[58,20,44]];
+ if(n<7)return [[34,2,34],[58,10,34],[10,18,34],[34,20,34],[58,28,34],[14,36,34]].slice(0,n);
+ /* 8+ fillings: smaller scoops spread inside the kumpir face (centres along its diagonal), clipped by the .many mask */
+ var w=n<=7?27:(n<=9?25:(n<=11?24:22)),h=w*0.605;
+ return [[52,32],[70,27],[44,45],[84,24],[62,40],[34,37],[26,50],[78,36],[52,56],[34,61],[68,50],[60,24],[38,52],[74,30]].slice(0,n).map(function(c){return [+(c[0]-w/2).toFixed(1),+(c[1]-h/2).toFixed(1),w]})}
 function setVisual(){
  var st=$('bbuildStage'),img=$('bbuildImg');if(!st||!img)return;
  st.dataset.size=state.size.k;
@@ -2998,17 +3008,16 @@ function setVisual(){
  var cap=tops.length?('كومبير '+tops.map(function(x){return x.n}).join(' و ')):'كومبير فاضي — زبدة وموزاريلا بس';
  $('bbuildCaption').textContent=cap+(state.heat==='حار'?' 🌶 حار':'');
  img.alt=cap;
- var BUILD_MODE=(tops.length>=2?'blend':'photo'); /* photo = one clean photo (rollback) | blend = feathered layers over the kumpir */
- if(BUILD_MODE==='photo'){
-   var ph=currentPhoto();
-   if(img.getAttribute('data-photo')!==ph.key){img.classList.add('fading');img.setAttribute('data-photo',ph.key);img.src=ph.src;setTimeout(function(){img.classList.remove('fading')},280)}
-   $('bbuildLayers').innerHTML=list.filter(function(x){return SAUCE_COLORS[x.id]}).map(function(x){return drizzleHTML(x)}).join('');
- }else{
-   if(img.getAttribute('data-photo')!=='base'){img.setAttribute('data-photo','base');img.src=PHOTOS.base.src}
-   var zones=toppingZones(tops.length);
-   $('bbuildLayers').innerHTML=tops.map(function(x,i){var z=zones[i];return '<img class="bbuild-topping" data-topping="'+x.id+'" src="bato-layer-'+x.id+'-blend.webp?v=93" alt="" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;z-index:'+(2+i)+'">'}).join('')+
-    list.filter(function(x){return SAUCE_COLORS[x.id]}).map(function(x){return drizzleHTML(x)}).join('');
- }
+ var ids=tops.map(function(x){return x.id}).join(',');
+ var exact={'chicken,fajita':PHOTOS.comboChickenFajita,'meat,shrimp,corn':PHOTOS.comboMeatShrimpCorn,
+  'chicken,fajita,shish,strips,meat,kofta,sausage,hotdog,shrimp,tuna,mozzarella,mushroom,corn,olives,veg':PHOTOS.comboAll}[ids];
+ var ph=tops.length<=1?currentPhoto():(exact||PHOTOS[tops[0].id]);
+ if(img.getAttribute('data-photo')!==ph.key){img.classList.add('fading');img.setAttribute('data-photo',ph.key);img.src=ph.src;setTimeout(function(){img.classList.remove('fading')},280)}
+ var scoops=(tops.length>=2&&!exact)?tops.slice(1):[];
+ $('bbuildLayers').classList.toggle('many',tops.length>=8);
+ var zones=toppingZones(scoops.length);
+ $('bbuildLayers').innerHTML=scoops.map(function(x,i){var z=zones[i];return '<img class="bbuild-topping" data-topping="'+x.id+'" src="bato-layer-'+x.id+'-blend.webp?v=106" alt="" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;z-index:'+(2+i)+'">'}).join('')+
+  list.filter(function(x){return SAUCE_COLORS[x.id]&&!(tops.length===1&&tops[0].id==='chicken'&&(x.id==='ranch-sauce'||x.id==='bbq-sauce'))}).map(function(x){return drizzleHTML(x)}).join('');
  $('bbuildTags').innerHTML=list.map(function(x){return '<span>'+x.n+'</span>'}).join('')+
   (state.heat==='حار'?'<span class="hot-tag">🌶 حار</span>':'');
 }
