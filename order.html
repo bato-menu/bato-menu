@@ -2613,7 +2613,7 @@ window.__batoAssetsReady=new Promise(function(res){window.__batoAssetsResolve=re
     var dark=document.body.classList.contains('dark');
     if(btn){btn.textContent=dark?'نهاري':'ليلي';btn.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي');btn.title=dark?'نهاري':'ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
     var opening=document.body.classList.contains('bato-opening-on');meta.forEach(function(m){m.setAttribute('content',(dark&&!opening)?'#000000':'#f8eadb');});
-    document.documentElement.style.background=(dark&&!opening)?'#000000':'#faecdf';
+    document.documentElement.style.background=(dark&&!opening)?'#0B0603':'#f8eadb';
   }
   if(btn)btn.onclick=function(){document.body.classList.toggle('dark');try{localStorage.setItem('batoTheme',document.body.classList.contains('dark')?'dark':'light');}catch(e){}syncTheme();};
   syncTheme();
@@ -3255,8 +3255,8 @@ document.addEventListener('click',function(){setTimeout(logoCheck,60);},true);
 /* after opening hides, restore night theme-color/html bg */
 setTimeout(function(){try{var dark=document.body.classList.contains('dark');
  var meta=document.querySelectorAll('meta[name="theme-color"]');
- if(meta)meta.setAttribute('content',dark?'#000000':'#faecdf');
- document.documentElement.style.background=dark?'#000000':'#faecdf';}catch(e){}},2900);
+ if(meta)meta.setAttribute('content',dark?'#0B0603':'#f8eadb');
+ document.documentElement.style.background=dark?'#0B0603':'#f8eadb';}catch(e){}},2900);
 })();</script>
 <style id="bato-luxury-fix-112">
 /* ===== calm luxury: brown / cream / gold ===== */
@@ -4145,6 +4145,64 @@ body:has(.brot-sheetwrap.open) #mascotBtn{display:none!important}
    cropped. Cream #f8eadb still fills every side. Animation/sound untouched. */
 #batoOpening img{transform:translateX(-4.5%) scale(1.09)!important;transform-origin:center center!important}
 @media (min-width:900px){#batoOpening img{transform:translateX(-2%) scale(1.08)!important}}
+</style>
+<style id="bato-menu-full-width">
+/* Mohamed 2027-01-01: "المنيو مالي الصفحة من اليمين والشمال واضافه اللي
+   تحت بعرض الشاسة" - menu fills the page edge to edge, add button full
+   screen width. Small inner padding for text only. Assistant stays
+   complete below the add button, never over it. Desktop unchanged. */
+@media (max-width:899px){
+ main{padding-left:0!important;padding-right:0!important}
+ #view-menu{padding-left:0!important;padding-right:0!important}
+ header.top{padding-left:10px!important;padding-right:10px!important}
+ #view-menu .search{width:calc(100% - 16px)!important;margin:2px 8px 0!important}
+ .brot{max-width:none!important;width:100%!important;margin:0!important;
+  padding:4px 0 10px!important;box-sizing:border-box!important}
+ .brot-secs{padding-left:8px!important;padding-right:8px!important}
+ .brot-detail{padding-left:10px!important;padding-right:10px!important;box-sizing:border-box!important}
+ .brot-desc{margin-left:10px!important;margin-right:10px!important}
+ .brot-prices{margin:14px -2px 12px -2px!important}
+ .brot-add{width:calc(100% + 20px)!important;margin:0 -10px!important;border-radius:0!important;box-sizing:border-box!important}
+}
+@media (max-width:899px) and (orientation:portrait) and (min-height:761px){
+ /* 12px shorter stage: room for the assistant under the full-width add */
+ .brot-stage{height:284px!important}
+ .brot-slide{width:min(256px,62vw)!important;margin-left:calc(min(256px,62vw)/-2)!important}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ .brot{padding-left:8px!important;padding-right:8px!important}
+ .brot-prices{margin-left:0!important;margin-right:0!important}
+ .brot-add{width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+</style>
+<style id="bato-opening-no-dark-strip">
+/* Mohamed 2027-01-01: "الجانب الايمن لسه اسود" on the opening.
+   Cause: object-fit:contain left a side band of CSS background, which
+   forced-dark dimmed to a dark strip, and html/main/.view were pure
+   black in night mode. Fix: cover (only cream crops), one cream
+   #f8eadb everywhere, only-light opt-out, no pure-black page layers. */
+:root{color-scheme:only light!important}
+html,body,main,.view,body.dark main,body.dark .view,html:has(body.dark){background:var(--lux-bg,#faf0e1)!important}
+body.dark{--lux-bg:#0B0603}
+html:has(body.dark:not(.bato-opening-on)){background:#0B0603!important}
+html:has(body.bato-opening-on),html:has(body.dark.bato-opening-on),
+body.bato-opening-on,body.dark.bato-opening-on{
+ background:#f8eadb!important;color-scheme:only light!important;
+ forced-color-adjust:none!important;filter:none!important}
+#batoOpening{left:calc(-1 * env(safe-area-inset-left,0px) - 8px)!important;
+ right:calc(-1 * env(safe-area-inset-right,0px) - 8px)!important;
+ top:calc(-1 * env(safe-area-inset-top,0px) - 8px)!important;
+ bottom:calc(-1 * env(safe-area-inset-bottom,0px) - 8px)!important;
+ width:auto!important;height:auto!important;background:#f8eadb!important;
+ color-scheme:only light!important;forced-color-adjust:none!important;filter:none!important}
+#batoOpening img{width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center center!important;
+ background:#f8eadb!important;color-scheme:only light!important;
+ forced-color-adjust:none!important;filter:none!important;
+ transform:translateX(-4.2%) scale(1.12)!important;transform-origin:center center!important}
+@media (min-width:900px){
+ #batoOpening img{transform:translateX(-2%) scale(1.08)!important}
+}
 </style>
 </body>
 </html>
