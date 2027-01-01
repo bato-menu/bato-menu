@@ -2966,7 +2966,7 @@ function $(id){return document.getElementById(id)}
 function picked(){return ALL.filter(function(x){return state.picked[x.id]})}
 function total(){return state.size.price+picked().reduce(function(a,x){return a+x.p},0)}
 function bump(){var st=$('bbuildStage');st.classList.add('bump');setTimeout(function(){st.classList.remove('bump')},650)}
-function animatePrice(to){var el=$('bbuildPrice'),from=parseInt(el.textContent,10)||0,t0=null;if(priceTimer)cancelAnimationFrame(priceTimer);
+function animatePrice(to){var el=$('bbuildPrice'),from=parseInt(el.textContent,10)||0,t0=null;if(priceTimer)cancelAnimationFrame(priceTimer);if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}
  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/450);el.textContent=Math.round(from+(to-from)*p);if(p<1)priceTimer=requestAnimationFrame(step)}
  priceTimer=requestAnimationFrame(step)}
 function summaryHTML(){var names=picked();return '<div>كومبير فاضي بزبدة وموزاريلا '+state.size.k+' ('+state.size.label+') — '+state.size.price+' جنيه</div>'+
@@ -3446,5 +3446,98 @@ body.dark .brot-name,body.dark .brot-desc{color:#f7f0e1!important}
 #panel{bottom:150px!important}
 @media (min-width:900px){#panel{bottom:110px!important}}
 </style>
+<style id="bato-luxury-motion">
+/* Mohamed 2027-01-01: luxury motion from approved preview, no libraries.
+   One breathing/shining element per screen: build stage shine already exists
+   (bato-motion-nice); menu add button breathes. Reduced motion stops all. */
+.view.on{animation:batoLuxScreen .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes batoLuxScreen{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+nav.bottom button{transition:background .35s ease,color .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+nav.bottom button.on{transform:translateY(-3px)}
+.bbuild-chip,#bbuildSizes button,.brot-pr{transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.bbuild-chip.on{transform:translateY(-3px);box-shadow:0 12px 24px rgba(74,44,23,.3)}
+#bbuildPriceBox{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#bbuildPriceBox.bato-lux-pop{transform:scale(1.14)}
+#brotAdd{animation:batoLuxBreathe 2.6s ease-in-out infinite}
+@keyframes batoLuxBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+#brotAdd:active{transform:scale(.97)}
+.badge{background:#c9a24b!important;color:#4a2c17!important;font-weight:800}
+.badge.bato-lux-badgepop{animation:batoLuxBadge .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes batoLuxBadge{0%{transform:scale(.4)}60%{transform:scale(1.45)}100%{transform:scale(1)}}
+.bato-lux-fly{position:fixed;z-index:999;pointer-events:none;border-radius:24px;object-fit:cover;box-shadow:0 20px 40px rgba(74,44,23,.4);transition:left .85s cubic-bezier(.5,-.1,.2,1),top .85s cubic-bezier(.5,-.1,.2,1),width .85s cubic-bezier(.5,-.1,.2,1),height .85s cubic-bezier(.5,-.1,.2,1),border-radius .85s ease,opacity .85s ease}
+@media (prefers-reduced-motion:reduce){
+ .view.on,#brotAdd,.badge.bato-lux-badgepop{animation:none!important}
+ nav.bottom button,.bbuild-chip,#bbuildSizes button,.brot-pr,#bbuildPriceBox{transition:none!important}
+ .bbuild-chip.on,nav.bottom button.on{transform:none!important}
+}
+</style>
+<script id="bato-luxury-motion-js">
+(function(){
+'use strict';
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var badge=document.getElementById('cartBadge');
+var cartBtn=document.querySelector('nav.bottom button[data-view="cart"]');
+var lastCount=badge?parseInt(badge.textContent,10)||0:0;
+var lastSource=null,lastSourceAt=0,lastBtn=null;
+
+/* remember which item picture the customer just added from */
+document.addEventListener('click',function(e){
+ var img=null;
+ if(e.target.closest('#bbuildAdd'))img=document.getElementById('bbuildImg');
+ else if(e.target.closest('#brotAdd,#brotConfirm')){
+   img=document.querySelector('.brot-slide.on img')||document.getElementById('brotShImg');
+ }
+ else{
+   var add=e.target.closest('.add');
+   if(add){var card=add.closest('.card');img=card?card.querySelector('img'):null;}
+ }
+ if(img){lastSource=img;lastSourceAt=Date.now();lastBtn=e.target.closest('button');}
+ /* price box gentle pop when build choices change (price itself counts) */
+ if(e.target.closest('#bbuildFillings .bbuild-chip,#bbuildSauces .bbuild-chip,#bbuildSizes button')){
+   var box=document.getElementById('bbuildPriceBox');
+   if(box&&!reduced){box.classList.remove('bato-lux-pop');void box.offsetWidth;
+     box.classList.add('bato-lux-pop');
+     setTimeout(function(){box.classList.remove('bato-lux-pop')},380);}
+ }
+},true);
+
+function flyToCart(){
+ if(reduced||!cartBtn)return;
+ var src=(Date.now()-lastSourceAt<4000)?lastSource:null;
+ if(!src||!src.getBoundingClientRect)return;
+ var r=src.getBoundingClientRect();
+ if(r.width<8||r.bottom<0||r.top>window.innerHeight){
+   /* picture off-screen (mobile): fly from the add button itself */
+   if(!lastBtn)return;
+   var br=lastBtn.getBoundingClientRect();
+   r={left:br.left+br.width/2-42,top:br.top+br.height/2-42,width:84,height:84};
+ }
+ var c=cartBtn.getBoundingClientRect();
+ var f=document.createElement('img');
+ f.className='bato-lux-fly';f.alt='';f.src=src.currentSrc||src.src;
+ f.style.left=r.left+'px';f.style.top=r.top+'px';
+ f.style.width=r.width+'px';f.style.height=r.height+'px';
+ document.body.appendChild(f);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+   f.style.left=(c.left+c.width/2-26)+'px';f.style.top=(c.top-6)+'px';
+   f.style.width='52px';f.style.height='52px';
+   f.style.borderRadius='999px';f.style.opacity='.35';
+ });});
+ setTimeout(function(){f.remove();
+   if(badge){badge.classList.remove('bato-lux-badgepop');void badge.offsetWidth;
+     badge.classList.add('bato-lux-badgepop');}
+ },880);
+}
+
+/* fly + gold badge pop only when the cart count really increases */
+if(badge&&'MutationObserver' in window){
+ new MutationObserver(function(){
+   var n=parseInt(badge.textContent,10)||0;
+   if(n>lastCount)flyToCart();
+   lastCount=n;
+ }).observe(badge,{childList:true,characterData:true,subtree:true});
+}
+})();
+</script>
 </body>
 </html>
