@@ -3,9 +3,9 @@ try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');}
 // cache names purge every old BATO shell/assets cache on the phone; HTML,
 // manifest and the worker itself are always network no-store; the new worker
 // skips waiting, claims clients and tells pages to reload exactly once.
-const CACHE = 'bato-pwa-v87-20261231';
+const CACHE = 'bato-pwa-v123-20270101';
 const ASSETS = 'bato-assets-v2';
-const SHELL = ['./index.html?cream=87', './order.html?cream=87', './manifest-bato.webmanifest?v=87', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './order-light.html?cream=87', './bato-story-01.webp?v=78', './bato-story-02.webp?v=78', './bato-story-03.webp?v=78', './bato-story-04.webp?v=78', './bato-story-05.webp?v=78', './bato-story-06.webp?v=78', './bato-story-07.webp?v=78', './bato-story-08.webp?v=78', './bato-logo-cream-noshadow.webp?v=78', './bato-smart.webp?v=78', './bato-logo-menu.webp?v=87'];
+const SHELL = ['./index.html?cream=123', './order.html?cream=123', './manifest-bato.webmanifest?v=123', './icon-192-v8.png', './icon-512-v8.png', './apple-touch-icon-v8.png', './order-light.html?cream=123', './bato-story-01.webp?v=78', './bato-story-02.webp?v=78', './bato-story-03.webp?v=78', './bato-story-04.webp?v=78', './bato-story-05.webp?v=78', './bato-story-06.webp?v=78', './bato-story-07.webp?v=78', './bato-story-08.webp?v=78', './bato-logo-cream-noshadow.webp?v=78', './bato-smart.webp?v=78', './bato-logo-menu.webp?v=123'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
     .then(cache => Promise.allSettled(SHELL.map(url => fetch(url, {cache: 'no-store'}).then(res => { if (!res.ok) throw new Error(url); return cache.put(url, res); }))))
@@ -50,6 +50,6 @@ self.addEventListener('fetch', event => {
     fetch(req, fresh ? {cache: 'no-store'} : {cache: 'no-cache'}).then(res => {
       if (res.ok && !fresh) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
       return res;
-    }).catch(async () => (await caches.match(req, {ignoreSearch: true})) || (req.mode === 'navigate' ? caches.match('./index.html?cream=87') : Response.error()))
+    }).catch(async () => (await caches.match(req, {ignoreSearch: true})) || (req.mode === 'navigate' ? caches.match('./index.html?cream=123') : Response.error()))
   );
 });
