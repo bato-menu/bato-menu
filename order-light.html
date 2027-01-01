@@ -571,7 +571,7 @@ function paintDetail(){
   var so=brotSecObj(it.sec);
   var fl=document.getElementById('brotFlag');
   if(so&&fl){fl.className=(it.sec>=9?'exact':'');if(so.flag)fl.setAttribute('data-asset',so.flag);if(so.flagCard)syncImg(fl,so.flagCard);fl.alt=secName(it.sec)}
-  var _ct=BROT_COUNTRY[it.sec]||['',''];document.getElementById('brotCtry').textContent=_ct[1]+' · '+secName(it.sec);
+  var _ct=BROT_COUNTRY[it.sec]||['',''];document.getElementById('brotCtry').textContent=_ct[1]+' · '+secName(it.sec)+((so&&so.en)?' · '+so.en:'');
   document.getElementById('brotName').textContent=it.name;
   document.getElementById('brotEn').textContent=it.en||'';
   document.getElementById('brotDesc').textContent=it.desc||'';
@@ -4203,6 +4203,15 @@ body.bato-opening-on,body.dark.bato-opening-on{
 @media (min-width:900px){
  #batoOpening img{transform:translateX(-2%) scale(1.08)!important}
 }
+</style>
+<style id="bato-english-visible">
+/* Mohamed 2027-01-01: "فين الانجليزي" - Arabic+English together, one colour
+   per pair, clear not faint. Zip fix-overlap applied: build chips gutter. */
+.brot-en{color:var(--lux-ink,#3d2110)!important;opacity:1!important;font-size:14px!important;font-weight:800!important;letter-spacing:1.6px!important;margin-top:3px!important}
+body.dark .brot-en{color:#F7F0E1!important}
+.brot-ctry{white-space:normal!important;text-align:center!important}
+.bbuild-chips{padding-left:58px;box-sizing:border-box}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.brot-en{display:block!important;font-size:11px!important}}
 </style>
 </body>
 </html>
