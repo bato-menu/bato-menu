@@ -22,7 +22,7 @@ img,video,canvas,svg{max-width:100%}
 
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8eadc"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f8eadc">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=130">
+<link rel="manifest" href="manifest-bato.webmanifest?v=131">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -58,7 +58,7 @@ document.documentElement.style.background='#faecdf';document.documentElement.sty
    return Promise.all(rs.map(function(r){var u=(r.active||r.waiting||r.installing||{}).scriptURL||'';
      return (u&&u.indexOf('bato-pwa-sw-v5')<0&&r.scope.indexOf('/bato-menu/')>=0)?r.unregister():Promise.resolve(false);}));
  }).catch(function(){}).then(function(){
-   return navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=130',{updateViaCache:'none'});
+   return navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=131',{updateViaCache:'none'});
  }).then(function(reg){
    if(reg.waiting)promptUpdate(reg);
    reg.addEventListener('updatefound',function(){var w=reg.installing;if(!w)return;
@@ -256,7 +256,7 @@ body.dark #panel .p-logo-night{display:block!important}
   <div class="bbuild-pack-stage">
    <div class="bbuild-pack-cap"><span id="bbuildPackCap">طلبك بيتعبّى</span><small id="bbuildPackSub">استنى ثانية…</small></div>
    <img class="bbuild-fly f1" id="bbuildFly1" src="bato-story-08.webp?v=78" alt="" loading="lazy" decoding="async">
-   <img class="bbuild-fly f2" id="bbuildFly2" src="bato-smart.webp?v=130" alt="" loading="lazy" decoding="async">
+   <img class="bbuild-fly f2" id="bbuildFly2" src="bato-smart.webp?v=131" alt="" loading="lazy" decoding="async">
    <div class="bbuild-check" id="bbuildCheck">✓</div>
    <div class="bbuild-box" id="bbuildBox"><div class="flap r"></div><div class="flap l"></div><div class="seal">باتو BATO</div><div class="body">BÁTO</div></div>
   </div>
@@ -1856,7 +1856,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 </main>
 
-<button type="button" id="mascotBtn" aria-label="مساعد باتو الذكي"><img data-priority="1" class="asset-loaded" src="bato-smart.webp?v=130" loading="lazy" decoding="async" alt="باتو"></button>
+<button type="button" id="mascotBtn" aria-label="مساعد باتو الذكي"><img data-priority="1" class="asset-loaded" src="bato-smart.webp?v=131" loading="lazy" decoding="async" alt="باتو"></button>
 <div id="loader"><img class="asset-wait" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" alt="باتو"></div>
 
 <div id="panel">
@@ -2294,8 +2294,9 @@ function playVoiceQueue(seq){
   }catch(e){fail()}
 }
 function queueVoice(items){stopVoice();voiceQueue=items.slice();playVoiceQueue(voiceSeq)}
-function playClip(n){if(window.__batoLoadVoice)window.__batoLoadVoice();queueVoice([{clip:n}])}
+function playClip(n){if(document.body.classList.contains('lang-en')){stopVoice();return}if(window.__batoLoadVoice)window.__batoLoadVoice();queueVoice([{clip:n}])}
 function speak(_text,clip,ids){
+  if(document.body.classList.contains('lang-en')){stopVoice();return}
   if(window.__batoLoadVoice)window.__batoLoadVoice();
   const items=[{clip:clip||'found'}];
   (ids||[]).forEach(id=>{if(id===174||id===175||id===176||id===177||id===178||id===179)return;const t=VOICE_ITEM_TIMES[id];if(t)items.push({clip:'items',start:t[0],duration:t[1]})});
@@ -2674,7 +2675,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
   try{
     await OneSignal.init({appId:"f4c18a53-6974-4722-98bc-3fae807bd028",
-      serviceWorkerPath:"bato-pwa-sw-v5.js?v=130",
+      serviceWorkerPath:"bato-pwa-sw-v5.js?v=131",
       serviceWorkerParam:{scope:location.pathname.replace(/[^/]*$/,"")},
       notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true});
     window.__batoOneSignal=OneSignal;
@@ -4307,12 +4308,78 @@ var DICT={
 "حجم":"Size","واحد":"One","زيادة":"Extra","من غير":"Without","شيل":"Remove","حذف":"Remove",
 "أنا باتو الذكي، أقدر أساعدك في إيه؟":"I am Smart BATO, how can I help?","أنا باتو الذكي 🥔 أقدر أساعدك في إيه؟":"I am Smart BATO 🥔 how can I help?",
 "الطلبات واقتراحات الأكل":"Orders & food suggestions","الشكاوى":"Complaints","الاقتراحات":"Suggestions",
-"اكتب هنا":"Type here","ابعت":"Send","إغلاق":"Close","رجوع":"Back","التالي":"Next","السابق":"Previous"
+"اكتب هنا":"Type here","ابعت":"Send","إغلاق":"Close","رجوع":"Back","التالي":"Next","السابق":"Previous","السلة فاضية، اختار حاجة حلوة من المنيو 🥔":"Your cart is empty, pick something tasty from the menu 🥔",
+"طلباتك اللي فاتت 🥔":"Your past orders 🥔","اطلب تاني":"Order again","فضّي السلة":"Clear cart",
+"سفري":"Takeaway","على الطاولة":"At the table","كاش عند الاستلام":"Cash on pickup","كارت / تحويل":"Card / transfer",
+"رسوم التوصيل والحد الأدنى لسه ما اتحددوش، والمحل هيأكدهم معاك قبل تنفيذ الطلب. المجموع اللي تحت ده تمن الأصناف بس.":"Delivery fee and minimum are not set yet; the shop will confirm them with you before preparing your order. The total below is for the items only.",
+"لسه مفيش أكل مفضل، دوس على القلب في أي صنف يعجبك ♡":"No favourite food yet, tap the heart on any item you like ♡",
+"الجديد والعروض وأسرار كل شهر هنا، تابعنا عشان يوصلك كل جديد":"News, offers and monthly secrets are here; follow us so you never miss anything new",
+"اتضاف ✓ شوف السلة":"Added ✓ View cart","أضف":"Add","نفد":"Sold out","نفدت":"Sold out","غير متاح دلوقتي":"Not available now",
+"الصنف ده نفد دلوقتي":"This item is sold out now","سعر واحد":"One price","صغير":"Small","وسط":"Medium","كبير":"Large",
+"اسأل":"Ask","راجع وابعت الشكوى":"Review & send complaint","راجع وابعت الاقتراح":"Review & send suggestion",
+"فراخ زيادة":"Extra chicken","لحمة زيادة":"Extra beef","سجق زيادة":"Extra sausage","فاهيتا زيادة":"Extra fajita",
+"شيش طاووق زيادة":"Extra shish tawook","ستربس زيادة":"Extra strips","كفتة زيادة":"Extra kofta","هوت دوج زيادة":"Extra hot dog",
+"تونة زيادة":"Extra tuna","جمبري زيادة":"Extra shrimp","بيض زيادة":"Extra egg","مشروم زيادة":"Extra mushroom",
+"موزاريلا زيادة":"Extra mozzarella","شيدر زيادة":"Extra cheddar","صوص جبنة":"Cheese sauce","صوص باتو":"BATO sauce",
+"صوص رانش":"Ranch sauce","صوص باربكيو":"BBQ sauce","ثومية زيادة":"Extra garlic sauce","صوص طماطم":"Tomato sauce",
+"خضار زيادة":"Extra veggies","زيتون زيادة":"Extra olives","ذرة زيادة":"Extra corn","بطاطس مقرمشة":"Crispy potato",
+"مخلل زيادة":"Extra pickles","بصل مقرمش":"Crispy onion","نعناع زيادة":"Extra mint","ليمون زيادة":"Extra lemon",
+"عسل زيادة":"Extra honey","تلج زيادة":"Extra ice","لبن زيادة":"Extra milk","صوص شوكولاتة":"Chocolate sauce",
+"صوص كراميل":"Caramel sauce","بولة آيس كريم زيادة":"Extra ice cream scoop",
+"فراخ مشوية":"Grilled chicken","فاهيتا فراخ":"Chicken fajita","شيش طاووق":"Shish tawook","ستربس فراخ":"Chicken strips",
+"لحمة متعصجة":"Seasoned beef","كفتة مشوية":"Grilled kofta","سجق":"Sausage","هوت دوج":"Hot dog",
+"جمبري بالتوم":"Garlic shrimp","تونة":"Tuna","مشروم كريمي":"Creamy mushroom","صوص الجبنة":"Cheese sauce",
+"رانش":"Ranch","باربكيو":"BBQ","ثومية":"Garlic sauce","صوص باتو السري":"BATO secret sauce",
+"لسه ما اخترتش حشو ولا صوص":"No filling or sauce picked yet",
+"كومبير موزاريلا زيادة":"Extra mozzarella kumpir","كومبير ذرة":"Corn kumpir","كومبير زيتون":"Olive kumpir",
+"كومبير خضار مشكل":"Mixed veggie kumpir","كومبير كل الحشوات":"All fillings kumpir",
+"جرّب دول، حاجة من كل قسم غير الكومبير، وكلهم بجودة باتو وشغلنا الجميل:":"Try these, one from every section except kumpir, all with BATO quality:",
+"حقك عليا، دوس على قسم":"Sorry about that, tap the","الشكاوى":"Complaints","فوق واكتب التفاصيل كاملة، وهنراجعها معاك قبل ما تتبعت على إيميل باتو.":"tab above and write the full details; we will review them with you before they are sent to BATO email.",
+"بنحب نسمعك، دوس على قسم":"We love hearing from you, tap the","فوق واكتب فكرتك، وهنراجعها معاك قبل ما تتبعت لباتو.":"tab above and write your idea; we will review it with you before it is sent to BATO.",
+"مش لاقي حاجة بالاسم ده، جرّب تكتب اسم الصنف أو لحمة أو فراخ أو سمك أو جبنة أو خضار أو حلو أو مشروب، أو دوس «جديد غير الكومبير».":"I could not find anything with that name. Try an item name, or beef, chicken, fish, cheese, veggie, sweet or drink, or tap New, not Kumpir.",
+"دول اللي لقيتهم ليك، وكلهم من شغل باتو الجميل وجودتنا:":"Here is what I found for you, all made with BATO quality:",
+"أسرار باتو أصناف من اختراعنا إحنا، مش هتلاقيها عند حد، وفي أسرار جديدة كل شهر 🥔 جرّب تدوّر في قسم أسرار باتو في المنيو.":"BATO Secrets are our own inventions, you will not find them anywhere else, with new secrets every month 🥔 Try the BATO Secrets section in the menu.",
+"المنيو 186 صنف في 12 قسم من 8 بلاد: الكومبير التركي، بطاطس مقلية بلجيكي، إسباني، محملة أمريكاني، عيش بطاطس مصري، ساندويتش سوري، مخبوزة ومهروسة إنجليزي، شوربة فرنساوي، ووجبات وأسرار ومشروبات وحلويات باتو.":"The menu has 186 items in 12 sections from 8 countries: Turkish kumpir, Belgian fried, Spanish, American loaded, Egyptian potato bread, Syrian sandwiches, English baked & mashed, French soups, plus BATO meals, secrets, drinks and desserts.",
+"أسعارنا معمولة تبقى حلوة على قد ما نقدر، وكل صنف سعره مكتوب تحته في المنيو. دوّر على أي صنف وأقولك سعره على طول.":"Our prices are made to be as good as we can, and every item has its price under it in the menu. Search any item and I will tell you its price right away.",
+"تقدر تطلب سفري وتستلم من المحل، أو على الطاولة، أو توصيل لحد البيت وتكتب عنوانك في السلة. اختار اللي يناسبك وانت بتكمّل الطلب.":"You can order takeaway and pick up in store, at the table, or delivery to your home with your address in the cart. Choose what suits you as you complete your order.",
+"تابعنا على انستجرام وتيك توك":"Follow us on Instagram and TikTok","وفيسبوك":"and Facebook","هتلاقي الروابط تحت في صفحة المفضلة، وهناك الجديد والعروض وأسرار كل شهر.":"you will find the links in the Favorites page, with news, offers and monthly secrets there.",
+"الافتتاح والعنوان هيتعلنوا قريب على صفحات باتو، تابعنا على انستجرام وفيسبوك وتيك توك @bato.eg عشان يوصلك الخبر أول ما ينزل 🥔":"The opening and address will be announced soon on BATO pages. Follow us on Instagram, Facebook and TikTok @bato.eg so the news reaches you as soon as it drops 🥔",
+"أهلًا بيك في باتو 🥔 أنا باتو الذكي، قولّي نفسك في إيه: لحمة، فراخ، سمك، جبنة، خضار، حلو، مشروب، ولا جديد غير الكومبير؟":"Welcome to BATO 🥔 I am Smart BATO. Tell me what you feel like: beef, chicken, fish, cheese, veggie, sweet, a drink, or something new that is not kumpir?",
+"العفو يا بطل 🥔 ده شغلنا وفرحتنا إن الأكل يعجبك، جرّب أسرار باتو المرة الجاية.":"You are welcome 🥔 That is our job, and our joy is that you enjoy the food. Try BATO Secrets next time.",
+"البطاطس بتشبّع وبتدي طاقة، وفيها بوتاسيوم وفيتامين سي وألياف، وإحنا بنعملها بكل الطرق: مخبوزة ومقلية ومهروسة وشوربة وعيش وحتى حلويات، كل حاجة بطاطس 🥔":"Potatoes fill you up and give energy, with potassium, vitamin C and fibre. We make them every way: baked, fried, mashed, soup, bread and even desserts. Everything potato 🥔",
+"الجودة والنضافة أهم حاجة عند باتو 🥔":"Quality and cleanliness matter most at BATO 🥔",
+"قبل أي حاجة عندنا: أكل نضيف وطازة، وتحضير نضيف كل يوم. البطاطس طازة، والجبنة والصوصات من عندنا، وكل صنف بيتحضّر بعناية واهتمام عشان الطعم يفضل ثابت وحلو في كل مرة تيجي فيها.":"Before anything else: clean, fresh food and clean preparation every day. The potatoes are fresh, the cheese and sauces are ours, and every item is prepared with care so the taste stays consistent and delicious every time you come.",
+"باتو يعني كل حاجة بطاطس: 12 قسم من بلاد مختلفة — تركيا وبلجيكا وإسبانيا وأمريكا ومصر وسوريا وإنجلترا وفرنسا — غير وجبات وأسرار ومشروبات وحلويات باتو، وأسرار جديدة كل شهر.":"BATO means everything potato: 12 sections from different countries — Turkey, Belgium, Spain, America, Egypt, Syria, England and France — plus BATO meals, secrets, drinks and desserts, with new secrets every month.",
+"عندنا الجودة والنضافة مش كلام، دول أساس الشغل كله ووعدنا ليك في كل طلب.":"At BATO, quality and cleanliness are not just words; they are the foundation of everything and our promise to you in every order.",
+"أحلى بداية لليوم عند باتو 🥔 الأفضل على حسب مزاجك:":"The best start to the day at BATO 🥔 The best pick depends on your mood:",
+"ودول كمان ينفعوا فطار:":"And these work for breakfast too:",
+"فطار مصري مشبع":"Filling Egyptian breakfast","لو جعان قوي":"If you are very hungry","خفيف وسريع":"Light and quick","لو عايز حاجة دافية":"If you want something warm",
+"اكتب اسمك الأول.":"Write your name first.","اكتب رقم موبايل صح.":"Write a correct mobile number.","اكتب طلبت إيه.":"Write what you ordered.","احكي الشكوى بتفصيل أكتر شوية.":"Tell us the complaint in a bit more detail.","أكّد وابعت":"Confirm & send","استلمنا شكواك وهنراجعها، وهنبعتها على إيميل باتو. شكرًا ليك.":"We received your complaint and will review it, then send it to BATO email. Thank you.","اكتب اقتراحك الأول.":"Write your suggestion first.","اقتراح":"Suggestion","استلمنا اقتراحك وهنراجعه، وهنبعته على إيميل باتو. شكرًا ليك.":"We received your suggestion and will review it, then send it to BATO email. Thank you.","ابنِ":"Build","الكومبير":"your","بتاعك":"kumpir","اختار الحجم والحشو والصوص — والسعر يتحرك معاك":"Choose size, fillings and sauce — the price moves with you","مشروبات الصودا":"Soda drinks","عصائر فريش ومثلجة":"Fresh & iced juices","سموزي وعصائر باللبن":"Smoothies & milk juices",
+"قهوة وماتشا ساقعة":"Iced coffee & matcha","مشروبات سخنة":"Hot drinks","مياه":"Water"
 };
-var PH={"دوّر على صنف… Search":"Search for an item…","دوّر على صنف…":"Search for an item…"};
+var PH={"دوّر على صنف… Search":"Search for an item…","دوّر على صنف…":"Search for an item…","رقم الطاولة":"Table number","عنوان التوصيل":"Delivery address","اسمك (اختياري)":"Your name (optional)","رقم موبايلك لمتابعة الطلب (اختياري)":"Your mobile for order updates (optional)","ملحوظة للمطبخ (اختياري)":"Kitchen note (optional)","اكتب نفسك في إيه…":"Type what you feel like…","اسمك":"Your name","رقم موبايلك":"Your mobile number","طلبت إيه؟":"What did you order?","احكي الشكوى بالتفصيل":"Tell us the complaint in detail","نوع الاقتراح":"Suggestion type","اقتراحك":"Your suggestion","وسيلة تواصل (اختياري)":"Contact (optional)"};
+var NAME_EN={};try{(window.INDEX||INDEX).forEach(function(it){if(it&&it.name&&it.en)NAME_EN[it.name]=it.en});}catch(e){}
 function tr(t){
   var s=t.trim(); if(!s) return t;
   if(DICT[s]) return t.replace(s,DICT[s]);
+  if(NAME_EN[s]) return t.replace(s,NAME_EN[s]);
+  var mm;
+  mm=s.match(/^حجم\s+([SML])\s*•\s*(\d+)\s*جنيه\s*—\s*اختار إضافاتك$/);if(mm)return t.replace(s,'Size '+mm[1]+' • '+mm[2]+' EGP — choose your extras');
+  mm=s.match(/^تأكيد الإضافة للسلة\s*•\s*(\d+)\s*جنيه$/);if(mm)return t.replace(s,'Confirm add to cart • '+mm[1]+' EGP');
+  mm=s.match(/^([^·]+?)\s+(\d+)\s*(?:جنيه|ج\.م)$/);if(mm)return t.replace(s,mm[1]+' '+mm[2]+' EGP');
+  mm=s.match(/^راجع:\s*(.+)$/);if(mm)return t.replace(s,'Review: '+mm[1].replace('طلبت:','Ordered:'));
+  mm=s.match(/^حجم\s+([SML])$/);if(mm)return t.replace(s,'Size '+mm[1]);
+  mm=s.match(/^(\d+)\s*صنف\s*·\s*(\d+)\s*قسم$/);if(mm)return t.replace(s,mm[1]+' items · '+mm[2]+' sections');
+  mm=s.match(/^لقينا\s+(\d+)\s*صنف$/);if(mm)return t.replace(s,'Found '+mm[1]+' items');
+  mm=s.match(/^كومبير فاضي بزبدة وموزاريلا\s+([SML])\s*\((.+?)\)\s*—\s*(\d+)\s*جنيه$/);if(mm)return t.replace(s,'Empty kumpir with butter & mozzarella '+mm[1]+' ('+(DICT[mm[2]]||mm[2])+') — '+mm[3]+' EGP');
+  mm=s.match(/^\+\s*(.+?)\s*—\s*(\d+)\s*جنيه$/);if(mm)return t.replace(s,'+ '+(DICT[mm[1]]||NAME_EN[mm[1]]||mm[1])+' — '+mm[2]+' EGP');
+  mm=s.match(/^المجموع:\s*(\d+)\s*ج\.م\s*·\s*(.+)$/);if(mm){var d=mm[2].replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/\s*م$/,' PM').replace(/\s*ص$/,' AM').replace(/،/g,',');return t.replace(s,'Total: '+mm[1]+' EGP · '+d)}
+  mm=s.match(/^(.+?)، وكلهم من منيو باتو بجودتنا وشغلنا الجميل:$/);if(mm)return t.replace(s,tr(mm[1])+', all from the BATO menu with our quality:');
+  if(s.indexOf(' · ')>-1&&/[\u0600-\u06FF]/.test(s)){
+    var parts=s.split(' · ').map(function(x){return x.trim()});
+    if(parts.length===2&&/[\u0600-\u06FF]/.test(parts[0])&&!/[\u0600-\u06FF]/.test(parts[1]))return t.replace(s,parts[1]);
+    return t.replace(s,parts.map(function(x){return tr(x)}).join(' · '));
+  }
   var m=s.match(/^(\d+)\s*(جنيه|ج\.م)$/); if(m) return t.replace(s,m[1]+" EGP");
   m=s.match(/^(\d+)\s*صنف$/); if(m) return t.replace(s,m[1]+" items");
   m=s.match(/^(.+?)\s*·\s*(.+?)\s*·\s*(.+)$/);
@@ -4325,11 +4392,11 @@ var orig=new WeakMap();
 function walk(root,en){
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentElement; if(!p)return NodeFilter.FILTER_REJECT;
-    if(p.closest('script,style,#batoLangBtn'))return NodeFilter.FILTER_REJECT;
+    if(p.closest('script,style,#batoLangBtn,#brotName,#brotEn,#brotDesc,#brotCtry'))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT;}});
   var nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(function(n){
-    if(en){ if(!orig.has(n))orig.set(n,n.nodeValue); var v=tr(orig.get(n)); if(v!==n.nodeValue)n.nodeValue=v; }
+    if(en){ if(!orig.has(n))orig.set(n,n.nodeValue); else if(/[\u0600-\u06FF]/.test(n.nodeValue)&&n.nodeValue!==orig.get(n)&&n.nodeValue!==tr(orig.get(n)))orig.set(n,n.nodeValue); var v=tr(orig.get(n)); if(v!==n.nodeValue)n.nodeValue=v; }
     else if(orig.has(n)){ n.nodeValue=orig.get(n); }
   });
   root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){
@@ -4352,6 +4419,19 @@ function fixRot(en){
       var country=DICT[parts[0]]||enParts[0]||'';
       var sec=enParts[enParts.length-1]||'';
       ct.textContent=(country&&sec&&country!==sec)?country+' · '+sec:(sec||country);}
+  }else{
+    var enEl2=document.getElementById('brotEn');var enNm2=enEl2?enEl2.textContent.trim().toLowerCase():'';
+    try{var cards2=document.querySelectorAll('.card');for(var cj=0;cj<cards2.length;cj++){var ce2=cards2[cj].querySelector('.en');
+      if(ce2&&ce2.textContent.trim().toLowerCase()===enNm2){var ad=cards2[cj].querySelector('.desc:not(.en-desc)');
+        if(ad&&desc.textContent!==ad.textContent.trim())desc.textContent=ad.textContent.trim();break;}}}catch(e){}
+    if(ct&&!/[\u0600-\u06FF]/.test(ct.textContent)){
+      var rev={};Object.keys(DICT).forEach(function(k){rev[DICT[k].toUpperCase()]=k});
+      var pp=ct.textContent.split('·').map(function(x){return x.trim()});
+      var arC=rev[(pp[0]||'').toUpperCase()]||pp[0]||'';
+      var secEn=(pp[pp.length-1]||'').toUpperCase();
+      var arS='';document.querySelectorAll('#tiles .tile').forEach(function(t){var sp=t.querySelector('span'),bb=t.querySelector('b');if(sp&&bb&&sp.textContent.trim().toUpperCase()===secEn)arS=bb.textContent.trim()});
+      ct.textContent=arC+(arS?' · '+arS:'')+(pp.length>1?' · '+pp[pp.length-1]:'');
+    }
   }
 }
 function origName(el){return el.textContent;}
@@ -4402,7 +4482,7 @@ var moT=null;
 var mo=new MutationObserver(function(){
   var bell=document.getElementById('batoBell'),tb=document.getElementById('themeBtn');
   if(header&&((bell&&bell.parentElement!==group)||(tb&&tb.parentElement!==group)||langBtn.parentElement!==group)){assemble();return;}
-  if(lang==='en'&&!moT){moT=setTimeout(function(){moT=null;walk(document.body,true);fixRot(true);paintTheme();},200);}
+  if(lang==='en'&&!moT){moT=setTimeout(function(){moT=null;if(lang==='en'){walk(document.body,true);fixRot(true);paintTheme();}},200);}
 });
 mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 setTimeout(assemble,600);setTimeout(assemble,1800);
@@ -4423,6 +4503,48 @@ html:has(body.dark),body.dark,body.dark main,body.dark .view,body.dark #view-men
 body.dark .brot{background:#0B0603!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 body.dark header.top,body.dark nav.bottom,html body.dark header.top,html body.dark nav.bottom{background:#0B0603!important}
 body.bato-opening-on,body.dark.bato-opening-on{background:#f8eadc!important}
+</style>
+<style id="bato-v131-lang-smart-add">
+/* Mohamed 2027-01-01 screenshots: English mixed with Arabic, smart BATO
+   clipped/covering Add + past orders, Add clipped under nav, English item
+   name missing on his shorter screen. Name always visible (English in EN
+   mode above the description, Arabic in AR), menu fits one screen with
+   sizes+price+Add complete above the nav, smart BATO complete in the gap
+   below Add and above the nav, covering nothing. */
+.brot-en{display:block!important}
+body.lang-en .brot-en{display:block!important;visibility:visible!important;opacity:1!important}
+body.lang-en #brotName{display:none!important}
+body:not(.lang-en) #brotName{display:inline!important}
+#mascotBtn{width:54px!important;height:56px!important;left:6px!important;
+ bottom:calc(72px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+#mascotBtn img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom!important}
+#view-cart,#view-fav,#view-home{padding-bottom:170px!important}
+@media (max-width:899px) and (orientation:portrait){
+ .brot-stage{height:clamp(116px,calc(100dvh - 583px),272px)!important}
+ .brot-slide{width:min(248px,60vw,calc(100dvh - 570px))!important;
+  margin-left:calc(min(248px,60vw,calc(100dvh - 570px))/-2)!important}
+}
+@media (max-width:899px) and (orientation:portrait) and (max-height:860px){
+ #view-menu .search{height:38px!important}
+ .brot-secs{height:78px!important;padding-top:6px!important}
+ .brot-sec img,.brot-sec .brot-flag{height:28px!important}
+ .brot-sec b{font-size:10.5px!important;min-height:24px!important}
+ .brot-name{font-size:25px!important}
+ body.lang-en .brot-en{font-size:24px!important}
+ .brot-desc{font-size:13.5px!important;margin-top:2px!important}
+ .brot-prices{margin:8px -2px 8px -2px!important}
+ .brot-pr{padding:7px 0 8px!important}
+ #brotAdd{padding:13px!important}
+}
+@media (max-width:899px){
+ #panel{bottom:calc(134px + env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 208px)!important;overflow-y:auto!important}
+ #panel .p-head{position:sticky!important;top:0!important;z-index:2!important;background:inherit!important}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ body.lang-en .brot-en{display:block!important;font-size:20px!important}
+ #mascotBtn{width:42px!important;height:44px!important;bottom:calc(54px + env(safe-area-inset-bottom))!important}
+}
 </style>
 </body>
 </html>
