@@ -1,5 +1,5 @@
 {
-  "background_color": "#f8eadb",
+  "background_color": "#f8eadc",
   "description": "منيو وطلبات باتو BATO",
   "dir": "rtl",
   "display": "standalone",
@@ -23,14 +23,14 @@
       "type": "image/png"
     }
   ],
-  "id": "./order.html?cream=126",
+  "id": "./order.html?cream=127",
   "lang": "ar",
   "name": "باتو BATO",
   "orientation": "portrait",
   "scope": "./",
   "short_name": "باتو BATO",
-  "start_url": "./order.html?cream=126",
-  "theme_color": "#f8eadb",
+  "start_url": "./order.html?cream=127",
+  "theme_color": "#f8eadc",
   "prefer_related_applications": false,
   "display_override": [
     "standalone",
