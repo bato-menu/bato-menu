@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#faecdf;color-scheme:only light">
-<head><style id="bato-opening">html,body{background:#faecdf;color-scheme:only light}body.bato-opening-on{overflow:hidden}#batoOpening{position:fixed;inset:0;width:100dvw;height:100dvh;background:#faecdf;z-index:2147483647;transition:opacity .3s;forced-color-adjust:none}#batoOpening img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#faecdf}#batoOpening.hide{opacity:0;pointer-events:none}@media(min-width:900px){#batoOpening img{object-fit:cover;object-position:center}}</style>
+<head><style id="bato-opening">html,body{background:#faecdf;color-scheme:only light}body.bato-opening-on{overflow:hidden;background:#faecdf!important}html:has(body.bato-opening-on){background:#faecdf!important}#batoOpening{position:fixed;inset:0;width:100vw;height:100lvh;min-height:100dvh;margin:0;padding:0;background:#faecdf!important;z-index:2147483647;transition:opacity .3s;forced-color-adjust:none}#batoOpening img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#faecdf}#batoOpening.hide{opacity:0;pointer-events:none}@media(min-width:900px){#batoOpening img{object-fit:cover;object-position:center}}</style>
 <meta charset="utf-8">
 
 
@@ -2612,8 +2612,8 @@ window.__batoAssetsReady=new Promise(function(res){window.__batoAssetsResolve=re
   function syncTheme(){
     var dark=document.body.classList.contains('dark');
     if(btn){btn.textContent=dark?'نهاري':'ليلي';btn.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي');btn.title=dark?'نهاري':'ليلي';btn.setAttribute('aria-pressed',dark?'true':'false');}
-    if(meta)meta.setAttribute('content',dark?'#000000':'#faecdf');
-    document.documentElement.style.background=dark?'#000000':'#faecdf';
+    var opening=document.body.classList.contains('bato-opening-on');if(meta)meta.setAttribute('content',(dark&&!opening)?'#000000':'#faecdf');
+    document.documentElement.style.background=(dark&&!opening)?'#000000':'#faecdf';
   }
   if(btn)btn.onclick=function(){document.body.classList.toggle('dark');try{localStorage.setItem('batoTheme',document.body.classList.contains('dark')?'dark':'light');}catch(e){}syncTheme();};
   syncTheme();
@@ -3158,5 +3158,105 @@ img.flag:not(.exact-flag){width:78px!important;height:52px!important;max-width:n
 <script id="bato-motion-nice-js">
 (function(){var sec=document.getElementById('bbuild');if(!sec)return;var h=sec.querySelector('.bbuild-head h2');if(h&&!h.querySelector('.bm-w')){var words=h.textContent.trim().split(/\s+/);h.textContent='';words.forEach(function(w,i){var s=document.createElement('span');s.className='bm-w';s.textContent=w;h.appendChild(s);if(i<words.length-1)h.appendChild(document.createTextNode(' '))})}sec.classList.add('bato-motion');function show(){sec.classList.add('in')}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show();io.disconnect()}})},{threshold:.18});io.observe(sec)}else{show()}})();
 </script>
+
+<style id="bato-wide-landscape-fix">
+/* Mohamed 2027-01-01: landscape phone + desktop story/build/menu wide; portrait unchanged */
+/* night / forced-dark header logo clearly visible */
+body.dark header.top img.logo-night,html.bato-header-dark header.top img.logo-night{display:block!important}
+body.dark header.top img.logo-day,html.bato-header-dark header.top img.logo-day{display:none!important}
+header.top img.logo-day{filter:drop-shadow(0 0 5px rgba(250,236,223,.55))}
+.bstory-bgframe{display:none}
+@media(min-width:900px){
+ #batoStory{left:auto!important;transform:none!important;width:100dvw!important;margin-inline:calc(50% - 50dvw)!important}
+ #bstoryStage{min-height:0!important}
+ #bstorySkip{left:22px!important;top:18px!important}
+ /* build wide: image beside choices */
+ #bbuild{max-width:1600px!important;width:100%!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:38px;align-items:start}
+ #bbuild>.bbuild-head{grid-column:1/-1}
+ #bbuild>.bbuild-stage{grid-column:1;grid-row:2/span 11;position:sticky;top:78px;aspect-ratio:4/3;max-height:calc(100dvh - 180px)}
+ #bbuild>h3,#bbuild>.bbuild-sizes,#bbuild>.bbuild-chips,#bbuild>.bbuild-summary,#bbuild>.bbuild-cta{grid-column:2}
+ #bbuild>.bbuild-pack{grid-column:1/-1}
+ #bbuild h3{font-size:20px!important;margin:20px 2px 10px!important}
+ .bbuild-chip{font-size:16px!important;padding:11px 16px!important}
+ .bbuild-head h2{font-size:40px!important}
+ /* rotating menu wide */
+ .brot{max-width:1600px!important;margin-inline:auto!important;padding:14px 28px 28px!important}
+ .brot-secs{justify-content:space-between!important;overflow:visible!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important}
+ .brot-sec{flex:1 1 0!important;min-width:0!important}
+ .brot-sec img,.brot-sec img.exact,.brot-sec .brot-flag{height:44px!important}
+ .brot-sec img:not(.exact){width:66px!important;height:44px!important}
+ .brot-stage{height:min(54dvh,560px)!important}
+ .brot-slide{width:min(430px,32vw)!important;margin-left:calc(min(430px,32vw)/-2)!important;top:10px!important}
+ .brot-detail{max-width:1100px!important;margin-inline:auto!important}
+ .brot-name{font-size:42px!important}
+ .brot-add{width:min(720px,calc(100% - 56px))!important;margin-inline:auto!important}
+ #view-menu{padding-bottom:132px!important}
+ #mascotBtn{width:56px!important;height:56px!important;left:18px!important;bottom:96px!important}
+}
+@media(min-width:700px) and (max-height:560px){
+ header.top{padding:4px 16px!important}
+ header.top img.logo{height:40px!important}
+ #batoBell,#themeBtn{width:36px!important;height:36px!important}
+ main{padding:0 18px 34px!important}
+ #batoStory{left:auto!important;transform:none!important;width:100dvw!important;margin-inline:calc(50% - 50dvw)!important}
+ #bstoryStage{top:48px!important;height:calc(100dvh - 48px)!important;min-height:0!important}
+ .bstory-bgframe{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:blur(26px) brightness(.55);transform:scale(1.18);z-index:0;pointer-events:none}
+ .bstory-frame{left:50%!important;width:min(560px,56vw)!important;height:100%!important;margin-left:calc(min(560px,56vw)/-2)!important;object-fit:cover!important;object-position:center 42%!important;z-index:1}
+ .bstory-shade{z-index:10}
+ #bstorySkip{left:18px!important;top:14px!important;padding:8px 18px!important}
+ .bstory-cap{bottom:98px!important;right:18px!important;left:18px!important}
+ .bstory-cap h2{font-size:30px!important}
+ .bstory-cap p{font-size:16px!important;margin-top:3px!important}
+ #bstoryHint{bottom:74px!important;font-size:14px!important}
+ #bstoryFinal{padding:0 24px 82px!important}
+ #bstoryFinal .bstory-logo{width:min(58vw,420px)!important}
+ nav.bottom{padding:4px 10px calc(4px + env(safe-area-inset-bottom))!important}
+ nav.bottom button{font-size:12px!important}
+ /* build wide compact */
+ #bbuild{max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:26px;align-items:start}
+ #bbuild>.bbuild-head{grid-column:1/-1}
+ #bbuild>.bbuild-stage{grid-column:1;grid-row:2/span 11;position:sticky;top:60px;aspect-ratio:4/3;max-height:calc(100dvh - 150px)}
+ #bbuild>h3,#bbuild>.bbuild-sizes,#bbuild>.bbuild-chips,#bbuild>.bbuild-summary,#bbuild>.bbuild-cta{grid-column:2}
+ #bbuild>.bbuild-pack{grid-column:1/-1}
+ .bbuild-head h2{font-size:28px!important}
+ /* menu wide compact */
+ .brot{max-width:none!important;padding:8px 18px 20px!important}
+ .brot-secs{justify-content:space-between!important;overflow:visible!important;flex-wrap:nowrap!important;gap:4px!important;width:100%!important}
+ .brot-sec{flex:1 1 0!important;min-width:0!important;padding:10px 2px 4px!important}
+ .brot-sec img,.brot-sec img.exact,.brot-sec .brot-flag{height:30px!important}
+ .brot-sec img:not(.exact){width:45px!important;height:30px!important}
+ .brot-sec b{font-size:10px!important}
+ .brot-stage{height:218px!important}
+ .brot-slide{width:208px!important;margin-left:-104px!important;top:6px!important}
+ .brot-detail{max-width:860px!important;margin-inline:auto!important}
+ .brot-name{font-size:28px!important}
+ .brot-bigprice{font-size:38px!important}
+ .brot-add{width:min(620px,calc(100% - 56px))!important;margin-inline:auto!important;padding:13px!important}
+ #view-menu{padding-bottom:112px!important}
+ #mascotBtn{width:46px!important;height:46px!important;left:8px!important;bottom:72px!important}
+}
+</style>
+<script id="bato-wide-landscape-js">(function(){
+/* blurred backdrop clones so landscape story fills width without over-zooming the potato */
+try{var stage=document.getElementById('bstoryStage');
+if(stage&&!stage.querySelector('.bstory-bgframe')){
+ var frames=[].slice.call(stage.querySelectorAll('.bstory-frame'));
+ frames.forEach(function(f){var b=document.createElement('img');b.className='bstory-bgframe';b.src=f.getAttribute('src');b.alt='';b.setAttribute('aria-hidden','true');b.style.opacity=f.style.opacity||'0';stage.insertBefore(b,stage.firstChild);
+  new MutationObserver(function(){b.style.opacity=f.style.opacity;}).observe(f,{attributes:true,attributeFilter:['style']});});
+}}catch(e){}
+/* if browser forced-dark darkens the header, show the cream night logo */
+function logoCheck(){try{var h=document.querySelector('header.top');if(!h)return;
+ var bg=getComputedStyle(h).backgroundColor,m=bg.match(/\d+(\.\d+)?/g);if(!m)return;
+ var lum=(0.2126*+m[0]+0.7152*+m[1]+0.0722*+m[2])/255;
+ document.documentElement.classList.toggle('bato-header-dark',lum<0.25);
+}catch(e){}}
+logoCheck();setTimeout(logoCheck,600);addEventListener('resize',logoCheck);
+document.addEventListener('click',function(){setTimeout(logoCheck,60);},true);
+/* after opening hides, restore night theme-color/html bg */
+setTimeout(function(){try{var dark=document.body.classList.contains('dark');
+ var meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',dark?'#000000':'#faecdf');
+ document.documentElement.style.background=dark?'#000000':'#faecdf';}catch(e){}},2900);
+})();</script>
 </body>
 </html>
