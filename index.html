@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#faecdf">
-<link rel="manifest" href="manifest-bato.webmanifest?v=87">
+<link rel="manifest" href="manifest-bato.webmanifest?v=114">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -181,7 +181,7 @@ footer .foot-logo-panel{max-width:none;border-radius:0}
 <body>
 <noscript><div style="background:#4b2d18;color:#fff7e8;padding:14px 18px;text-align:center;font-weight:700;line-height:1.8">البحث وزر «اطلب من التطبيق» محتاجين جافاسكريبت شغالة في المتصفح — لكن المنيو كله ظاهر تحت وتقدر تتصفحه عادي.<br><span dir="ltr">Search and the app button need JavaScript — the full menu below still works.</span></div></noscript>
 <div class="bar"><div class="bar-in">
-<a class="bar-logo" href="#top" aria-label="باتو BATO"><img src="bato-logo-menu.webp?v=87" alt="باتو BATO"></a>
+<a class="bar-logo" href="#top" aria-label="باتو BATO"><img src="bato-logo-menu.webp?v=114" alt="باتو BATO"></a>
 <div class="search" id="searchBox"><input id="searchInput" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" oninput="window.batoApplySearch&&window.batoApplySearch()" placeholder="دوّر على صنف… Search" aria-label="دوّر على صنف">
 <button class="clear-btn" id="clearBtn" aria-label="مسح البحث">✕</button></div>
 </div></div>
@@ -202,7 +202,7 @@ footer .foot-logo-panel{max-width:none;border-radius:0}
 </div>
 </div>
 </section>
-<div class="hero-logo-panel"><img class="hero-logo-img" src="bato-logo-menu.webp?v=87" alt="باتو BATO" fetchpriority="high"></div>
+<div class="hero-logo-panel"><img class="hero-logo-img" src="bato-logo-menu.webp?v=114" alt="باتو BATO" fetchpriority="high"></div>
 <h1 dir="ltr">MENU</h1><p class="menu-ar">المنيو</p>
 
 <p class="hero-count">186 صنف · 12 قسم</p>
@@ -217,7 +217,7 @@ footer .foot-logo-panel{max-width:none;border-radius:0}
 </main>
 
 <footer>
-<div class="hero-logo-panel foot-logo-panel"><img class="hero-logo-img" src="bato-logo-menu.webp?v=87" alt="باتو BATO" loading="lazy" decoding="async"></div>
+<div class="hero-logo-panel foot-logo-panel"><img class="hero-logo-img" src="bato-logo-menu.webp?v=114" alt="باتو BATO" loading="lazy" decoding="async"></div>
 <p class="thanks-ar">شكرًا لزيارتكم</p><p class="thanks-en" dir="ltr">Thank You For Visiting</p>
 <p class="slogan">كل حاجة بطاطس · Everything Potato</p>
 <section class="bato-pages" aria-label="تابع باتو Follow BATO">
@@ -232,25 +232,25 @@ footer .foot-logo-panel{max-width:none;border-radius:0}
 </footer>
 
 <script>
-const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمبر':'كومبير','دهبي':'ذهبي','الدهبي':'ذهبي','سندوتش':'ساندويتش','سندويتش':'ساندويتش','ساندوتش':'ساندويتش','فراخ':'دجاج','فرخه':'دجاج','لحمه':'لحم','جبنه':'جبن','مانجو':'مانجو','منجو':'مانجو','بطاطسايه':'بطاطس','بطاطساي':'بطاطس','ماء':'مياه','ميه':'مياه','chese':'cheese','cheeze':'cheese','kumpirr':'kumpir','kumpr':'kumpir','sandwichh':'sandwich','chiken':'chicken','mango':'مانجو'};
+const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمبر':'كومبير','دهبي':'ذهبي','الدهبي':'ذهبي','سندوتش':'ساندويتش','سندويتش':'ساندويتش','ساندوتش':'ساندويتش','دجاج':'فراخ','فرخه':'فراخ' /* menu says فراخ: canonical فراخ so شاورما فراخ matches وفراخ in desc */,'لحمه':'لحم','جبنه':'جبن','مانجو':'مانجو','منجو':'مانجو','بطاطسايه':'بطاطس','بطاطساي':'بطاطس','ماء':'مياه','ميه':'مياه','chese':'cheese','cheeze':'cheese','kumpirr':'kumpir','kumpr':'kumpir','sandwichh':'sandwich','chiken':'chicken','mango':'مانجو'};
 function batoNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim()}
 function batoTokens(s){return batoNorm(s).split(' ').filter(Boolean).map(w=>{w=BATO_SYN[w]||w;w=w.replace(/^بال/,'').replace(/^ال/,'');return BATO_SYN[w]||w})}
 function batoLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function batoTokenScore(q,t){if(q===t)return 100;if(q.length<=3)return 0;if(t.startsWith(q)||(t.length>=4&&q.startsWith(t)))return 60;if(q.length>=6&&batoLev(q,t)<=(q.length>=9?2:1))return 25;return 0}
+function batoTokenScore(q,t){if(q===t)return 100;if(q.length<3)return t.startsWith(q)?80:(t.includes(q)?40:0);if(t.startsWith(q))return 70;if(t.length>=4&&q.startsWith(t))return 60;if(q.length>=4&&t.includes(q))return 50;if(q.length>=4&&q[0]===t[0]&&batoLev(q,t)<=(q.length<=6?1:2))return 25;return 0} /* cream114: short query (كو) works like the app */
 function batoSearchScore(query,name,hay){const qs=batoTokens(query);if(!qs.length)return 1;if(qs.some(q=>q==='كريب'||q==='crepe'||q==='crepes'))return 0; /* crepe is not on the menu: never fuzzy-match ice cream */const ns=batoTokens(name||''),hs=batoTokens(hay||'');let total=0;for(const q of qs){let best=0;for(const t of ns)best=Math.max(best,batoTokenScore(q,t)*2);for(const t of hs)best=Math.max(best,batoTokenScore(q,t));if(!best)return 0;total+=best}if(qs.length>1&&ns.join(' ').includes(qs.join(' ')))total+=200;return total}
 function batoSearchHit(query,hay){return batoSearchScore(query,'',hay)>0}
 window.batoSearchScore=batoSearchScore;window.batoSearchHit=batoSearchHit;
 
 var input=document.getElementById('searchInput'),box=document.getElementById('searchBox'),clearBtn=document.getElementById('clearBtn'),countEl=document.getElementById('count'),noRes=document.getElementById('noResults');
-var cards=[].slice.call(document.querySelectorAll('.card'));cards.forEach(function(c,idx){c._i=idx;var h=c.querySelector('h3'),e=c.querySelector('.en'),d=c.querySelector('.desc');c._name=((h?h.textContent:'')+' '+(e?e.textContent:''));c._hay=c._name+' '+(d?d.textContent:'')+' '+(c.getAttribute('data-search')||'')+' '+((window.BATO_CODES||{})[c.getAttribute('data-item-id')]||'')});
+var cards=[].slice.call(document.querySelectorAll('.card'));cards.forEach(function(c,idx){c._i=idx;var h=c.querySelector('h3'),e=c.querySelector('.en'),d=c.querySelector('.desc');c._ar=(h?h.textContent:'');c._en=(e?e.textContent:'');c._name=(c._ar+' '+c._en);c._hay=c._name+' '+(d?d.textContent:'')+' '+(c.getAttribute('data-search')||'')+' '+((window.BATO_CODES||{})[c.getAttribute('data-item-id')]||'')});
 var lastQ=null,wasSearching=false;
-function applySearch(){var q=input.value.trim();box.classList.toggle('has-text',!!q);document.body.classList.toggle('searching',!!q);var codeQ=q.toUpperCase().replace(/[\s-]/g,'');var isCode=/^(K|FR|SP|LD|PB|SW|BK|SU|ML|SC|DR|DS)\d{2}$/.test(codeQ);var shown=[];cards.forEach(function(c){var sc=!q?1:(isCode?(((window.BATO_CODES||{})[c.getAttribute('data-item-id')]===codeQ)?1000:0):batoSearchScore(q,c._name,c._hay));c._sc=sc;if(sc>0)shown.push(c)});shown.sort(function(a,b){return b._sc-a._sc||a._i-b._i});cards.forEach(function(c){c.classList.add('hidden')});if(q){shown.forEach(function(c){c.classList.remove('hidden');if(c.parentElement)c.parentElement.appendChild(c)})}else{cards.slice().sort(function(a,b){return a._i-b._i}).forEach(function(c){c.classList.remove('hidden');if(c.parentElement)c.parentElement.appendChild(c)})}document.querySelectorAll('.menu-section').forEach(function(sec){var vis=[].slice.call(sec.querySelectorAll('.card:not(.hidden)'));sec.classList.toggle('hidden',!vis.length);sec.style.order=q?String(-Math.max.apply(null,[0].concat(vis.map(function(c){return c._sc})))):''});noRes.style.display=shown.length?'none':'block';var msg=q?(shown.length?('لقينا '+shown.length+' صنف · '+shown.length+' found'):'مفيش صنف بالاسم ده · No item found'):'';countEl.textContent=msg;if(q&&!wasSearching){window.scrollTo(0,0)}wasSearching=!!q;lastQ=q}
+function applySearch(){var q=input.value.trim();box.classList.toggle('has-text',!!q);document.body.classList.toggle('searching',!!q);var codeQ=q.toUpperCase().replace(/[\s-]/g,'');var isCode=/^(K|FR|SP|LD|PB|SW|BK|SU|ML|SC|DR|DS)\d{2}$/.test(codeQ);var shown=[];var _pq=batoTokens(q).join(' ');var _exact=q?cards.filter(function(c){return _pq&&(batoTokens(c._ar).join(' ')===_pq||batoTokens(c._en).join(' ')===_pq)}):[];cards.forEach(function(c){var sc=!q?1:(_exact.length?(_exact.indexOf(c)>=0?1000:0):(isCode?(((window.BATO_CODES||{})[c.getAttribute('data-item-id')]===codeQ)?1000:0):batoSearchScore(q,c._name,c._hay)));c._sc=sc;if(sc>0)shown.push(c)}); /* cream114: full name returns that item only, like the app */shown.sort(function(a,b){return b._sc-a._sc||a._i-b._i});cards.forEach(function(c){c.classList.add('hidden')});if(q){shown.forEach(function(c){c.classList.remove('hidden');if(c.parentElement)c.parentElement.appendChild(c)})}else{cards.slice().sort(function(a,b){return a._i-b._i}).forEach(function(c){c.classList.remove('hidden');if(c.parentElement)c.parentElement.appendChild(c)})}document.querySelectorAll('.menu-section').forEach(function(sec){var vis=[].slice.call(sec.querySelectorAll('.card:not(.hidden)'));sec.classList.toggle('hidden',!vis.length);sec.style.order=q?String(-Math.max.apply(null,[0].concat(vis.map(function(c){return c._sc})))):''});noRes.style.display=shown.length?'none':'block';var msg=q?(shown.length?('لقينا '+shown.length+' صنف · '+shown.length+' found'):'مفيش صنف بالاسم ده · No item found'):'';countEl.textContent=msg;if(q&&!wasSearching){window.scrollTo(0,0)}wasSearching=!!q;lastQ=q}
 window.batoApplySearch=applySearch;
 ['input','search','keyup','change','compositionend','paste','cut'].forEach(function(ev){input.addEventListener(ev,function(){setTimeout(applySearch,0)})});
 input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applySearch();window.scrollTo(0,0);input.blur()}});
 setInterval(function(){if(input.value.trim()!==lastQ)applySearch()},300);
 clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus()});applySearch();
-cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=87#item-'+c.getAttribute('data-item-id')})});
+cards.forEach(function(c){c.addEventListener('click',function(){location.href='order.html?cream=114#item-'+c.getAttribute('data-item-id')})});
 </script>
 <script>
 (function(){
@@ -287,7 +287,7 @@ async function unzipApply(buf){var z=entries(buf),applied=0;
  return{files:z.list.length,applied:applied}}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function load(attempt){
- var url=(attempt<3?'assets-first.zip':'assets.zip')+'?v=20261231-cream87'+(attempt?'&r='+attempt+'_'+Date.now():'');
+ var url=(attempt<3?'assets-first.zip':'assets.zip')+'?v=20270101-cream114'+(attempt?'&r='+attempt+'_'+Date.now():'');
  var r=await fetch(url,{cache:attempt?'no-store':'no-cache'});
  if(!r.ok)throw new Error('HTTP '+r.status);
  var buf=await r.arrayBuffer(),h=new Uint8Array(buf.slice(0,2));
@@ -315,7 +315,7 @@ window.__batoAssetsReady=run();
     var __hadC=!!navigator.serviceWorker.controller,__rl=false;
     function __reloadOnce(){if(__rl||!__hadC)return;try{if(sessionStorage.getItem('batoReloadV11'))return;sessionStorage.setItem('batoReloadV11','1');}catch(e){}__rl=true;location.reload();}
     navigator.serviceWorker.addEventListener('controllerchange',__reloadOnce);
-    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=87',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
+    navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=114',{updateViaCache:'none'}).then(function(r){if(r.update)r.update();setInterval(function(){if(r.update)r.update().catch(function(){});},60000);}).catch(function(){});
   }
   function showIphone(){iphoneBox.hidden=false;iphoneBox.scrollIntoView({behavior:'smooth',block:'center'});}
   if(iphoneBtn)iphoneBtn.addEventListener('click',showIphone);
@@ -338,6 +338,21 @@ document.querySelectorAll('[data-item-id]').forEach(el=>{const id=el.dataset.ite
 @media (min-width:900px){
  .bar-logo img{height:56px!important}
  .wrap{max-width:1440px!important;margin-inline:auto!important}
+}
+</style>
+<style id="bato-team-develop-114">
+/* cream114 team develop: desktop calm-wide, header logo clearly bigger than
+   the search row buttons; barcode search stays a reasonable width. */
+.bar-logo img{height:52px!important;width:auto!important}
+@media (max-width:600px){.bar-logo img{height:44px!important}}
+@media (min-width:1200px){
+ .bar-in{max-width:1680px!important;padding-inline:clamp(36px,4vw,84px)!important}
+ .bar-logo img{height:62px!important}
+ .search{max-width:900px!important}
+ .wrap{max-width:1680px!important;padding-inline:clamp(36px,4vw,84px)!important}
+ .hero-logo-panel{max-width:1180px!important}
+ .app-download{max-width:920px!important}
+ .bato-pages{max-width:1320px!important}
 }
 </style>
 </body>

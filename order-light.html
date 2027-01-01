@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#faecdf;color-scheme:only light">
-<head><style id="bato-opening">html,body{background:#faecdf;color-scheme:only light}body.bato-opening-on{overflow:hidden;background:#faecdf!important}html:has(body.bato-opening-on){background:#faecdf!important}#batoOpening{position:fixed;inset:0;width:100vw;height:100lvh;min-height:100dvh;margin:0;padding:0;background:#faecdf!important;z-index:2147483647;transition:opacity .3s;forced-color-adjust:none}#batoOpening img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#faecdf;-webkit-mask-image:linear-gradient(to bottom,transparent 10%,#000 20%,#000 80%,transparent 90%);mask-image:linear-gradient(to bottom,transparent 10%,#000 20%,#000 80%,transparent 90%)}#batoOpening.hide{opacity:0;pointer-events:none}@media(min-width:900px){#batoOpening img{object-fit:cover;object-position:center;-webkit-mask-image:none;mask-image:none}}</style>
+<head><style id="bato-opening">html,body{background:#faecdf;color-scheme:only light}body.bato-opening-on{overflow:hidden;background:#faecdf!important}html:has(body.bato-opening-on){background:#faecdf!important}html:has(body.dark.bato-opening-on){background:#faecdf!important}body.dark.bato-opening-on{background:#faecdf!important}#batoOpening{position:fixed;inset:0;width:100vw;height:100lvh;min-height:100dvh;margin:0;padding:0;background:#faecdf!important;z-index:2147483647;transition:opacity .3s;forced-color-adjust:none}#batoOpening img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#faecdf;-webkit-mask-image:none!important;mask-image:none!important}#batoOpening.hide{opacity:0;pointer-events:none}@media(min-width:900px){#batoOpening img{object-fit:cover;object-position:center;-webkit-mask-image:none;mask-image:none}}</style>
 <meta charset="utf-8">
 
 
@@ -22,7 +22,7 @@ img,video,canvas,svg{max-width:100%}
 
 <meta name="theme-color" content="#faecdf">
 <meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest-bato.webmanifest?v=87">
+<link rel="manifest" href="manifest-bato.webmanifest?v=114">
 <link rel="icon" href="icon-192-v8.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v8.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,7 +33,7 @@ img,video,canvas,svg{max-width:100%}
 /* Force cream before first paint; kill any stored dark choice. Register the
    v3 service worker immediately so an old cached dark shell is replaced. */
 (function(){var dark=false;try{dark=localStorage.getItem('batoTheme')==='dark';}catch(e){}window.__batoDark=dark;
-document.documentElement.style.background=dark?'#000000':'#faecdf';document.documentElement.style.colorScheme='only light';
+document.documentElement.style.background='#faecdf';document.documentElement.style.colorScheme='only light';
 })();
 </script>
 <script>
@@ -58,7 +58,7 @@ document.documentElement.style.background=dark?'#000000':'#faecdf';document.docu
    return Promise.all(rs.map(function(r){var u=(r.active||r.waiting||r.installing||{}).scriptURL||'';
      return (u&&u.indexOf('bato-pwa-sw-v5')<0&&r.scope.indexOf('/bato-menu/')>=0)?r.unregister():Promise.resolve(false);}));
  }).catch(function(){}).then(function(){
-   return navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=87',{updateViaCache:'none'});
+   return navigator.serviceWorker.register('./bato-pwa-sw-v5.js?v=114',{updateViaCache:'none'});
  }).then(function(reg){
    if(reg.waiting)promptUpdate(reg);
    reg.addEventListener('updatefound',function(){var w=reg.installing;if(!w)return;
@@ -683,7 +683,7 @@ function brotOpenSheet(it){holdCurrent();
     ex.appendChild(l);
   });
   brotUpdConfirm(it);
-  document.getElementById('brotSheetWrap').classList.add('open');
+  document.getElementById('brotSheetWrap').classList.add('open');var _sh=document.querySelector('#brotSheetWrap .brot-sheet');if(_sh)_sh.scrollTop=0; /* always open extras sheet at top: حار/عادي visible */
 }
 root.querySelectorAll('.brot-spicebtns button').forEach(function(b){
   b.addEventListener('click',function(){holdCurrent();brotSheetSpice=b.getAttribute('data-sp');
@@ -743,7 +743,7 @@ setInterval(function(){
   if(r.bottom<80||r.top>innerHeight-80)return;
   animateTo(Math.round(pos)+1);
 },3600);
-window.__batoRot={goToId:function(id){var i=-1;itemsBySec[0].forEach(function(it,k){if(String(it.id)===String(id))i=k});if(i<0)return false;var _se=document.getElementById('search');if(_se)_se.value='';lastSearchQ='';searching=false;curSec=itemsBySec[0][i].sec;items=itemsBySec[0];pos=i;selSize=null;lastDetailId=null;buildSecs();buildSlides();paintDetail();holdCurrent();root.scrollIntoView({behavior:'smooth',block:'start'});return true},searchCarousel:searchCarousel,setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length},holdId:function(){return holdId},curId:function(){var it=curItem();return it?it.id:null}};
+window.__brotHold=holdCurrent;window.__batoRot={goToId:function(id){var i=-1;itemsBySec[0].forEach(function(it,k){if(String(it.id)===String(id))i=k});if(i<0)return false;var _se=document.getElementById('search');if(_se)_se.value='';lastSearchQ='';searching=false;curSec=itemsBySec[0][i].sec;items=itemsBySec[0];pos=i;selSize=null;lastDetailId=null;buildSecs();buildSlides();paintDetail();holdCurrent();root.scrollIntoView({behavior:'smooth',block:'start'});return true},searchCarousel:searchCarousel,setSec:setSec,sections:sections.length,total:itemsBySec[0].length,curSec:function(){return curSec},items:function(){return items.length},holdId:function(){return holdId},curId:function(){var it=curItem();return it?it.id:null}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__batoRotInit);else __batoRotInit();
 </script>
@@ -1830,7 +1830,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="view" id="view-cart">
 <div id="cartLines"></div>
-<p class="empty" id="cartEmpty">السلة فاضية، اختار حاجة حلوة من المنيو 🥔</p>
+<div class="empty" id="cartEmpty"><img class="logo-day" src="img/logo-day.webp" alt="باتو BATO" loading="lazy" decoding="async"><img class="logo-night" src="img/logo-night.webp" alt="باتو BATO" loading="lazy" decoding="async"><p>السلة فاضية، اختار حاجة حلوة من المنيو 🥔</p></div>
 <div id="cartBox" style="display:none">
 <div class="total"><span>المجموع</span><span id="grand">0 ج.م</span></div>
 <div class="types">
@@ -1927,7 +1927,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-item]');if
 $$('.tile,[data-go]').forEach(t=>t.addEventListener('click',()=>{show('menu',false);$('#search').value='';filter('');setTimeout(()=>{const n=+(t.dataset.go||'').replace('sec-','');if(window.__batoRot&&n)window.__batoRot.setSec(n);var r=document.getElementById('brot');if(r)r.scrollIntoView({behavior:'smooth'})},380)}));
 function norm(s){return (s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim()}
 
-const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمبر':'كومبير','دهبي':'ذهبي','الدهبي':'ذهبي','سندوتش':'ساندويتش','سندويتش':'ساندويتش','ساندوتش':'ساندويتش','فراخ':'دجاج','فرخه':'دجاج','لحمه':'لحم','جبنه':'جبن','مانجو':'مانجو','منجو':'مانجو','بطاطسايه':'بطاطس','بطاطساي':'بطاطس','ماء':'مياه','ما':'مياه','ميه':'مياه','chese' /* batoNorm strips ء: ماء arrives as ما */:'cheese','cheeze':'cheese','kumpirr':'kumpir','kumpr':'kumpir','sandwichh':'sandwich','chiken':'chicken','mango':'مانجو'};
+const BATO_SYN={'كمبير':'كومبير','كومبر':'كومبير','كمبر':'كومبير','دهبي':'ذهبي','الدهبي':'ذهبي','سندوتش':'ساندويتش','سندويتش':'ساندويتش','ساندوتش':'ساندويتش','دجاج':'فراخ','فرخه':'فراخ' /* menu says فراخ: canonical فراخ so شاورما فراخ matches وفراخ in desc */,'لحمه':'لحم','جبنه':'جبن','مانجو':'مانجو','منجو':'مانجو','بطاطسايه':'بطاطس','بطاطساي':'بطاطس','ماء':'مياه','ما':'مياه','ميه':'مياه','chese' /* batoNorm strips ء: ماء arrives as ما */:'cheese','cheeze':'cheese','kumpirr':'kumpir','kumpr':'kumpir','sandwichh':'sandwich','chiken':'chicken','mango':'مانجو'};
 function batoNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim()}
 function batoTokens(s){return batoNorm(s).split(' ').filter(Boolean).map(w=>{w=BATO_SYN[w]||w;w=w.replace(/^بال/,'').replace(/^ال/,'');return BATO_SYN[w]||w})}
 function batoLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
@@ -2058,7 +2058,7 @@ document.addEventListener('click',e=>{
 paintFavs();paintBadge();
 /* cart view */
 function renderCart(){const box=$('#cartLines');box.innerHTML='';
-  $('#cartEmpty').style.display=cart.length?'none':'block';
+  $('#cartEmpty').style.display=cart.length?'none':'';
   $('#cartBox').style.display=cart.length?'block':'none';
   let grand=0;
   if(cart.length&&window.__batoLoadAssets)window.__batoLoadAssets();
@@ -2337,7 +2337,7 @@ function answer(q){
   const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
   const syn2={'كمبير':'كومبير','كومبر':'كومبير','قمبير':'كومبير','كومبيره':'كومبير','حواوشى':'حواوشي','حاوشي':'حواوشي','سندوتش':'ساندويتش','ساندوتش':'ساندويتش','برجر':'برجر','بورجر':'برجر','تشيز':'جبنة','فرخه':'فراخ','دجاج':'فراخ','تشيكن':'فراخ','لحمه':'لحمة','سموزى':'سموزي','ايس':'آيس','كريم':'كريم','مهروسه':'مهروسة','مقليه':'مقلية','محمله':'محملة','شربه':'شوربة','شوربه':'شوربة','ذهبي':'الذهبي','دهبي':'الذهبي','رويال':'رويال','كلاسيك':'كلاسيك','ماء':'مياه','ميه':'مياه'};
   const qWords=fz(raw).split(' ').map(w=>syn2[w]||w).map(w=>w.replace(/^بال/,'').replace(/^ال/,'')).filter(w=>w.length>1&&!['عايز','عاوز','نفسي','حاجه','صنف','اكل','عندكم','فيه','ايه','من','لي','لو','سمحت','في','علي','مع'].includes(w));
-  function fuzzyFind(){if(!qWords.length||qWords.some(w=>w==='كريب'||w==='crepe'||w==='crepes'))return[];
+  function fuzzyFind(){if(!qWords.length||qWords.some(w=>w==='كريب'||w==='crepe'||w==='crepes'))return[];const _exq=qWords.join(' ');const _exact=batoAvail(INDEX.filter(it=>window.batoExactName?window.batoExactName(_exq,it.name,it.en):fz(it.name)===fz(raw)));if(_exact.length)return _exact; /* cream114: full name -> that item only */
     const scored=INDEX.map(it=>{const toks=fz(it.name+' '+it.en+' '+it.search).split(' ').map(w=>w.replace(/^ال/,''));
       let sc=0;for(const w of qWords){let best=0;for(const t of toks){if(t===w)best=Math.max(best,10);else if(t.startsWith(w)||w.startsWith(t))best=Math.max(best,7);else if(t.includes(w)||w.includes(t))best=Math.max(best,6);else{const d=lev(w,t);if(d===1)best=Math.max(best,6);else if(d===2&&w.length>4)best=Math.max(best,4)}}sc+=best}
       if(fz(it.name).includes(fz(raw)))sc+=15;return{it,sc}});
@@ -2546,11 +2546,11 @@ async function unzipApply(buf){
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function fetchZip(file,attempt){
-  var url=file+'?v=20261231-cream87'+(attempt?'&r='+attempt+'_'+Date.now():'');
+  var url=file+'?v=20270101-cream114'+(attempt?'&r='+attempt+'_'+Date.now():'');
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},60000):null;
   try{
-    var cache=null,r=null,canon=file+'?v=20261231-cream87';
+    var cache=null,r=null,canon=file+'?v=20270101-cream114';
     if(window.caches){try{cache=await caches.open('bato-assets-v2');if(!attempt)r=await cache.match(canon)}catch(e){}}
     if(!r){
       r=await fetch(url,{cache:attempt?'no-store':'force-cache',signal:ctrl?ctrl.signal:undefined});
@@ -2674,7 +2674,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
   try{
     await OneSignal.init({appId:"f4c18a53-6974-4722-98bc-3fae807bd028",
-      serviceWorkerPath:"bato-pwa-sw-v5.js?v=87",
+      serviceWorkerPath:"bato-pwa-sw-v5.js?v=114",
       serviceWorkerParam:{scope:location.pathname.replace(/[^/]*$/,"")},
       notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true});
     window.__batoOneSignal=OneSignal;
@@ -3288,7 +3288,7 @@ body.dark .brot{background:linear-gradient(180deg,#201106 0%,#0d0703 60%,#000 10
 .brot-counter{font-size:12px!important;margin:1px 0 6px!important}
 .brot-prices{margin:0 0 8px!important;gap:8px!important}
 .brot-prices button,.brot-price{padding:7px 0!important}
-.brot-add{padding:13px!important;font-size:18px!important;width:min(520px,calc(100% - 64px))!important;margin-inline:auto!important;display:block!important}
+.brot-add{padding:12px!important;font-size:18px!important;width:min(520px,calc(100% - 64px))!important;margin-inline:auto!important;display:block!important}
 #view-menu{padding-bottom:92px!important}
 /* story: full-bleed cinematic, no split blur, caption clear */
 @media (min-aspect-ratio:1/1){
@@ -3538,6 +3538,325 @@ if(badge&&'MutationObserver' in window){
  }).observe(badge,{childList:true,characterData:true,subtree:true});
 }
 })();
+</script>
+
+<style id="bato-flags-onerow-fix-114">
+/* Mohamed 2027-01-01 (real phone screenshot, night): flags ALL side by side in
+   ONE horizontal strip (scrolls sideways), never a two-row grid; every section
+   name complete under its flag, nothing clipped, no ellipsis; current-section
+   flag small beside its name; sizes + price + add on the same 360x780 screen.
+   Flags stay the official flag exactly as-is, England one red stripe, no white
+   around any flag. Mobile portrait only; desktop/landscape untouched. */
+@media (max-width:699px) and (orientation:portrait){
+ #view-menu .search{padding:9px 16px!important;margin:6px 0 0!important;font-size:15px!important}
+ #view-menu .count{font-size:12px!important;margin:3px 0 0!important}
+ .brot{margin:4px 0 8px!important;padding:2px 10px 12px!important}
+ /* one row, side by side, sideways scroll */
+ .brot-secs{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:13px 2px 5px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch}
+ .brot-secs::-webkit-scrollbar{display:none!important}
+ .brot-sec{flex:0 0 78px!important;width:78px!important;min-width:78px!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:4px 2px 2px!important}
+ .brot-sec img,.brot-sec img:not(.exact),.brot-sec img.exact,.brot-sec .brot-flag{height:32px!important;width:auto!important;max-width:68px!important;object-fit:contain!important;margin:0 auto 4px!important}
+ .brot-sec>span{font-size:27px!important;line-height:32px!important;height:32px!important;display:block!important}
+ .brot-sec b{font-size:11.5px!important;line-height:1.35!important;font-weight:800!important;white-space:normal!important;overflow:visible!important;max-height:none!important;height:auto!important;text-overflow:clip!important;min-height:31px!important}
+ /* current section: small flag beside its name, not huge */
+ .brot-detail{padding:0 6px!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+ .brot-flagrow{height:auto!important;margin:3px 0 0!important;gap:8px!important;align-items:center!important}
+ .brot-flagrow img,.brot-flagrow img:not(.exact),.brot-flagrow img.exact{height:26px!important;width:auto!important;max-width:52px!important;object-fit:contain!important}
+ .brot-ctry{font-size:13px!important;padding:3px 13px!important;white-space:nowrap!important}
+ .brot-name{font-size:25px!important;line-height:1.18!important;margin:3px 0 0!important}
+ .brot-en{font-size:11.5px!important;line-height:1.35!important;margin:1px 0 0!important}
+ .brot-pricerow{margin:3px 0 0!important;line-height:1.3!important}
+ .brot-sizelab{font-size:12px!important;padding:2px 14px!important}
+ /* calmer item picture so sizes/price/add stay on screen */
+ .brot-stage{height:168px!important;margin:0!important}
+ .brot-slide{width:158px!important;margin-left:-79px!important;top:5px!important}
+ .brot-slide img{border-width:6px!important}
+ .brot-desc{font-size:14px!important;line-height:1.5!important;margin:2px 4px 0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:0!important}
+ .brot-counter{font-size:12px!important;margin:2px 0 6px!important}
+ .brot-prices{margin:0 0 8px!important;gap:8px!important}
+ .brot-prices button,.brot-price{padding:5px 0!important}
+ .brot-add{padding:13px!important;font-size:18px!important;width:calc(100% - 58px)!important;margin-left:58px!important;margin-right:0!important;display:block!important;box-sizing:border-box!important}
+ #mascotBtn{width:40px!important;height:40px!important;left:4px!important;bottom:84px!important}
+}
+</style>
+
+<style id="bato-opening-cream-fix-114">
+/* Mohamed 2027-01-01: opening = ONE cream filling the whole screen, never
+   black/brown/grey bands top or bottom, even at night. The gradient mask on
+   the picture faded it into the (night-darkened) page and made the brown
+   bands; mask removed, picture background is the same cream #faecdf, and the
+   page/browser-bar colour stays cream while the opening is showing. */
+html:has(body.bato-opening-on),html:has(body.dark.bato-opening-on){background:#faecdf!important}
+body.bato-opening-on,body.dark.bato-opening-on{background:#faecdf!important}
+#batoOpening{background:#faecdf!important;forced-color-adjust:none!important}
+#batoOpening img{background:#faecdf!important;-webkit-mask-image:none!important;mask-image:none!important;forced-color-adjust:none!important}
+</style>
+<style id="bato-build-caption-fix-114">
+/* Mohamed 2027-01-01: build badge text complete, never clipped/ellipsis
+   (موزاريلا was showing as موز...). Badge wraps to two lines instead. */
+.bbuild-caption{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:calc(100% - 124px)!important;font-size:13.5px!important;line-height:1.4!important;border-radius:18px!important;text-align:center!important;padding:7px 12px!important}
+#bbuild .bbuild-chip,#bbuild .bbuild-sizes button,#bbuild .bbuild-summary,#bbuild .bbuild-head h2,#bbuild .bbuild-head p,#bbuild .bbuild-cta,#bbuild .bbuild-pack-cap,#bbuildTags span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important}
+</style>
+<style id="bato-team-develop-114">
+/* cream114 team develop (local, not uploaded): header logo clearly bigger
+   than bell/theme; build landscape CTA never covers sizes/filling title;
+   empty cart calm hero (fixed logo + existing text only); desktop calm-wide.
+   Flags/opening/build-badge fixes by the other member are untouched. */
+/* 6 header */
+header.top img.logo{height:58px!important;width:auto!important}
+#batoBell,#themeBtn{width:38px!important;height:38px!important;flex:0 0 auto!important}
+@media (max-width:699px) and (orientation:portrait){
+ header.top{padding:5px 14px!important}
+ header.top img.logo{height:56px!important}
+ #batoBell,#themeBtn{width:37px!important;height:37px!important}
+}
+/* 4 empty cart: calm, centred, no giant void, no new customer copy */
+#cartEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;min-height:calc(100dvh - 250px);padding:36px 24px!important;box-sizing:border-box}
+#cartEmpty img{height:clamp(96px,19dvh,158px);width:auto;max-width:min(78vw,340px);object-fit:contain}
+#cartEmpty p{margin:0;font-size:19px;font-weight:800;line-height:1.9;color:#6d4a2a}
+body.dark #cartEmpty p{color:#e8d5b5}
+/* build subtitle readable (was washed out in landscape) */
+.bbuild-head p{color:#7a5c3e!important;opacity:1!important}
+body.dark .bbuild-head p{color:#d8c39c!important}
+/* 3 build landscape 915x412: CTA in flow, stage fits, caption complete */
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ header.top{padding:3px 16px!important}
+ header.top img.logo{height:44px!important}
+ #batoBell,#themeBtn{width:34px!important;height:34px!important}
+ .bbuild-head h2{font-size:24px!important;margin:6px 0 2px!important}
+ .bbuild-head p{font-size:14px!important;margin:0 0 4px!important}
+ .bbuild-stage{height:calc(100dvh - 172px)!important;max-height:calc(100dvh - 172px)!important;aspect-ratio:auto!important;top:56px!important}
+ .bbuild-caption{font-size:12.5px!important;max-width:calc(100% - 118px)!important;padding:6px 10px!important;top:10px!important}
+ #bbuild h3{font-size:16px!important;margin:12px 2px 7px!important}
+ .bbuild-cta{position:static!important;bottom:auto!important;width:calc(100% - 66px)!important;margin:14px 0 18px 66px!important;padding:13px!important;font-size:17px!important}
+ .bbuild-summary{margin-top:12px!important}
+}
+/* 5 desktop 1920: calm wide, not a narrow mobile column */
+@media (min-width:1200px){
+ main{padding-inline:clamp(40px,4vw,84px)!important}
+ header.top{padding:10px clamp(40px,4vw,84px)!important}
+ header.top img.logo{height:72px!important}
+ #batoBell,#themeBtn{width:42px!important;height:42px!important}
+ .brot{max-width:1680px!important}
+ #bbuild{max-width:1680px!important}
+ #view-menu .search{max-width:960px!important}
+ #view-cart,#view-fav{max-width:1280px!important;margin-inline:auto!important}
+ #cartBox,#cartLines{max-width:980px!important;margin-inline:auto!important}
+ /* section tiles: label complete, flag row never overlaps the item name */
+ .brot-sec{height:auto!important;min-height:88px!important;overflow:visible!important}
+ .brot-sec b{max-height:none!important;overflow:visible!important}
+ .brot-flagrow{height:auto!important;margin-top:8px!important}
+ .brot-flagrow img{height:34px!important;width:auto!important;max-width:72px!important;object-fit:contain!important}
+}
+</style>
+<style id="bato-landscape-hero-115">
+/* Mohamed 2027-01-01 wide screenshot: item was small with dead space, add
+   clipped under bottom bar, logo small/dark. Landscape = two calm columns:
+   name/desc/sizes/add beside a big hero item; everything above bottom bar. */
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ header.top{padding:3px 16px!important}
+ header.top img.logo{height:46px!important;width:auto!important}
+ body.dark header.top img.logo-night{display:block!important}
+ body.dark header.top img.logo-day{display:none!important}
+ #batoBell,#themeBtn{width:34px!important;height:34px!important}
+ #view-menu .search{padding:6px 16px!important;margin:4px auto 0!important;font-size:13px!important;max-width:760px!important;display:block!important;width:calc(100% - 32px)!important}
+ #view-menu .count{display:none!important}
+ .brot{display:grid!important;grid-template-columns:minmax(300px,.9fr) 1.1fr!important;column-gap:26px!important;align-items:center!important;margin:2px 0 0!important;padding:2px 22px 8px!important}
+ .brot-secs{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(13,1fr)!important;gap:4px!important;padding:5px 2px 3px!important;overflow:visible!important}
+ .brot-sec{height:auto!important;min-height:0!important;padding:3px 1px 2px!important;overflow:visible!important}
+ .brot-sec img,.brot-sec img:not(.exact),.brot-sec img.exact,.brot-sec .brot-flag{height:21px!important;width:auto!important;max-width:52px!important;object-fit:contain!important;margin:0 auto 2px!important}
+ .brot-sec>span{font-size:19px!important;line-height:21px!important;height:21px!important}
+ .brot-sec b{font-size:9.5px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;max-height:none!important;height:auto!important}
+ .brot-detail{grid-column:1!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:center!important}
+ .brot-stage{grid-column:2!important;grid-row:2/span 2!important;height:216px!important;margin:0!important}
+ .brot-slide{width:204px!important;margin-left:-102px!important;top:4px!important}
+ .brot-flagrow{display:flex!important;height:auto!important;margin:0!important;justify-content:center!important}
+ .brot-flagrow img,.brot-flagrow img:not(.exact),.brot-flagrow img.exact{height:24px!important;width:auto!important;max-width:48px!important;object-fit:contain!important}
+ .brot-ctry{font-size:12.5px!important;padding:2px 12px!important}
+ .brot-name{font-size:27px!important;line-height:1.15!important;margin:3px 0 0!important}
+ .brot-en{display:block!important;font-size:11px!important;margin:1px 0 0!important}
+ .brot-pricerow{display:block!important;margin:2px 0 0!important}
+ .brot-desc{display:block!important;font-size:14px!important;line-height:1.45!important;margin:2px 0 0!important;white-space:normal!important;overflow:visible!important}
+ .brot-counter{display:block!important;font-size:11.5px!important;margin:2px 0 5px!important}
+ .brot-prices{margin:0 0 7px!important;gap:8px!important}
+ .brot-prices button,.brot-price{padding:5px 0!important}
+ .brot-add{padding:11px!important;font-size:17px!important;width:100%!important;margin:0!important;display:block!important}
+ #view-menu{padding-bottom:70px!important}
+ #mascotBtn{width:38px!important;height:38px!important;left:6px!important;bottom:66px!important}
+}
+</style>
+<style id="bato-landscape-fit-115b">
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ .brot-secs{grid-template-columns:repeat(13,minmax(0,1fr))!important}
+ .brot-sec{min-width:0!important}
+ .brot-stage{height:188px!important}
+ .brot-slide{width:178px!important;margin-left:-89px!important}
+ .brot-en{display:none!important}
+ .brot-pricerow{display:none!important}
+ .brot-name{font-size:25px!important}
+ .brot-desc{font-size:13.5px!important;line-height:1.4!important}
+ .brot-counter{display:none!important}
+ .brot-prices{margin:5px 0 6px!important}
+ .brot-prices button,.brot-price{padding:3px 0!important}
+ .brot-add{padding:9px!important;font-size:16px!important}
+}
+</style>
+<style id="bato-menu-hero-115c">
+/* Menu first (Mohamed): portrait hero grows with screen height so tall
+   phones get a big hero item, short phones keep sizes/price/add on screen. */
+@media (max-width:699px) and (orientation:portrait){
+ .brot-stage{height:clamp(168px,22dvh,214px)!important}
+ .brot-slide{width:min(205px,54vw,21dvh)!important;margin-left:calc(min(205px,54vw,21dvh)/-2)!important}
+}
+</style>
+<style id="bato-astryx-tokens-116">
+/* Astryx (Meta design system) principles applied to BATO identity, no external
+   code: one token set, consistent components, accessible focus, dark mode
+   from the same tokens. Hallmark/Unslop floor: contrast, reduced motion,
+   no cheap glow/emoji-label look, hero fits its screen. Hairline: one calm
+   thin gold line as the signature detail. */
+:root{--bato-cream:#faecdf;--bato-brown:#4b2d18;--bato-deep:#3d2110;--bato-gold:#b08a4f;--bato-gold2:#d9a441;--bato-line:rgba(176,138,79,.35);--bato-r:16px;--bato-r-sm:12px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--bato-gold2)!important;outline-offset:2px!important}
+.brot-sizelab{background:linear-gradient(145deg,#5a3419,#3d2110)!important;color:#fff7e8!important;border:1px solid var(--bato-line)!important;border-radius:999px!important}
+.brot-add,.bbuild-cta,.brot-confirm{border-radius:var(--bato-r)!important;box-shadow:0 10px 24px rgba(61,33,16,.22)!important}
+.bbuild-chip,.brot-prices button,.brot-price{border-radius:var(--bato-r-sm)!important}
+#view-menu .search,#view-cart .field{border-radius:999px!important;border:1px solid var(--bato-line)!important}
+/* extras sheet: confirm always visible, never buried under a long list */
+.brot-sheet{max-height:calc(100dvh - 120px)!important;overflow-y:auto!important}
+.brot-confirm{position:sticky!important;bottom:0!important;z-index:3!important;margin-top:16px!important}
+.brot-cancel{position:sticky!important;bottom:64px!important;z-index:3!important}
+/* assistant landscape: panel fits, input always on screen */
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ #panel{bottom:62px!important;max-height:calc(100dvh - 128px)!important;overflow-y:auto!important;inset-inline:auto!important;left:18px!important;width:min(560px,62vw)!important}
+ #panel .ask{position:sticky!important;bottom:0!important;background:inherit!important;padding-bottom:12px!important}
+ header.top img.logo{height:52px!important}
+}
+/* desktop: logo clear, menu add never clipped by bottom bar */
+@media (min-width:900px){
+ header.top img.logo{height:76px!important}
+ .brot-stage{height:min(34dvh,380px)!important}
+ .brot-slide{width:min(340px,26vw,32dvh)!important;margin-left:calc(min(340px,26vw,32dvh)/-2)!important}
+ #view-menu{padding-bottom:104px!important}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="bato-menu-budget-117">
+/* Visual specialist audit: flexible height budget, remove duplicate rows
+   (counter, size label, repeated flag) so hero+sizes+price+add fit every
+   screen: short portrait, landscape with browser bar, 1366x768 desktop. */
+@media (max-width:699px) and (orientation:portrait){
+ header.top{height:60px!important;padding:4px 14px!important;box-sizing:border-box!important}
+ header.top img.logo{height:50px!important}
+ #batoBell,#themeBtn{width:36px!important;height:36px!important}
+ #view-menu .search{height:40px!important;margin:6px 12px 0!important}
+ #view-menu .count{display:none!important}
+ .brot{margin:6px 10px 0!important;padding:8px 12px 12px!important}
+ .brot-secs{height:88px!important;padding:12px 2px 4px!important;scroll-snap-type:x proximity!important}
+ .brot-sec{flex:0 0 72px!important;scroll-snap-align:start!important}
+ .brot-sec img,.brot-sec img:not(.exact),.brot-sec img.exact,.brot-sec .brot-flag{height:30px!important}
+ .brot-sec b{font-size:11px!important;min-height:28px!important}
+ .brot-flagrow{height:28px!important;margin-top:2px!important}
+ .brot-flagrow img{height:22px!important}
+ .brot-name{font-size:27px!important}
+ .brot-pricerow{display:none!important}
+ .brot-stage{height:clamp(142px,22dvh,214px)!important}
+ .brot-counter{display:none!important}
+ .brot-prices{margin:4px 0 8px!important}
+ #brotAdd{padding:13px!important}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ header.top{height:44px!important;padding:2px 16px!important;box-sizing:border-box!important}
+ header.top img.logo{height:42px!important}
+ body.dark header.top img.logo-night{filter:drop-shadow(0 1px 6px rgba(250,236,223,.35))!important}
+ #batoBell,#themeBtn{width:32px!important;height:32px!important}
+ #view-menu .search{position:fixed!important;top:5px!important;left:50%!important;transform:translateX(-50%)!important;width:min(430px,44vw)!important;height:34px!important;margin:0!important;z-index:60!important}
+ .brot{grid-template-columns:minmax(320px,.92fr) 1.08fr!important;column-gap:22px!important;margin:2px 0 0!important;padding:2px 18px 6px!important}
+ .brot-secs{height:62px!important;padding:4px 2px 2px!important}
+ .brot-sec img,.brot-sec img:not(.exact),.brot-sec img.exact,.brot-sec .brot-flag{height:19px!important}
+ .brot-sec b{font-size:9.5px!important;min-height:24px!important}
+ .brot-flagrow{display:none!important}
+ .brot-name{font-size:26px!important;margin:0!important}
+ .brot-desc{font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .brot-stage{height:calc(100dvh - 168px)!important;min-height:150px!important}
+ .brot-slide{width:min(228px,calc(100dvh - 176px))!important;margin-left:calc(min(228px,calc(100dvh - 176px))/-2)!important;top:4px!important}
+ .brot-prices{margin:6px 0!important}
+ #brotAdd{padding:10px!important;font-size:17px!important}
+ nav.bottom{height:48px!important}
+}
+@media (min-width:900px){
+ header.top{height:72px!important;padding:6px 40px!important;box-sizing:border-box!important}
+ header.top img.logo{height:60px!important}
+ #view-menu .search{max-width:640px!important;height:42px!important;margin:8px auto 0!important}
+ #view-menu .count{display:none!important}
+ .brot{max-width:1440px!important;margin:8px auto 0!important;padding:10px 36px 18px!important;display:grid!important;grid-template-columns:minmax(380px,.85fr) 1.15fr!important;column-gap:48px!important;align-items:center!important}
+ .brot-secs{grid-column:1/-1!important;height:88px!important}
+ .brot-detail{grid-column:1!important;width:100%!important;max-width:520px!important;margin-inline:auto!important}
+ .brot-stage{grid-column:2!important;grid-row:2/span 2!important;height:min(56dvh,520px)!important}
+ .brot-slide{width:min(460px,34vw,52dvh)!important;margin-left:calc(min(460px,34vw,52dvh)/-2)!important;top:6px!important}
+ .brot-name{font-size:44px!important}
+ .brot-desc{font-size:17px!important}
+ .brot-prices{gap:12px!important}
+ #brotAdd{width:100%!important;padding:16px!important;font-size:20px!important;margin:0!important}
+}
+/* one action colour: price word inherits, selected = gold frame only */
+.brot-prices button small,.brot-pr small{color:inherit!important;opacity:.72!important}
+/* opening edge matches asset cream exactly, no band line */
+#batoOpening{background:#fbebdf!important}
+#batoOpening img{background:#fbebdf!important}
+</style>
+<style id="bato-menu-fit-118">
+/* Short screens: hero shrinks, duplicates go, add button always above nav. */
+@media (max-width:699px) and (orientation:portrait) and (max-height:700px){
+ .brot-secs{height:80px!important;padding-top:10px!important}
+ .brot-en{display:none!important}
+ .brot-desc{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13.5px!important}
+ .brot-stage{height:clamp(118px,20dvh,160px)!important}
+ .brot-slide{width:min(150px,44vw,19dvh)!important;margin-left:calc(min(150px,44vw,19dvh)/-2)!important}
+ .brot-name{font-size:24px!important}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ .brot-secs{height:54px!important}
+ .brot-sec b{min-height:20px!important}
+ .brot-desc{display:none!important}
+ .brot-name{font-size:24px!important}
+ .brot-stage{height:calc(100dvh - 156px)!important;min-height:132px!important}
+ .brot-slide{width:min(214px,calc(100dvh - 164px))!important;margin-left:calc(min(214px,calc(100dvh - 164px))/-2)!important}
+ .brot-prices{margin:4px 0!important}
+ .brot-prices button,.brot-price{padding:3px 0!important}
+ #brotAdd{padding:9px!important}
+}
+</style>
+<style id="bato-menu-fit-119">
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ .brot-stage{height:calc(100dvh - 196px)!important;min-height:118px!important}
+ .brot-slide{width:min(200px,calc(100dvh - 204px))!important;margin-left:calc(min(200px,calc(100dvh - 204px))/-2)!important}
+}
+</style>
+<style id="bato-menu-fit-120">
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+ #view-menu .search{position:static!important;transform:none!important;width:min(520px,62vw)!important;height:30px!important;margin:3px auto 0!important}
+ .brot-stage{height:calc(100dvh - 228px)!important;min-height:104px!important}
+ .brot-slide{width:min(190px,calc(100dvh - 236px))!important;margin-left:calc(min(190px,calc(100dvh - 236px))/-2)!important}
+}
+</style>
+<style id="bato-menu-fit-121">
+@media (max-height:360px) and (min-aspect-ratio:1/1){
+ #view-menu .search{display:none!important}
+}
+</style>
+<style id="bato-scrollmargin-122">#bbuild,#bbuild h3{scroll-margin-top:84px!important}</style>
+<script id="bato-rotation-freeze-122">
+/* Programming audit: rotation must never swap the item under the customer's
+   finger. Freeze on any pointerdown on stage/add/prices for 12s. */
+(function(){var until=0;document.addEventListener('pointerdown',function(e){
+ if(e.target.closest&&e.target.closest('#brotStage,#brotAdd,#brotPrices,.brot-sec'))until=Date.now()+12000;
+},true);
+var iv=setInterval(function(){try{
+ if(Date.now()<until&&typeof window.__brotHold==='function')window.__brotHold();
+}catch(_){}},400);
+setTimeout(function(){clearInterval(iv)},600000);})();
 </script>
 </body>
 </html>
