@@ -23,13 +23,13 @@
       "type": "image/png"
     }
   ],
-  "id": "./order.html?cream=128",
+  "id": "./order.html?cream=130",
   "lang": "ar",
   "name": "باتو BATO",
   "orientation": "portrait",
   "scope": "./",
   "short_name": "باتو BATO",
-  "start_url": "./order.html?cream=128",
+  "start_url": "./order.html?cream=130",
   "theme_color": "#f8eadc",
   "prefer_related_applications": false,
   "display_override": [
