@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bato-menu.github.io/bato-menu/sitemap.xml
