@@ -358,5 +358,11 @@ document.querySelectorAll('[data-item-id]').forEach(el=>{const id=el.dataset.ite
  .bato-pages{max-width:1320px!important}
 }
 </style>
-</body>
+<style id="bato-mobile-fix-44">/* mobile fix: input font >=16 (iOS zoom), touch targets >=44 */
+input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important;min-height:44px!important}
+.search input{min-height:46px!important}
+button,.chips button,.tabs button,.bbuild-chip,.brot-grid label,.extra,.spice label,.types label{min-height:44px!important}
+#clearBtn,.clear-btn,.close-btn,[class*=close],[aria-label*=إغلاق],[aria-label*=Close]{min-width:44px!important;min-height:44px!important}
+.chips button,.bbuild-chip{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+</style></body>
 </html>
